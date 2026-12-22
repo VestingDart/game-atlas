@@ -25,5 +25,20 @@ export default defineConfig({
   plugins: [svelte(), freshLists, count, packs()],
   // tools/shot.mjs starts its own server: a file saved elsewhere must not reload a page that is being photographed
   server: { port: 5173, hmr: process.env.ATLAS_SHOT ? false : undefined, proxy: { '/api': 'http://127.0.0.1:4747' } },
-  build: { target: 'es2023', chunkSizeWarningLimit: 900, assetsInlineLimit: 0 },
+  build: {
+    target: 'es2023',
+    chunkSizeWarningLimit: 900,
+    assetsInlineLimit: 0,
+    // names without hashes: an update only replaces what really changed, the server revalidates every file
+    rolldownOptions: {
+      output: {
+        entryFileNames: 'assets/atlas.js',
+        chunkFileNames: (c) => {
+          const world = /worlds[\\/](\w+)[\\/]scene/.exec(c.facadeModuleId ?? '');
+          return world ? `assets/welten/${world[1]}.js` : 'assets/[name].js';
+        },
+        assetFileNames: 'assets/[name][extname]',
+      },
+    },
+  },
 });

@@ -71,8 +71,9 @@ vec3 chart(vec2 p, float dist) {
   vec3 c = mix(uAbyss * mix(0.55, 1.0, sheet), uShoal, exp(-dd * 0.075) * 0.9);
   c += uShoal * 0.35 * fine * exp(-dd * 0.03);
   float out0 = distance(p, uFrom);
-  float reveal = smoothstep(uDraw - 60.0, uDraw - 200.0, out0);
-  float edge = smoothstep(uDraw, uDraw - 18.0, out0) * smoothstep(uDraw - 90.0, uDraw - 20.0, out0);
+  float front = clamp(uDraw * 0.16, 3.0, 90.0);
+  float reveal = smoothstep(uDraw - front * 0.7, uDraw - front * 2.2, out0);
+  float edge = smoothstep(uDraw, uDraw - front * 0.2, out0) * smoothstep(uDraw - front, uDraw - front * 0.22, out0);
   c += uLine * (l + bold) * 0.62 * reveal + uLine * edge * (l + 0.2) * 1.2;
   vec2 g = (p - uSheet.xy) / 100.0;
   vec2 gw = fwidth(g);

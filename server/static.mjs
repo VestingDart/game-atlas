@@ -56,7 +56,7 @@ export async function serveStatic(req, res, dist, pathname) {
     res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Ungültiger Pfad.');
     return;
   }
-  const cache = path.startsWith('/assets/') ? 'public, max-age=31536000, immutable'
+  const cache = path.startsWith('/fonts/') ? 'public, max-age=31536000, immutable'
     : path.startsWith('/worlds/') ? 'public, max-age=3600, must-revalidate'
     : 'no-cache';
   if (file !== root && await sendFile(req, res, file, cache)) return;

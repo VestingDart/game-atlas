@@ -57,7 +57,8 @@ varying vec2 vP;
 void main() {
   float a = texture2D(uGlyphs, vUv, -0.6).r;
   float r = distance(vP, uFrom);
-  a *= vC.a * uFade * smoothstep(uDraw - 40.0, uDraw - 170.0, r);
+  float front = clamp(uDraw * 0.16, 3.0, 90.0);
+  a *= vC.a * uFade * smoothstep(uDraw - front * 0.45, uDraw - front * 1.9, r);
   if (a < 0.004) discard;
   gl_FragColor = vec4(vC.rgb, a);
 }`;
