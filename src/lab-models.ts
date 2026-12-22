@@ -28,7 +28,7 @@ const build: SceneBuilder = (ctx) => {
   const t = M.giantTree({ h: 11 });
   p(t.wood, 14, 5);
   p(t.crown, 14, 5, 25, { leaf: 1, thin: 0.6 });
-  const g = M.giantTree({ h: 9, leaf: '#b8791f', leafTip: '#ffd77a', glow: 0.14, bark: '#caa060', seed: 9 });
+  const g = M.giantTree({ h: 9, leaf: '#7a4510', leafTip: '#d08c28', glow: 0.1, bark: '#9a6f35', seed: 9 });
   p(g.wood, 27, 5);
   p(g.crown, 27, 5, 25, { leaf: 1, thin: 0.8 });
   const d = M.dragon(ctx.air, { s: 9, c: '#241f1e', glow: '#ff5a1a' });

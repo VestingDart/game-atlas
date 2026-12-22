@@ -27,7 +27,7 @@ Keine Spieldateien, Logos oder fremden Modelle. Alles entsteht im Code.
 | `src/worlds/<id>/meta.ts` | Texte, Orte, Licht, Kamera |
 | `src/worlds/<id>/scene.ts` | Bauwerke, Pflanzen, Tiere, Wetter |
 
-Nur diese drei Dateien der eigenen Welt anlegen. **`src/engine`, `bake/lib`, `tools`, `src/worlds/index.ts` und
+Nur diese drei Dateien der eigenen Welt anlegen (und das Gebackene in `public/worlds/<id>/`, das entsteht von selbst). **`src/engine`, `bake/lib`, `tools`, `src/worlds/index.ts` und
 `layout.ts` nicht ändern**, andere arbeiten gleichzeitig damit. Fehlt etwas, in der eigenen `scene.ts` lösen
 (three.js darf direkt benutzt werden).
 
@@ -43,12 +43,14 @@ npm run shot -- <id> --mood=1      # zweite Stimmung
 npm run shot -- <id> --far         # so sieht die Welt auf der Übersichtskarte aus
 npm run shot -- <id> --view=dist:60,yaw:20,pitch:25,x:-5,z:12
 npm run shot -- _models            # Schauraum aller fertigen Modelle und Pflanzen
-npx tsc --noEmit -p tsconfig.json  # muss fehlerfrei sein (Fehler in fremden Welten ignorieren)
+npm run check:world -- <id>        # prüft Typen, Texte und Dateien der eigenen Welt, muss ohne Fehler durchlaufen
 ```
 
 Bilder immer **ansehen** (Read auf die PNG) und ehrlich kritisieren: Erkennt man das Spiel? Wo ist es matschig, leer,
 zu bunt, zu dunkel? Dann verbessern. Mindestens drei Runden je Welt, und jeden Ort einmal aus der Nähe prüfen.
-Die Kamera steht allen zur Verfügung und arbeitet eine Warteschlange ab, also gezielt fotografieren.
+Die Kamera steht allen zur Verfügung und arbeitet eine Warteschlange ab (ein Bild dauert etwa 3 s), also gezielt
+fotografieren und keine Schleifen über alle Orte in einem Befehl ohne Zeitlimit. Mehrere Bilder lassen sich mit `sharp`
+zu einem Bogen zusammenlegen, das spart Zeit beim Ansehen.
 
 ## Koordinaten
 
@@ -105,6 +107,8 @@ Typ `WorldMeta` in `src/engine/world.ts`. Hinweise:
   - `sun.power` 2 bis 2.8 am Tag, 1 bis 1.6 nachts. `ambient` 0.9 bis 1.2. `exposure` 1 bis 1.25. Nachts darf es dunkel
     sein, aber Formen müssen lesbar bleiben und Lichter leuchten.
   - `haze` ist die Farbe der Ferne. Sie prägt die Stimmung mehr als alles andere. `hazeDensity` 0.4 bis 1.2.
+- Wer beim Ansehen nichts im Bild hat: `view.dist`, `yaw` und `pitch` des Orts anpassen. Verdeckt ein Berg den Blick, dreht die
+  Kamera von selbst ein Stück, besser ist aber eine Einstellung, bei der sie das nicht muss.
 - `surround`: 'sea', 'sand', 'snow', 'clouds' (Wolkenmeer), 'void' (Weltall mit Sternen), 'chart' (bleibt Seekarte).
   `water.shallow/deep` sind dabei die helle und dunkle Farbe dieser Fläche.
 - `view`: Eröffnungsbild. dist 95 bis 135, pitch 14 bis 32. Flach = Panorama mit Himmel, steil = Kartenblick.
@@ -161,5 +165,5 @@ kleine Teile in einem Kit sammeln, das ist ein einziges Mesh.
 
 - Eröffnungsbild, Rückseite, Draufsicht, beide Stimmungen und `--far` gut aussehen,
 - jeder Ort mit seiner Kameraeinstellung etwas Erkennbares zeigt und nichts schwebt oder im Berg steckt,
-- keine Shader- oder Konsolenmeldungen kommen (die Zeile „GPU stall due to ReadPixels“ ist harmlos),
-- `tsc` sauber ist und die Texte noch einmal laut gelesen wurden.
+- das Foto-Werkzeug keine MELDUNGEN ausgibt,
+- `npm run check:world -- <id>` ohne Fehler durchläuft und die Texte noch einmal laut gelesen wurden.

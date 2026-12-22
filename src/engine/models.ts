@@ -391,7 +391,14 @@ export function rockArch(w = 3, h = 2, o: { c?: string; thick?: number; seed?: n
     p.push([-Math.cos(a) * w * 0.5 * (1 + (r() - 0.5) * 0.08), Math.sin(a) ** 0.8 * h * (1 + (r() - 0.5) * 0.08) - th * 0.6, (r() - 0.5) * th * 0.5]);
   }
   const jag = Array.from({ length: n + 2 }, () => 0.8 + r() * 0.5);
-  return k.tube(p, (t) => th * jag[Math.round(t * n)]! * (1.25 - Math.sin(t * Math.PI) * 0.45), { n: 7, ao: 0.25 });
+  const at = (t: number) => th * jag[Math.round(t * n)]! * (1.25 - Math.sin(t * Math.PI) * 0.45);
+  k.tube(p, (t) => at(t) * 0.86, { n: 7, ao: 0.25 });
+  // broken blocks along the span, otherwise it looks like a bent pipe
+  p.forEach(([x, y, z], i) => {
+    const q = at(i / n);
+    for (let j = 0; j < 3; j++) k.rock(q * (0.5 + r() * 0.42), { x: x + (r() - 0.5) * q * 1.1, y: y - q * 0.45 + (r() - 0.5) * q * 0.9, z: z + (r() - 0.5) * q * 1.5, ry: r() * 360, seed: Math.floor(r() * 60), ao: 0.15 });
+  });
+  return k;
 }
 
 // ------------------------------------------------------------------ giant trees

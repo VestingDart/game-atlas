@@ -111,6 +111,8 @@ void main() {
   float edge = max(abs(q.x - 0.5), abs(q.z - 0.5)) * 2.0;
   vA = smoothstep(1.0, 0.8, edge) * smoothstep(0.0, 0.06, q.y) * smoothstep(1.0, 0.85, q.y) * smoothstep(3.0, 13.0, -mv.z);
   float sz = uSize * (0.6 + 0.8 * fract(aSeed.w * 7.3));
+  // never larger than a few pixels up close, never smaller than one far away
+  sz = clamp(sz, -mv.z * 0.0009, -mv.z * (uLeaf > 0.5 ? 0.0085 : uStretch > 1.0 ? 0.0016 : 0.0046));
   vec2 c = position.xy * sz;
   if (uLeaf > 0.5) {
     float a = uTime * (1.0 + aSeed.x * 2.0) + aSeed.y * 30.0;

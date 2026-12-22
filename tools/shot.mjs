@@ -6,12 +6,12 @@
  *   npm run shot -- tsushima --sheet              opening, back, top and a close-up on one contact sheet
  *   npm run shot -- map --view=dist:700           overview map with all worlds
  *   npm run shot -- tsushima --far                how the world looks on the overview map
- * Uses the dev server on port 5173 and starts it when needed.
+ * Uses its own dev server on port 5199 and starts it when needed.
  */
 import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { existsSync, rmSync, statSync, mkdirSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, statSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -26,14 +26,14 @@ const root = join(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const opt = Object.fromEntries(args.filter((a) => a.startsWith('--')).map((a) => { const [k, ...v] = a.slice(2).split('='); return [k, v.join('=') || true]; }));
 const id = args.find((a) => !a.startsWith('--')) ?? 'map';
-const port = Number(opt.port ?? 5173);
+const port = Number(opt.port ?? 5199);
 const url = `http://127.0.0.1:${port}`;
 const W = Number(opt.w ?? 1200);
 const H = Number(opt.h ?? 750);
 
 const alive = async () => { try { return (await fetch(`${url}/lab.html`)).ok; } catch { return false; } };
 if (!(await alive())) {
-  spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, detached: true, stdio: 'ignore' }).unref();
+  spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, detached: true, stdio: 'ignore', env: { ...process.env, ATLAS_SHOT: '1' } }).unref();
   for (let i = 0; i < 60 && !(await alive()); i++) await new Promise((r) => setTimeout(r, 500));
 }
 
@@ -55,10 +55,11 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 try {
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   const errors = [];
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text().slice(0, 700)); });
+  page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !m.text().includes('GPU stall due to ReadPixels')) errors.push(m.text().slice(0, 700)); });
   page.on('pageerror', (e) => errors.push(String(e.stack ?? e).slice(0, 700)));
   const isMap = id === 'map';
-  const only = opt.only ? `&only=${opt.only}` : isMap ? '' : `&only=${id}`;
+  const built = () => readdirSync(join(root, 'src/worlds'), { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(root, 'src/worlds', d.name, 'scene.ts')) && existsSync(join(root, 'public/worlds', d.name, 'main.far.bin'))).map((d) => d.name);
+  const only = `&only=${opt.only ?? (isMap ? built().join(',') : id)}`;
   const t0 = Date.now();
   await page.goto(`${url}/lab.html?q=${opt.q ?? 'high'}${only}${opt.surround ? `&surround=${opt.surround}` : ''}`);
   try {
