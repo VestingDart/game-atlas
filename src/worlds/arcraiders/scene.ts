@@ -1,9 +1,35 @@
 import type { SceneBuilder } from '../../engine/world';
-import { BONE, CORAL, DARK, LAMP, MUSTARD, RUST, TEAL, colossus, deepTown, drones, roundBlock } from './things';
+import { BONE, CORAL, DARK, LAMP, MUSTARD, RUST, TEAL, blueGate, colossus, dam, deepTown, drones, resort, roundBlock, spaceport } from './things';
 
 const build: SceneBuilder = (ctx) => {
   colossus(ctx, -1, 1);
   deepTown(ctx);
+  dam(ctx, 31, -10.6, 7.4, 6.7);
+  spaceport(ctx, -2, -30);
+  blueGate(ctx, -38.5, -5, 62);
+  resort(ctx, -21.5, 29.5, -48);
+
+  // ---- old church of the city, up to its door in sand
+  {
+    const k = ctx.kit('#c9a884');
+    k.box(3.2, 3.4, 5.4, { c: '#cfae88' }).roof(3.7, 1.5, 5.8, { y: 3.4, c: '#a8553a' });
+    k.box(1.0, 1.0, 0.1, { z: 2.72, y: 2.2, c: '#3a2f28' }).cyl(0.55, 0.55, 0.12, { rx: 90, z: 2.72, y: 2.9, c: '#8fb8b0', n: 12 });
+    k.at({ x: 2.5, z: -1.8 }, (q) => {
+      q.box(1.7, 9.4, 1.7, { c: '#bf9a74' });
+      for (const y of [3.2, 6.2, 9.2]) q.box(1.95, 0.24, 1.95, { y, c: '#e0c8a4' });
+      for (let i = 0; i < 4; i++) q.at({ ry: i * 90 }, () => q.box(0.7, 1.3, 0.08, { y: 7.2, z: 0.86, c: '#2e2722' }));
+      q.spire(1.35, 2.1, 4, { y: 9.4, c: '#a8553a', ry: 45 }).beam([0, 11.3, 0], [0, 12.4, 0], 0.08, { c: DARK }).beam([-0.3, 12, 0], [0.3, 12, 0], 0.08, { c: DARK });
+    });
+    ctx.mesh(k, { x: 7, z: 19.5, y: -1.2, ry: 24, rz: 2.5, ground: true });
+  }
+
+  // ---- mountain village under the gate
+  {
+    const k = ctx.kit('#d8c3a0');
+    for (const [x, z, w, d, h, ry] of [[-31, -9, 1.7, 2.2, 1.6, 20], [-28.4, -7.6, 1.5, 1.7, 1.3, 65], [-31.6, 1.6, 1.8, 2.3, 1.7, -30], [-29, 3.4, 1.4, 1.8, 1.4, 10], [-34, 3.6, 1.6, 2.0, 1.5, 50], [-26.4, -4.4, 1.3, 1.6, 1.3, 80], [-34, -12, 1.5, 1.9, 1.5, 35]] as const)
+      k.at({ x, z, y: ctx.h(x, z) - 0.3, ry }, (q) => q.box(w, h + 0.3, d, { c: ['#d8c3a0', '#c9ab86', '#e0d2b8'][Math.floor(h * 10) % 3] }).roof(w * 1.16, w * 0.5, d * 1.1, { y: h + 0.3, c: '#a8553a' }).windows(w * 0.7, h * 0.4, 2, 1, { y: 0.8, z: d / 2 + 0.03, c: h > 1.45 ? LAMP : '#3a3530', glow: h > 1.45 ? 1.2 : 0 }));
+    ctx.mesh(k, {}, { glow: 2.4 });
+  }
 
   // ---- the half-buried town: rounded blocks, sunk and leaning
   {
@@ -36,7 +62,7 @@ const build: SceneBuilder = (ctx) => {
     if (ctx.near) ctx.mesh(k, {});
   }
 
-  // ---- broken monorail across the town
+  // ---- broken elevated line across the city
   {
     const k = ctx.kit('#c4b59a');
     const deck = (from: number, to: number) => {
@@ -53,7 +79,7 @@ const build: SceneBuilder = (ctx) => {
       }
     };
     deck(-38, -14);
-    deck(14, 22);
+    deck(14, 18);
     // fallen span
     k.beam([-14, 13.2, 9 + Math.sin(-14 * 0.07) * 4], [-9.5, 10, 8.4], 0.9).beam([10, 10, 14], [14, 13.2, 9 + Math.sin(1) * 4], 0.9);
     k.at({ x: -27, y: 13.7, z: 9 + Math.sin(-27 * 0.07) * 4, ry: 90 }, (q) => {
@@ -62,7 +88,7 @@ const build: SceneBuilder = (ctx) => {
     ctx.mesh(k, {}, { glow: 2.2 });
   }
 
-  // ---- observatory on the mountain
+  // ---- Stella Montis: domes and wings on the snow mountain
   {
     const x = -31;
     const z = -30;
@@ -71,10 +97,13 @@ const build: SceneBuilder = (ctx) => {
     k.ball(2.7, { y: 2.2, half: true, n: 18, c: '#e3dac6' });
     k.at({ y: 3.2, ry: 40, rx: -38 }, (q) => q.cyl(0.55, 0.7, 4, { c: DARK, n: 10 }).cyl(0.72, 0.72, 0.4, { c: MUSTARD, y: 3.6, n: 10 }));
     k.windows(2.4, 0.5, 6, 1, { y: 0.6, z: 3.32, c: LAMP });
+    k.at({ x: 4.2, y: -1.4, z: 1.6, ry: -20 }, (q) => q.box(5, 2.2, 2.4, { c: '#d8d2c4' }).box(5.2, 0.24, 2.6, { y: 2.2, c: CORAL }).windows(4.4, 0.5, 9, 1, { y: 1.1, z: 1.22, c: '#a8e0ff' }));
+    k.at({ x: -4, y: -1.6, z: 1.8, ry: 28 }, (q) => q.box(4, 2.2, 2.4, { c: '#d8d2c4' }).box(4.2, 0.24, 2.6, { y: 2.2, c: MUSTARD }).windows(3.4, 0.5, 7, 1, { y: 1.1, z: 1.22, c: '#a8e0ff' }));
+    k.beam([-1.2, 5, -1.2], [-1.2, 8.6, -1.2], 0.1, { c: DARK }).ball(0.16, { x: -1.2, y: 8.5, z: -1.2, c: '#ff4a32', glow: 3, n: 6 });
     ctx.mesh(k, { x, z, y: ctx.h(x, z) - 0.4 }, { glow: 2.4 });
   }
 
-  // ---- listening field: dishes that slowly turn
+  // ---- tracking dishes beside the launch site, slowly turning
   {
     const foot = ctx.kit('#a8997f').cyl(0.5, 0.9, 2.2, { n: 7 }).box(1.6, 0.4, 1.6, { c: DARK });
     const dish = ctx.kit(BONE);
@@ -85,28 +114,18 @@ const build: SceneBuilder = (ctx) => {
       for (let a = 0; a < 3; a++) q.beam([Math.sin(a * 2.09) * 2.3, 1, Math.cos(a * 2.09) * 2.3], [0, 2.4, 0], 0.07, { c: DARK });
       q.ball(0.22, { c: '#ff5a3c', y: 2.2, glow: 3, n: 6 });
     });
-    const spots = [[-10, -30], [-2, -27], [7, -31], [15, -27], [3, -37], [-9, -38]] as const;
+    const spots = [[8, -21], [-14, -22], [9, -39]] as const;
     ctx.instances(foot, spots.map(([x, z]) => ({ x, z, s: 1.1 })));
     const geo = dish.build();
-    spots.slice(0, ctx.near ? 6 : 3).forEach(([x, z], i) => {
+    spots.slice(0, ctx.near ? 3 : 2).forEach(([x, z], i) => {
       const m = ctx.mesh(geo, { x, z, y: ctx.h(x, z) + 2.5, ry: i * 57 }, { glow: 3 });
       ctx.tick((t) => (m.rotation.y = i + t * 0.07 * (i % 2 ? 1 : -1)));
     });
   }
 
-  // ---- viaduct over the wind gorge and turbines inside it
+  // ---- turbines on the shore of the reservoir
   {
-    const k = ctx.kit('#b7a88d');
-    const y = 10.1;
-    k.box(22, 0.5, 1.6, { x: 32, z: -19, y });
-    k.box(22, 0.12, 0.1, { x: 32, z: -18.25, y: y + 0.75, c: CORAL });
-    for (let x = 22; x <= 42; x += 4) {
-      const g = ctx.h(x, -19) - 0.3;
-      if (y - g > 0.5) k.box(0.8, y - g, 1.3, { x, z: -19, y: g, top: 0.75, c: '#a8997f' });
-      k.hoop(1.6, 0.2, { x: x + 2, z: -19, y: y - 1.7, arc: 180, n: 10, c: '#a8997f' });
-    }
-    ctx.mesh(k, {});
-    const spots = [[31, -34], [32, -5], [30, 8], [38, 18]] as const;
+    const spots = [[13.6, -20], [45, -26], [45.4, -9]] as const;
     const mast = ctx.kit(BONE);
     for (const [x, z] of spots) {
       const g = ctx.h(x, z) - 0.2;
@@ -122,10 +141,10 @@ const build: SceneBuilder = (ctx) => {
     });
   }
 
-  // ---- stranded ship in the western dunes
+  // ---- freighter aground in the bay
   {
-    const x = -31;
-    const z = 21;
+    const x = -32.5;
+    const z = 19.5;
     const k = ctx.kit(RUST);
     k.extrude([[-7, 1.9], [-5.6, 0], [4.6, 0], [6.2, 2.4]], 3, { c: RUST });
     k.box(12.4, 0.5, 3.1, { y: 1.9, x: -0.4, c: DARK });
@@ -137,7 +156,7 @@ const build: SceneBuilder = (ctx) => {
     ctx.mesh(k, { x, z, y: ctx.h(x, z) - 0.9, ry: 24, rz: 7, rx: -5 }, { glow: 2.4 });
   }
 
-  // ---- greenhouse domes at the pond
+  // ---- hydroponic domes at the edge of the swamp
   {
     const ribs = ctx.kit(BONE);
     const glass = ctx.kit('#bfeadf');
@@ -154,7 +173,7 @@ const build: SceneBuilder = (ctx) => {
   }
 
   // ---- escape hatches with signal light on the surface
-  for (const [x, z] of [[-3, 33], [20, -8], [-27, -6]] as const) {
+  for (const [x, z] of [[-3, 33], [10, -15], [-22, -12]] as const) {
     const y = ctx.h(x, z) - 0.1;
     const k = ctx.kit(TEAL);
     k.cyl(1.5, 1.7, 0.4, { n: 8, smooth: false, c: '#a8997f' }).box(1.4, 1.5, 1.4, { y: 0.4, top: 0.85 }).box(1.5, 0.22, 1.5, { y: 1.5, c: CORAL }).box(0.7, 0.9, 0.1, { y: 0.45, z: 0.68, c: LAMP, glow: 1.4 });
@@ -165,12 +184,12 @@ const build: SceneBuilder = (ctx) => {
   // ---- water towers and power pylons at the far edges
   {
     const k = ctx.kit(BONE);
-    for (const [x, z] of [[-39, 33], [-36, 36.5], [24, -38]] as const) {
+    for (const [x, z] of [[8.5, 31], [12, 34.5]] as const) {
       const y = ctx.h(x, z) - 0.2;
       for (let a = 0; a < 4; a++) k.beam([x + Math.sin(a * 1.57 + 0.78) * 1.3, y, z + Math.cos(a * 1.57 + 0.78) * 1.3], [x, y + 4.6, z], 0.2, { c: DARK });
       k.lathe([[0.3, 3.6], [1.7, 4.6], [1.8, 5.8], [0.9, 6.5], [0.05, 6.6]], { x, z, y, n: 14 }).cyl(1.82, 1.82, 0.3, { x, z, y: y + 4.9, c: CORAL, n: 14 });
     }
-    const line: [number, number][] = [[-40, -8], [-30, -13], [-20, -17], [-9, -19], [4, -18], [18, -24]];
+    const line: [number, number][] = [[-34, -15], [-26, -17], [-17, -18], [-7, -19], [3, -18], [12.5, -14.5]];
     line.forEach(([x, z], i) => {
       const y = ctx.h(x, z) - 0.2;
       for (const s of [1, -1]) k.beam([x + s * 0.6, y, z], [x, y + 4, z], 0.1, { c: RUST });
@@ -184,6 +203,21 @@ const build: SceneBuilder = (ctx) => {
     ctx.mesh(k, {});
   }
 
+  // ---- parasols and boats on the beach
+  {
+    const p = ctx.kit(BONE).cyl(0.03, 0.03, 0.9, { n: 4, c: '#8d7f6b' });
+    for (let i = 0; i < 8; i++) p.at({ ry: i * 45, y: 0.78 }, (q) => q.face([[0, 0.3, 0], [-0.26, 0, 0.62], [0.26, 0, 0.62]], { c: i % 2 ? CORAL : BONE }));
+    const list: { x: number; z: number; ry: number; s: number }[] = [];
+    for (let i = 0; i < 60; i++) {
+      const x = -29 + ctx.rnd() * 9;
+      const z = 19 + ctx.rnd() * 14;
+      if (ctx.dry(x, z) && ctx.h(x, z) < 9.6) list.push({ x, z, ry: ctx.rnd() * 90, s: 1.1 });
+    }
+    ctx.instances(p, list.slice(0, 22), {}, true);
+    const boat = ctx.kit(TEAL).extrude([[-1.1, 0.5], [-0.8, 0], [0.8, 0], [1.2, 0.6]], 0.8, { c: TEAL }).box(0.7, 0.4, 0.6, { x: -0.3, y: 0.5, c: BONE });
+    ctx.instances(boat, [{ x: -36, z: 28, y: 8.3, ry: 20 }, { x: -31, z: 30, y: 8.3, ry: -50 }, { x: -39.5, z: 22, y: 8.3, ry: 80 }], {}, true);
+  }
+
   // ---- drones on patrol
   drones(ctx, [
     { path: [[-16, 24, 12], [-6, 25, -12], [12, 23, -8], [16, 22, 14], [0, 21, 20]], speed: 3.2, s: 1.15 },
@@ -195,7 +229,10 @@ const build: SceneBuilder = (ctx) => {
   // ---- growth
   ctx.plant('olive', { mask: 'scrub', n: 700, size: [0.6, 1.2], tint: ['#e8d8a8', '#c8c490'] });
   ctx.plant('cypress', { mask: 'scrub', n: 260, size: [0.9, 1.7], seed: 3 });
-  ctx.plant('palm', { mask: 'oasis', n: 240, size: [0.9, 1.7] });
+  ctx.plant('birch', { mask: 'oasis', n: 340, size: [0.7, 1.5], tint: ['#d8e0a8', '#b8c880'] });
+  ctx.plant('jungle', { mask: 'oasis', n: 260, size: [0.6, 1.3] });
+  ctx.plant('reed', { mask: 'oasis', n: 1100, size: [0.3, 0.75], seed: 9 });
+  ctx.plant('palm', { n: 46, size: [0.9, 1.6], area: (x, z) => (Math.hypot(x + 21, z - 29) < 9 ? 1 : 0), maxSlope: 0.6 });
   ctx.plant('dead', { n: 240, size: [0.5, 1.2], maxSlope: 0.7, area: (x, z) => (Math.hypot(x, z - 3) < 24 ? 0.5 : 0.15) });
   ctx.plant('boulder', { n: 600, size: [0.15, 0.6], maxSlope: 1.3, tint: ['#f0c89a', '#c99a72'] });
   ctx.plant('bush', { n: 500, size: [0.15, 0.35], tint: ['#d8c480', '#b0a860'], maxSlope: 0.7 });

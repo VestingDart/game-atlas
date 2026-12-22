@@ -111,22 +111,33 @@ function moonGate(ctx: WorldCtx): void {
   ctx.instances(lamp, ([[2, -11.5], [5, -14], [8, -18], [5, -21], [2, -23.5], [4.8, -26], [7, -28], [4.6, -29.6]] as const).map(([px, pz]) => ({ x: px, z: pz, y: -0.05, s: 1.1 })), { glow: 2.6 });
 }
 
-/** Leaning bell tower on the meadows. */
-function bellTower(ctx: WorldCtx): void {
-  const k = ctx.kit('#a89c84');
-  k.cyl(1.25, 1.45, 0.5, { n: 6, smooth: false });
-  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) k.beam([sx * 0.95, 0.4, sz * 0.95], [sx * 0.62, 4.3, sz * 0.62], 0.24, { c: WOOD });
-  k.box(1.8, 0.18, 1.8, { y: 2.4, c: '#7a5838' }).box(1.7, 0.18, 1.7, { y: 4.3, c: '#7a5838' });
-  k.lathe([[0.62, 2.9], [0.45, 3.1], [0.38, 3.7], [0.2, 3.95], [0.01, 4.0]], { c: '#c89a40', n: 12, smooth: true });
-  k.eaves(2.8, 1.3, 2.8, { y: 4.5, c: '#2f6a5a' }).spire(0.12, 0.8, 6, { y: 5.7, c: '#c89a40' });
-  ctx.mesh(k, { x: 27, z: 1.5, ground: true, y: -0.05, rz: 4, ry: 20 }, { gloss: 0.2 });
+/** What is left of the mill: a leaning stone drum, three of four sails, the bell of the fields beside it. */
+function mill(ctx: WorldCtx): void {
+  const k = ctx.kit('#b8ac92');
+  k.cyl(1.9, 2.2, 0.5, { n: 10, smooth: false, c: STONE }).lathe([[1.75, 0.5], [1.5, 2.6], [1.25, 4.6]], { n: 12, smooth: true });
+  k.lathe([[1.75, 4.5], [1.4, 4.85], [0.8, 5.7], [0.35, 6.6], [0.02, 7.1]], { c: '#2f6a5a', n: 12, smooth: true }).hoop(1.4, 0.12, { rx: 90, y: 4.62, z: -1.4, c: WOOD, n: 16 });
+  k.box(0.8, 1.3, 0.12, { y: 0.45, z: 1.72, c: '#3a2618' });
+  for (const [y, z] of [[2.5, 1.5], [3.7, 1.36]] as const) k.ball(0.2, { y, z, c: WARM, glow: 1.2, ao: 0, n: 8 });
+  k.cyl(0.16, 0.16, 1.1, { rx: 90, y: 4.35, z: 1.1, c: WOOD, n: 8 });
+  // rubble where one side has come down
+  for (let i = 0; i < 12; i++) k.rock(0.22 + (i % 4) * 0.08, { x: 1.9 + Math.sin(i * 2.4) * 0.9, z: -0.6 + Math.cos(i * 2.4) * 1.1, c: '#a89c84', seed: i });
+  ctx.mesh(k, { x: 27, z: 1.5, ground: true, y: -0.1, rz: 4, ry: 8 }, { glow: 2.2 });
+  const sails = ctx.kit(WOOD);
+  for (const a of [0, 1, 2]) sails.at({ rz: a * 90 }, (q) => {
+    q.beam([0, 0, 0], [0, 3.3, 0], 0.12, { c: WOOD });
+    for (let i = 0; i < 6; i++) q.beam([0, 0.75 + i * 0.48, 0], [0.75, 0.75 + i * 0.48, 0], 0.05, { c: WOOD });
+    q.face([[0.04, 0.8, 0.03], [0.72, 0.8, 0.03], [0.72, a === 1 ? 1.9 : 3.1, 0.03], [0.04, a === 1 ? 2.2 : 3.1, 0.03]], { c: '#e8dcc0', ao: 0 }).face([[0.04, a === 1 ? 2.2 : 3.1, 0.02], [0.72, a === 1 ? 1.9 : 3.1, 0.02], [0.72, 0.8, 0.02], [0.04, 0.8, 0.02]], { c: '#cfc2a4', ao: 0 });
+  });
+  sails.at({ rz: 270 }, (q) => q.beam([0, 0, 0], [0, 1.2, 0], 0.12, { c: WOOD }));
+  const hub = ctx.mesh(sails, { x: 27 - 0.05, z: 1.5 + 1.75, y: ctx.h(27, 1.5) + 4.2, ry: 8 }, {});
+  ctx.tick((t) => (hub.rotation.z = t * 0.22));
   // low field walls, partly fallen
   const w = ctx.kit(STONE);
   w.wall([[20, -2], [23, -4.5], [28, -5]], 0.4, 0.25, { merlon: 0 }).wall([[31, -2], [33, 3], [31, 9]], 0.4, 0.25, { merlon: 0 }).wall([[27, 10], [22, 9]], 0.35, 0.25, { merlon: 0 });
   ctx.mesh(w, { y: 3.55 });
 }
 
-/** Glassmaker's hut with a domed kiln. */
+/** The forge: smithy with a domed furnace. */
 function kiln(ctx: WorldCtx): void {
   const k = ctx.kit('#8a5a44');
   k.ball(1.5, { half: true, squash: 1.1, c: '#a86a4a' }).cyl(0.34, 0.48, 1.6, { y: 1.3, c: '#6a4638', n: 8 });
@@ -147,9 +158,14 @@ function stoneRing(ctx: WorldCtx): void {
   ctx.glow({ x: 20, y: ctx.h(20, 27) + 1, z: 27, color: BLUE, size: 3, power: 0.3, pulse: 0.3 });
 }
 
-/** Ashen violet thorns curling out of the ground round a pale cracked bulb. */
+/** Taro's tree: bare, sick, held by thorns that glow from inside. */
 function thorns(ctx: WorldCtx): void {
-  const big = ctx.kit('#4a2c5c');
+  {
+    const { wood, crown } = giantTree({ h: 13, r: 6.5, bark: '#3a2a2e', leaf: '#3c1a20', leafTip: '#8e3a34', limbs: 9, roots: 8, seed: 23, leaves: ctx.near ? 0.24 : 0.1 });
+    ctx.mesh(wood, { x: -20.5, z: -20, ground: true, y: -0.3, rz: -4 }, { paint: 1 });
+    ctx.mesh(crown, { x: -20.5, z: -20, ground: true, y: -0.3, rz: -4 }, { leaf: 1, thin: 0.7 });
+  }
+  const big = ctx.kit('#4a1c24');
   for (let i = 0; i < 9; i++) {
     const a = i * 2.4;
     const r = i < 3 ? 1.2 : 3 + (i % 3) * 1.2;
@@ -157,25 +173,25 @@ function thorns(ctx: WorldCtx): void {
     const z = Math.cos(a) * r;
     const h = i < 3 ? 4.6 - i * 0.5 : 2 + (i % 4) * 0.5;
     const p: P3[] = [[x, -0.6, z], [x * 1.35, h * 0.55, z * 1.35], [x * 1.05, h, z * 1.05], [x * 0.6, h * 0.9, z * 0.6]];
-    big.tube(p, (t) => 0.36 * (1 - t * 0.9) * (h / 3.4), { c: '#2e1c40', tip: '#8a5aa8', n: 6 });
+    big.tube(p, (t) => 0.36 * (1 - t * 0.9) * (h / 3.4), { c: '#2a1418', tip: '#b8343a', n: 6 });
     for (let j = 1; j < 4; j++) {
       const q = p[j - 1]!;
       const e = p[j]!;
       const m: P3 = [(q[0] + e[0]) / 2, (q[1] + e[1]) / 2, (q[2] + e[2]) / 2];
-      big.tube([m, [m[0] + Math.sin(a + j * 2) * 0.55, m[1] + 0.3, m[2] + Math.cos(a + j * 2) * 0.55]], (t) => 0.1 * (1 - t), { c: '#c8a0d8', n: 4 });
+      big.tube([m, [m[0] + Math.sin(a + j * 2) * 0.55, m[1] + 0.3, m[2] + Math.cos(a + j * 2) * 0.55]], (t) => 0.1 * (1 - t), { c: '#e8806a', n: 4 });
     }
   }
-  big.ball(0.9, { y: 0.2, squash: 1.2, c: '#d8c8e8', glow: 0.25 }).hoop(0.91, 0.06, { y: 1.3, z: -0.91, rx: 90, c: '#d060ff', glow: 1.8 });
+  big.ball(0.9, { y: 0.2, squash: 1.2, c: '#e8b8a0', glow: 0.35 }).hoop(0.91, 0.06, { y: 1.3, z: -0.91, rx: 90, c: '#ff4a3a', glow: 1.8 });
   ctx.mesh(big, { x: -23, z: -22, ground: true }, { glow: 2.4, gloss: 0.2 });
-  ctx.glow({ x: -23, y: ctx.h(-23, -22) + 1.6, z: -22, color: '#b050ff', size: 4.5, power: 0.25, pulse: 0.3 });
+  ctx.glow({ x: -23, y: ctx.h(-23, -22) + 1.6, z: -22, color: '#ff3a30', size: 5.5, power: 0.25, pulse: 0.3 });
   if (ctx.near) {
-    const small = ctx.kit('#3a2450');
+    const small = ctx.kit('#3a1a20');
     for (let i = 0; i < 4; i++) {
       const a = i * 1.6;
-      small.tube([[0, 0, 0], [Math.sin(a) * 0.35, 0.55, Math.cos(a) * 0.35], [Math.sin(a) * 0.2, 0.85 + (i % 2) * 0.2, Math.cos(a) * 0.2]], (t) => 0.07 * (1 - t), { c: '#33204a', tip: '#a878c0', n: 4 });
+      small.tube([[0, 0, 0], [Math.sin(a) * 0.35, 0.55, Math.cos(a) * 0.35], [Math.sin(a) * 0.2, 0.85 + (i % 2) * 0.2, Math.cos(a) * 0.2]], (t) => 0.07 * (1 - t), { c: '#2c161a', tip: '#c8443c', n: 4 });
     }
     ctx.plant(small, { mask: 'thorn', n: 260, size: [0.6, 1.8], maxSlope: 2 });
-    ctx.plume({ x: -23, y: ctx.h(-23, -22), z: -22, color: '#6a3a80', n: 18, size: [1, 3], height: 3, spread: 4, alpha: 0.28, life: 9 });
+    ctx.plume({ x: -23, y: ctx.h(-23, -22), z: -22, color: '#7a2c30', n: 18, size: [1, 3], height: 3, spread: 4, alpha: 0.28, life: 9 });
   }
 }
 
@@ -183,7 +199,7 @@ const build: SceneBuilder = (ctx) => {
   village(ctx);
   lanternTree(ctx);
   moonGate(ctx);
-  bellTower(ctx);
+  mill(ctx);
   kiln(ctx);
   stoneRing(ctx);
   thorns(ctx);
@@ -220,17 +236,35 @@ const build: SceneBuilder = (ctx) => {
       group(sits, 3, -30, 2.4, 5, 0.55);
       group(sits, -14, -14, 3, 6, 0.55);
       // on the roofs, the bell tower and the bridge
-      for (const [x, z, y, s] of [[-5.2, 1.6, 3.35, 0.5], [4.6, 5.4, 3.5, 0.55], [0.8, 7.6, 3.05, 0.45], [27, 1.5, 4.45, 0.55], [-3.6, 11.2, ctx.h(-3.6, 8.6) + 0.6 - ctx.h(-3.6, 11.2), 0.6]] as const) sits.push([x, z, y, s]);
+      for (const [x, z, y, s] of [[-5.2, 1.6, 3.35, 0.5], [4.6, 5.4, 3.5, 0.55], [0.8, 7.6, 3.05, 0.45], [25.2, 5.2, 0, 0.55], [-3.6, 11.2, ctx.h(-3.6, 8.6) + 0.6 - ctx.h(-3.6, 11.2), 0.6]] as const) sits.push([x, z, y, s]);
     } else {
       group(sits, 0, 4, 5, 4, 1.4);
     }
     seedlings(ctx, sits, hop);
   }
 
+  // ---- Forgotten Forest: glowing blossoms as tall as the trees, a mossy arch on the way in
+  {
+    const k = ctx.kit('#3a6a4a');
+    for (const [x, z, h, c] of [[-20, 21, 3.4, BLUE], [-16.5, 25.5, 2.6, '#b0a0ff'], [-23.5, 26, 3.0, '#8affd0'], [-13.5, 20.5, 2.2, BLUE], [-26, 21, 2.4, '#b0a0ff'], [-18, 30, 2.8, BLUE], [-22.5, 17, 2.0, '#8affd0']] as const) {
+      const y = ctx.h(x, z) - 0.1;
+      const lean = Math.sin(x * 3) * 0.5;
+      k.tube([[x, y, z], [x + lean * 0.4, y + h * 0.6, z + 0.2], [x + lean, y + h, z + 0.5]], (t) => 0.13 - 0.06 * t, { n: 6, c: '#2f5a44' });
+      k.at({ x: x + lean, y: y + h, z: z + 0.5, rx: 38, rz: -lean * 20 }, (q) => {
+        for (let i = 0; i < 6; i++) q.at({ ry: i * 60 }, () => q.face([[0, 0, 0.1], [-0.42, 0.28, 0.75], [0, 0.1, 1.45], [0.42, 0.28, 0.75]], { c, glow: 0.55, ao: 0 }).face([[0.42, 0.28, 0.75], [0, 0.1, 1.45], [-0.42, 0.28, 0.75], [0, 0, 0.1]], { c, glow: 0.3, ao: 0 }));
+        q.ball(0.2, { y: 0.02, c: '#fff4c0', glow: 1.8, n: 8, ao: 0 });
+      });
+      if (ctx.near) ctx.glow({ x: x + lean, y: y + h, z: z + 0.6, color: c, size: 3.4, power: 0.3, pulse: 0.2 });
+    }
+    k.at({ x: -17, z: 19.5, y: ctx.h(-17, 19.5) - 0.2, ry: -30 }, (q) => q.box(0.8, 2.6, 0.8, { x: -1.5, c: STONE, top: 0.85 }).box(0.8, 2.3, 0.8, { x: 1.5, c: STONE, top: 0.85 }).hoop(1.5, 0.4, { y: 0.95, arc: 180, c: '#6f8a72', n: 14 }));
+    ctx.mesh(k, {}, { glow: 2.2 });
+  }
+
   // ---- forests
   ctx.plant('broad', { mask: 'wood', n: 3600, size: [0.8, 1.9], tint: ['#ffffff', '#d0f0c8', '#a8d8b8', '#f0f0b0'], maxH: 10, far: true });
   ctx.plant('pine', { mask: 'wood', n: 1800, size: [0.9, 2.0], tint: ['#c0e8d8', '#ffffff'], seed: 2 });
-  ctx.plant('spruce', { mask: 'deep', n: 1100, size: [1.4, 3.2], tint: ['#b8e8e0', '#90c8c0'] });
+  ctx.plant('pine', { mask: 'deep', n: 900, size: [1.3, 2.6], tint: ['#98d8d0', '#78b8b0', '#b8e8d0'], seed: 8 });
+  ctx.plant('spruce', { mask: 'deep', n: 700, size: [0.9, 1.7], tint: ['#b8e8e0', '#90c8c0'] });
   ctx.plant('pine', { mask: 'pine', n: 1400, size: [0.55, 1.2], tint: ['#d8f0f0'] });
   ctx.plant('sakura', { area: (x, z) => (Math.hypot(x + 1, z - 3) > 7 && Math.hypot(x + 1, z - 3) < 12 ? 1 : 0), n: 46, size: [1.3, 2.2], far: true });
   ctx.plant('bamboo', { area: (x, z) => (Math.hypot(x - 11, z + 12) < 5 ? 1 : 0), n: 160, size: [1.4, 2.4] });

@@ -21,8 +21,11 @@ export interface Mood {
   hazeHeight?: number;
   /** backdrop */
   dome: { top: string; bottom: string; stars?: number; aurora?: string; clouds?: number; cloudColor?: string; sunSize?: number };
-  /** surrounding sea / sand / clouds, near and far tone */
-  water?: { shallow: string; deep: string; foam?: string };
+  /**
+   * Surrounding sea, sand, snow or clouds, near and far tone. `lake` gives lakes and rivers inside the world their own
+   * two tones; without it they take the colours of the surroundings, which is only right when those are water.
+   */
+  water?: { shallow: string; deep: string; foam?: string; lake?: [string, string] };
   exposure?: number;
   bloom?: number;
   saturation?: number;
@@ -50,6 +53,8 @@ export interface AirUniforms {
   uShadowTexel: IUniform<number>;
   uWater: IUniform<Color>;
   uWaterDeep: IUniform<Color>;
+  uLake: IUniform<Color>;
+  uLakeDeep: IUniform<Color>;
 }
 
 /** Things that exist once for the whole atlas. */
@@ -76,6 +81,8 @@ export function createAir(): AirUniforms {
     uShadowOn: { value: 0 },
     uWater: { value: new Color('#2a6470') },
     uWaterDeep: { value: new Color('#0b2230') },
+    uLake: { value: new Color('#2a6470') },
+    uLakeDeep: { value: new Color('#0b2230') },
     ...shared,
   };
 }
@@ -91,6 +98,8 @@ export interface AirState {
   hazeP: Vector4;
   water: Color;
   waterDeep: Color;
+  lake: Color;
+  lakeDeep: Color;
   foam: Color;
   domeTop: Color;
   domeBottom: Color;
@@ -125,6 +134,8 @@ export function resolveMood(m: Mood): AirState {
     hazeP: new Vector4(0.0042 * (m.hazeDensity ?? 1), 1 / (m.hazeHeight ?? 26), 55, 1),
     water: c(m.water?.shallow ?? '#3c7f86'),
     waterDeep: c(m.water?.deep ?? '#0e2c3a'),
+    lake: c(m.water?.lake?.[0] ?? m.water?.shallow ?? '#3c7f86'),
+    lakeDeep: c(m.water?.lake?.[1] ?? m.water?.deep ?? '#0e2c3a'),
     foam: c(m.water?.foam ?? '#dfe8e4'),
     domeTop: c(m.dome.top),
     domeBottom: c(m.dome.bottom),
@@ -145,7 +156,7 @@ export function mixAir(a: AirState, b: AirState, t: number, out: AirState): AirS
   if (t <= 0) t = 0;
   if (t >= 1) t = 1;
   out.sunDir.copy(a.sunDir).lerp(b.sunDir, t).normalize();
-  for (const k of ['sun', 'sky', 'ground', 'haze', 'hazeSun', 'water', 'waterDeep', 'foam', 'domeTop', 'domeBottom', 'aurora', 'cloud'] as const) out[k].copy(a[k]).lerp(b[k], t);
+  for (const k of ['sun', 'sky', 'ground', 'haze', 'hazeSun', 'water', 'waterDeep', 'lake', 'lakeDeep', 'foam', 'domeTop', 'domeBottom', 'aurora', 'cloud'] as const) out[k].copy(a[k]).lerp(b[k], t);
   out.hazeP.copy(a.hazeP).lerp(b.hazeP, t);
   for (const k of ['stars', 'auroraOn', 'clouds', 'sunSize', 'exposure', 'bloom', 'saturation', 'contrast'] as const) out[k] = a[k] + (b[k] - a[k]) * t;
   return out;
@@ -170,4 +181,6 @@ export function applyAir(u: AirUniforms, s: AirState): void {
   u.uHazeP.value.copy(s.hazeP);
   u.uWater.value.copy(s.water);
   u.uWaterDeep.value.copy(s.waterDeep);
+  u.uLake.value.copy(s.lake);
+  u.uLakeDeep.value.copy(s.lakeDeep);
 }

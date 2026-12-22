@@ -4,6 +4,7 @@
  *   npm run shot -- tsushima --mood=1 --place=3   second mood, close-up of the fourth place
  *   npm run shot -- tsushima --view=dist:60,yaw:20,pitch:25,x:-5,z:12
  *   npm run shot -- tsushima --sheet              opening, back, top and a close-up on one contact sheet
+ *   npm run shot -- tsushima --orte               all places, second mood and back view on one numbered sheet
  *   npm run shot -- map --view=dist:700           overview map with all worlds
  *   npm run shot -- tsushima --far                how the world looks on the overview map
  * Uses its own dev server on port 5199 and starts it when needed.
@@ -78,6 +79,11 @@ try {
   if (isMap || opt.far) base.view = { dist: opt.far ? 190 : 620, yaw: 0, pitch: opt.far ? 40 : 58, ...base.view };
   if (opt.sheet) {
     list.push(base, { ...base, view: { ...base.view, yaw: 150 } }, { ...base, view: { dist: 175, pitch: 80, yaw: 0, x: 0, z: 0 } }, { ...base, place: Number(opt.place ?? 0) });
+  } else if (opt.orte) {
+    const { default: meta } = await import(join(root, 'src/worlds', id, 'meta.ts'));
+    const which = opt.orte === true ? meta.places.map((_, i) => i) : String(opt.orte).split(',').map(Number);
+    for (const i of which) list.push({ ...base, place: i });
+    if (opt.orte === true) list.push({ ...base, mood: 1 }, { ...base, view: { ...base.view, yaw: 160 } });
   } else list.push(base);
   const shots = [];
   for (const p of list) {
@@ -85,8 +91,16 @@ try {
     shots.push(await page.screenshot({ type: 'png' }));
   }
   await mkdir(join(root, 'tools/out'), { recursive: true });
-  const out = join(root, 'tools/out', opt.out ? `${opt.out}.png` : `shot-${id}${opt.mood !== undefined ? `-m${opt.mood}` : ''}${opt.place !== undefined && !opt.sheet ? `-p${opt.place}` : ''}${opt.far ? '-far' : ''}${opt.sheet ? '-sheet' : ''}.png`);
-  if (shots.length === 1) await sharp(shots[0]).toFile(out);
+  const out = join(root, 'tools/out', opt.out ? `${opt.out}.png` : `shot-${id}${opt.mood !== undefined ? `-m${opt.mood}` : ''}${opt.place !== undefined && !opt.sheet ? `-p${opt.place}` : ''}${opt.far ? '-far' : ''}${opt.sheet ? '-sheet' : ''}${opt.orte ? '-orte' : ''}.png`);
+  if (opt.orte) {
+    const cols = Math.min(4, shots.length);
+    const w = 480;
+    const h = Math.round((w * H) / W);
+    const small = await Promise.all(shots.map((s, i) => sharp(s).resize(w, h).composite([{ input: Buffer.from(`<svg width="70" height="34"><rect width="70" height="34" fill="#000"/><text x="8" y="25" font-size="24" fill="#fff" font-family="sans-serif">${list[i].place ?? (list[i].mood ? 'm1' : 'hin')}</text></svg>`), left: 0, top: 0 }]).toBuffer()));
+    const file = out.replace(/\.png$/, '.jpg');
+    await sharp({ create: { width: cols * (w + 4), height: Math.ceil(small.length / cols) * (h + 4), channels: 3, background: '#000' } }).composite(small.map((input, i) => ({ input, left: (i % cols) * (w + 4), top: Math.floor(i / cols) * (h + 4) }))).jpeg({ quality: 86 }).toFile(file);
+    console.log(file);
+  } else if (shots.length === 1) await sharp(shots[0]).toFile(out);
   else {
     const hw = Math.round(W * 0.7);
     const hh = Math.round(H * 0.7);

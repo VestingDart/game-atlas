@@ -23,8 +23,8 @@ ${LIGHT}
 ${INK}
 uniform sampler2D uColor;
 uniform sampler2D uRelief;
-uniform vec3 uWater;
-uniform vec3 uWaterDeep;
+uniform vec3 uLake;
+uniform vec3 uLakeDeep;
 uniform float uDetail;
 uniform float uGlow;
 uniform vec3 uGlowTint;
@@ -77,7 +77,7 @@ void main() {
     float fr = 0.05 + 0.95 * pow(1.0 - max(dot(wn, v), 0.0), 4.0);
     vec3 r = reflect(-v, wn);
     float spec = pow(max(dot(r, uSunDir), 0.0), 180.0) * 5.0 + pow(max(dot(r, uSunDir), 0.0), 24.0) * 0.25;
-    vec3 body = mix(uWaterDeep, uWater, 0.42 + w1.x * 0.8) * (uSkyColor * 0.9 + uSunColor * 0.35 * max(uSunDir.y, 0.1) * sh);
+    vec3 body = mix(uLakeDeep, uLake, 0.42 + w1.x * 0.8) * (uSkyColor * 0.9 + uSunColor * 0.35 * max(uSunDir.y, 0.1) * sh);
     vec3 wc = mix(body, mix(uHaze, uSkyColor, 0.55), fr * 0.75) + uSunColor * spec * sh;
     col = mix(col, wc, water);
   }

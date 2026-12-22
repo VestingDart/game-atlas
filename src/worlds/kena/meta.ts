@@ -1,7 +1,5 @@
 import type { WorldMeta } from '../../engine/world';
 
-// The diorama is an original valley of its own: layout, place names, buildings and the little
-// spirits are not taken from the game. Only the catalogue facts about the game are.
 export default {
   id: 'kena',
   title: 'Kena: Bridge of Spirits',
@@ -15,22 +13,21 @@ export default {
   lettering: { font: 'brush', text: 'Kena' },
   tint: '#6fe0b8',
   intro:
-    'Ein stilles Tal, moosige Dächer und kleine Wesen, die dir hinterherlaufen. Dieses Tal ist unser eigenes und keine Karte aus dem Spiel, aber vielleicht willst du danach wieder ein paar Gefährten einsammeln.',
+    'Ein stilles Tal, moosige Dächer und kleine Wesen, die dir hinterherlaufen und sich auf jeden Zaun setzen. Es sieht so freundlich aus, dass man jedes Mal vergisst, wie hart die Kämpfe sind.',
   tonight: [
-    'In Ruhe jeden Winkel nach versteckten Gefährten absuchen',
+    'In Ruhe jeden Winkel nach versteckten Rot absuchen',
     'Einen schweren Kampf noch einmal auf höherer Stufe versuchen',
     'Irgendwo stehen bleiben und nur der Musik zuhören',
   ],
   places: [
-    { name: 'Nebelgrund', x: -1, z: 3, text: 'Runde Häuser mit viel zu großen Moosdächern. Am Abend brennt wieder Licht.', view: { dist: 25, yaw: 14, pitch: 30 } },
-    { name: 'Laternenbaum', x: 0, z: -9, y: 5, text: 'Der alte Baum über dem Dorf, behängt mit blauen und warmen Lampen.', view: { dist: 36, yaw: 0, pitch: 14 } },
-    { name: 'Flüsterwald', x: -20, z: 24, text: 'Dunkle Stämme, Leuchtblüten und das Gefühl, dass jemand kichert.', view: { dist: 24, yaw: -25, pitch: 34 } },
-    { name: 'Glockenwiesen', x: 26, z: 3, y: 1, text: 'Helle Wiesen rund um einen schiefen Glockenturm.', view: { dist: 24, yaw: 24, pitch: 26 } },
-    { name: 'Glasofen', x: 27, z: -15, y: 1, text: 'Eine alte Hütte mit Kuppelofen, der noch immer nachglüht.', view: { dist: 21, yaw: 32, pitch: 24 } },
-    { name: 'Dornsenke', x: -23, z: -22, y: 1, text: 'Violette Dornen, grauer Boden. Hier stimmt etwas nicht.', view: { dist: 24, yaw: -30, pitch: 34 } },
-    { name: 'Schleierfall', x: -29, z: -8, y: 2, text: 'Das Wasser fällt in ein stilles Becken, daneben ein guter Platz zum Sitzen.', view: { dist: 25, yaw: -62, pitch: 22 } },
-    { name: 'Steinrund', x: 20, z: 27, y: 1, text: 'Sieben Steine im Gras, in der Mitte ein kleines Licht.', view: { dist: 19, yaw: 20, pitch: 34 } },
-    { name: 'Mondtor', x: 2, z: -31, y: 2, text: 'Ganz oben im Schnee steht ein Ring aus Stein. Der Weg dahin ist lang und still.', view: { dist: 26, yaw: 6, pitch: 10 } },
+    { name: 'Village', kind: 'dorf', x: -1, z: 3, text: 'Das verlassene Dorf. Haus für Haus räumst du es frei, und mit jedem wird es ein bisschen lebendiger.', view: { dist: 25, yaw: 14, pitch: 30 } },
+    { name: 'Village Heart', kind: 'tempel', x: 0, z: -9, y: 5, text: 'Der Kern des Dorfs. Hier laufen am Ende alle Fäden zusammen.', view: { dist: 36, yaw: 0, pitch: 14 } },
+    { name: 'Forgotten Forest', kind: 'natur', x: -20, z: 24, text: 'Dunkle Stämme, leuchtende Blumen und die ersten Knoten der Verderbnis.', view: { dist: 21, yaw: -22, pitch: 17 } },
+    { name: 'Taro’s Tree', kind: 'natur', x: -23, z: -22, y: 3, text: 'Ein kranker Baum in einem kranken Wald. Hier entscheidet sich die Geschichte von Taro.', view: { dist: 27, yaw: -28, pitch: 24 } },
+    { name: 'Fields', kind: 'natur', x: 26, z: 3, y: 1, text: 'Offene Felder und das, was von der Mühle übrig ist. Lange bleibt es hier nicht so friedlich.', view: { dist: 24, yaw: 24, pitch: 24 } },
+    { name: 'Forge', kind: 'werk', x: 27, z: -15, y: 1, text: 'Adiras alte Schmiede. Der Ofen glüht noch, obwohl längst niemand mehr da ist.', view: { dist: 21, yaw: 32, pitch: 24 } },
+    { name: 'Rusu Mountain', kind: 'berg', x: 5, z: -23, y: 2, text: 'Der Weg hinauf in den Schnee. Immer den Laternen nach.', view: { dist: 25, yaw: 66, pitch: 20 } },
+    { name: 'Mountain Shrine', kind: 'tempel', x: 2, z: -31, y: 2, text: 'Der Bergschrein ganz oben. Seinetwegen ist Kena überhaupt hergekommen.', view: { dist: 24, yaw: 42, pitch: 14 } },
   ],
   facts: [
     'Kena war das erste Spiel von Ember Lab, einem Studio, das vorher Animationen und Werbespots machte.',
@@ -52,7 +49,7 @@ export default {
       hazeSun: '#ffe2b0',
       hazeDensity: 0.55,
       dome: { top: '#4a86a0', bottom: '#d8e4d4', clouds: 0.45, cloudColor: '#fff6e8' },
-      water: { shallow: '#eef0e4', deep: '#8fb4b8', foam: '#ffffff' },
+      water: { shallow: '#eef0e4', deep: '#8fb4b8', foam: '#ffffff', lake: ['#5fc4b8', '#1f6a74'] },
       exposure: 1.08,
       saturation: 1.05,
     },
@@ -66,7 +63,7 @@ export default {
       hazeSun: '#27506a',
       hazeDensity: 0.65,
       dome: { top: '#040a18', bottom: '#163444', stars: 1, sunSize: 0.4 },
-      water: { shallow: '#4a6a88', deep: '#101e34', foam: '#a8c8d8' },
+      water: { shallow: '#4a6a88', deep: '#101e34', foam: '#a8c8d8', lake: ['#3a8aa8', '#0c2a48'] },
       exposure: 1.3,
       bloom: 1.7,
     },
