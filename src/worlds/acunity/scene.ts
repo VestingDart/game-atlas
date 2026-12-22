@@ -1,3 +1,4 @@
+import type { Kit } from '../../engine/kit';
 import { Group, type InstancedMesh, type Mesh, type ShaderMaterial } from 'three';
 import { mulberry } from '../../engine/noise';
 import type { SceneBuilder, WorldCtx } from '../../engine/world';
@@ -162,10 +163,25 @@ function city(c: WorldCtx): void {
 }
 
 // ======================================================================= river
+/** A flat strip of water from a to b, a little longer than that to close the bends. */
+function ribbon(k: Kit, a: P2, b: P2, w: number, y: number, keep: (x: number, z: number) => boolean): void {
+  if (!keep(a[0], a[1]) || !keep(b[0], b[1])) return;
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const dx = (b[0] - a[0]) / len;
+  const dz = (b[1] - a[1]) / len;
+  const at = (p: P2, s: number, e: number): P3 => [p[0] - dz * s + dx * e, y, p[1] + dx * s + dz * e];
+  const h = w / 2;
+  k.face([at(a, h, -0.4), at(b, h, 0.4), at(b, -h, 0.4), at(a, -h, -0.4)], { c: '#3f6c7c', ao: 0 });
+}
+
 function riverside(c: WorldCtx): void {
   const near = c.near;
   const k = c.kit('#b7a88a');
-  const banks: P2[] = [];
+  if (!near) {
+    // the overview has no water on its ground, so the Seine is laid on top
+    for (const rv of RIVERS)
+      for (let i = 0; i < rv.path.length - 1; i++) ribbon(k, rv.path[i]!, rv.path[i + 1]!, rv.w, 0.75, (x, z) => Math.hypot(x, z) < R - 0.5);
+  }
   if (near) {
     // quay walls along both banks
     for (const rv of RIVERS) {
@@ -183,7 +199,6 @@ function riverside(c: WorldCtx): void {
             const z = a[1] + (b[1] - a[1]) * t + nz;
             if (water(x, z) < -0.12 || Math.hypot(x, z) > R - 0.6) continue;
             k.box(len / m + 0.14, 0.72, 0.24, { c: (j + i) % 3 ? '#bdae8d' : '#a99a7c', x, y: 0.42, z, ry: (-Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, ao: 0.4 });
-            banks.push([x, z]);
           }
         }
       }
