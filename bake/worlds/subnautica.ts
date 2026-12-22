@@ -1,9 +1,11 @@
 import { defineBake, smooth, clamp, lerp, lineDist, spline } from '../lib/index.ts';
 
 /**
- * An original ocean cube (own layout, not a copy of any game map). The whole floor lies above y = 0 so
- * that the engine treats it as ground; the water surface is a mesh of its own at y = 24 (water.ts).
+ * The crater as an aquarium: the biomes lie where they lie in the game, everything else is our own miniature.
+ * The whole floor lies above y = 0 so that the engine treats it as ground; the water surface is a mesh of its
+ * own at y = 24 (water.ts).
  */
+const WAKE = [[1, 6], [12, 0], [39, -17]] as [number, number][];
 const BRINE = [[-24, 43], [-15, 33], [-4, 31], [3, 23], [12, 24], [15, 34], [13, 43]] as const;
 
 export default defineBake({
@@ -22,13 +24,13 @@ export default defineBake({
       t.range([[-43, -6], [-40, -30], [-26, -42], [-10, -43]], { h: 8, w: 9 });
       t.range([[24, -43], [40, -34], [43, -14]], { h: 7, w: 8 });
       t.range([[43, -4], [42, 16], [43, 34]], { h: 4, w: 7 });
-      // bed of the wrecked freighter
-      t.crater(4, -5, { r: 11, depth: 2.6, rim: 0.9, flat: 0.55 });
-      // fungus shelf in the east, glow hole in the west
-      t.plateau([[17, -24], [30, -27], [36, -15], [28, -5], [17, -11]], { h: 11, edge: 3, rough: 2.5 });
-      t.level([[20, -22], [29, -23], [32, -15], [26, -9], [20, -12]], 11, 2.5);
-      t.crater(-18, -13, { r: 6, depth: 7, rim: 0.9, flat: 0.45 });
-      t.canyon([[-42, 4], [-32, -1], [-27, -9], [-30, -20]], { w: 6, depth: 8, rough: 1.3 });
+      // the Aurora ploughed a long bed into the slope in the east
+      t.valley([[1, 6], [12, 0], [39, -17]], { w: 13, depth: 0, floor: 15, flat: 0.6 });
+      // mushroom shelf in the west, the cave behind it, black trench in the far corner
+      t.plateau([[-42, -15], [-29, -17], [-23, -8], [-27, 1], [-42, 3]], { h: 11.5, edge: 3, rough: 2.2 });
+      t.level([[-39, -13], [-30, -14], [-26, -8], [-29, -1], [-39, 0]], 11.5, 2.5);
+      t.crater(-14, -15, { r: 6, depth: 7, rim: 0.9, flat: 0.45 });
+      t.canyon([[-43, -25], [-34, -27], [-27, -32], [-24, -43]], { w: 7, depth: 9, rough: 1.3 });
       // brine river and ember cauldron close to the front glass
       t.valley(BRINE, { w: 6.5, depth: 0, floor: 3, flat: 0.35 });
       t.crater(29, 29, { r: 10, depth: 11, rim: 1.4, flat: 0.45 });
@@ -52,9 +54,10 @@ export default defineBake({
       t.layer('flowers', (p) => zone(p.x, p.z, 20, 11, 14), { colors: ['#4a3b36', '#70503a', '#b0562c'], plant: 'grass' });
       t.layer('dirt', (p) => smooth(40, 47, reef(p.x, p.z)), { colors: ['#142638', '#1f3a4e', '#345564', '#4f7078'] });
       t.layer('rock', (p) => smooth(1.0, 1.7, p.slope), { colors: ['#1c2730', '#33434a', '#566360', '#848a76'] });
-      t.layer('alien', (p) => zone(p.x, p.z, 26, -16, 10), { colors: ['#132f3c', '#1d5058', '#2f7672', '#58a68c'], plant: 'shroom', glow: 0 });
-      t.layer('crystal', (p) => zone(p.x, p.z, -18, -13, 6), { colors: ['#241238', '#48206a', '#7b3aa0', '#b06ad0'], plant: 'jelly', glow: 0.14 });
-      t.layer('ash', (p) => clamp(zone(p.x, p.z, -31, -6, 9) + zone(p.x, p.z, -30, -20, 7)) * smooth(14, 9, p.h), { colors: ['#05090f', '#0d141d', '#1a222c', '#2b323a'], plant: 'thorn' });
+      t.layer('alien', (p) => zone(p.x, p.z, -33, -7, 10), { colors: ['#132f3c', '#1d5058', '#2f7672', '#58a68c'], plant: 'shroom', glow: 0 });
+      t.layer('crystal', (p) => zone(p.x, p.z, -14, -15, 6), { colors: ['#241238', '#48206a', '#7b3aa0', '#b06ad0'], plant: 'jelly', glow: 0.14 });
+      t.layer('dirt', (p) => smooth(9, 5, lineDist(p.x, p.z, WAKE).d + t.blob(p.x, p.z, 4) * 2), { colors: ['#1c2a30', '#34444a', '#54605e', '#7c7c70'] });
+      t.layer('ash', (p) => clamp(zone(p.x, p.z, -35, -28, 9) + zone(p.x, p.z, -26, -36, 7)) * smooth(15, 10, p.h), { colors: ['#05090f', '#0d141d', '#1a222c', '#2b323a'], plant: 'thorn' });
       const line = spline(BRINE, 0.6);
       const brine = (x: number, z: number) => lineDist(x, z, line).d + t.blob(x, z, 3) * 1.1;
       t.layer('swamp', (p) => smooth(5, 3, brine(p.x, p.z)), { colors: ['#0d211c', '#16392a', '#285436', '#47703e'], plant: 'river' });
@@ -74,7 +77,7 @@ export default defineBake({
         const glowing = t.E[p.i]! > 0.05 ? 0.25 : 1;
         return [lerp(c[0], 0.02, d * glowing), lerp(c[1], 0.13, d * 0.82 * glowing), lerp(c[2], 0.23, d * 0.6 * glowing)];
       });
-      t.clear((x, z) => smooth(2.4, 4, Math.hypot(x + 12, z - 8)) * smooth(2.6, 4, Math.hypot(x + 5, z + 28)) * smooth(8, 11, Math.hypot(x - 4, z + 5)));
+      t.clear((x, z) => smooth(2.4, 4, Math.hypot(x + 12, z - 8)) * smooth(2.6, 4, Math.hypot(x + 5, z + 28)) * smooth(5, 8, lineDist(x, z, WAKE).d));
     },
   },
 });

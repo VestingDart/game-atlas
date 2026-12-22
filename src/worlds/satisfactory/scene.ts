@@ -3,11 +3,11 @@ import { giantTree } from '../../engine/models';
 import { solidMaterial } from '../../engine/materials';
 import type { SceneBuilder } from '../../engine/world';
 import { CAST } from '../../engine/shadow';
-import { CONCRETE, CONCRETE2, COPPER, CYAN, LAMP, PETROL, STEEL, conveyors, furnace, gantry, hall, powerLine, ropeway, skySling, spinners, tank } from './factory';
+import { CONCRETE, CONCRETE2, COPPER, CYAN, LAMP, PETROL, STEEL, conveyors, furnace, gantry, hall, powerLine, ropeway, spaceElevator, spinners, stackedCaps, tank } from './factory';
 
 const build: SceneBuilder = (ctx) => {
   const Y = 2.3;
-  skySling(ctx);
+  spaceElevator(ctx, -2, 13);
 
   // ---- foundations: a grid of concrete tiles under every machine block
   {
@@ -19,6 +19,7 @@ const build: SceneBuilder = (ctx) => {
     pad(-30, 22, 8, 3);
     pad(-11, 21, 7, 4);
     pad(-28, 5, 6, 3);
+    pad(-25, 12, 8, 2);
     pad(-13, 6, 6, 2);
     pad(-32, 11, 4, 3);
     pad(27, -32, 5, 5, 2.0);
@@ -49,7 +50,16 @@ const build: SceneBuilder = (ctx) => {
     spinners(ctx, press, at.filter((_, i) => i % 2 === 1).map((p) => ({ ...p, y: top + 0.55 })), 'press', 2.6);
   }
 
-  // ---- halls, tanks, silos behind the sling
+  // ---- second line: assemblers between the halls and the elevator
+  {
+    const at = [-24, -20.6, -17.2, -13.8, -10.4].map((x) => ({ x, z: 13.2 }));
+    ctx.instances(gantry(ctx.kit()), at.map((p) => ({ ...p, y: top, s: 1.3, ry: 180 })), { glow: 2.4 }, true);
+    const wheel = ctx.kit(PETROL).cyl(0.4, 0.4, 0.5, { rz: 90, x: 0.25, n: 10 });
+    for (let a = 0; a < 3; a++) wheel.box(0.52, 0.1, 0.84, { c: COPPER, rx: a * 60, ao: 0 });
+    spinners(ctx, wheel, at.map((p) => ({ ...p, y: top + 1.05 })), 'roll', 1.7);
+  }
+
+  // ---- halls, tanks, silos
   {
     ctx.mesh(hall(ctx.kit(), 7, 4.4, 1.9), { x: -23, y: top, z: 7 }, { glow: 2.6 });
     ctx.mesh(hall(ctx.kit(), 5, 3.6, 1.5), { x: -9, y: top, z: 7.6 }, { glow: 2.6 });
@@ -73,7 +83,8 @@ const build: SceneBuilder = (ctx) => {
       [[-33, top + 0.55, 26], [-30, top + 0.55, 26], [-15, top + 0.55, 26], [-12.6, top + 0.55, 24.8], [1.5, top + 0.55, 24.8]],
       [[1.5, top + 0.55, 29.3], [-13, top + 0.55, 29.3], [-15.5, top + 0.55, 27.8], [-30, top + 0.55, 27.8], [-31.5, top + 0.55, 20]],
       [[-29, top + 0.7, 21], [-29, top + 0.9, 17], [-14, top + 0.9, 17], [-11, top + 1.0, 19.6], [1.8, top + 0.6, 19.8], [1.8, top + 0.6, 22]],
-      [[-23, top + 0.6, 9.4], [-23, top + 1.0, 11], [-19, top + 0.9, 10], [-11, top + 0.7, 10], [-6, top + 0.6, 10], [-3, top + 0.6, 8]],
+      [[-23, top + 0.6, 9.4], [-23, top + 1.0, 11], [-19, top + 0.9, 10], [-12, top + 0.7, 10.6], [-8.5, top + 0.7, 11.6], [-6.4, top + 0.9, 12.2]],
+      [[-27, top + 0.6, 15.6], [-14, top + 0.6, 15.6], [-9, top + 0.8, 14.8], [-6.4, top + 0.9, 14]],
     ],
     Y,
   );
@@ -115,7 +126,7 @@ const build: SceneBuilder = (ctx) => {
     });
   }
 
-  // ---- power lines and the ropeway to the basalt steps and over to the salt terraces
+  // ---- power lines and the ropeway to the basalt steps and over to the dunes
   powerLine(ctx, [[3.5, 30], [9, 27.5], [15, 28], [20, 30.5], [24, 31]]);
   powerLine(ctx, [[-31, 8], [-31, 1], [-32, -5]]);
   powerLine(ctx, [[-12, 2], [-11, -10], [-2, -17], [8, -21], [18, -23], [26, -27]], 3);
@@ -139,7 +150,7 @@ const build: SceneBuilder = (ctx) => {
     for (let i = 0; i < (ctx.near ? 3 : 1); i++) ctx.plume({ x: x - 2 + i * 2, y: y + 5.1, z: z - 0.8, color: '#8f8884', n: 18, height: 6, size: [0.45, 2.2], alpha: 0.5, drift: [2.6, -0.6], life: 9 });
   }
 
-  // ---- outpost on the salt terraces
+  // ---- oil outpost in the dunes
   {
     const y = 2.18;
     ctx.mesh(hall(ctx.kit(), 5.5, 3.2, 1.5), { x: 31, y, z: -31 }, { glow: 2.6 });
@@ -159,7 +170,7 @@ const build: SceneBuilder = (ctx) => {
       });
   }
 
-  // ---- miners on the copper flats
+  // ---- miners in the rocky desert
   {
     const k = ctx.kit(STEEL);
     k.box(1.3, 0.3, 1.3, { c: CONCRETE2 });
@@ -175,7 +186,7 @@ const build: SceneBuilder = (ctx) => {
     ctx.mesh(ore, {});
   }
 
-  // ---- basalt organ: hexagonal columns on the steps
+  // ---- spires: hexagonal columns above the coast
   {
     const col = ctx.kit('#48505c').cyl(0.5, 0.55, 1, { n: 6, smooth: false }).cyl(0.44, 0.44, 0.04, { n: 6, smooth: false, y: 1, c: '#6d7784' });
     const list: { x: number; z: number; y: number; s: number; ry: number }[] = [];
@@ -194,20 +205,26 @@ const build: SceneBuilder = (ctx) => {
     if (ctx.near) ctx.fall([[-31, ctx.h(-31, -24) + 0.3, -24], [-29.4, ctx.h(-29.4, -21.5) + 0.3, -21.5], [-28, ctx.h(-28, -19) + 0.15, -19], [-25, ctx.h(-25, -14) + 0.15, -14]], { w: 0.7 });
   }
 
-  // ---- giant glass-leaf trees in the violet wood and lantern bulbs in the lagoon grove
+  // ---- titan trees in the north, stacked mushrooms in the blue crater
   {
-    const g = giantTree({ h: 7, r: 3.4, bark: '#4c3f4f', leaf: '#54367a', leafTip: '#b98ad0', leaves: 0.5, limbs: 7, seed: 12 });
-    const spots = [[-6, -28, 1.1], [6, -33, 0.85], [13, -24, 0.95], [-12, -20, 0.7]] as const;
-    for (const [x, z, s] of spots.slice(0, ctx.near ? 4 : 2)) {
+    const g = giantTree({ h: 11, r: 4.6, bark: '#6a5a4c', leaf: '#2f5c3a', leafTip: '#9cc062', leaves: 0.55, limbs: 8, seed: 12 });
+    const spots = [[7, -30, 1.1], [14, -25, 0.95], [1, -35, 0.85], [-9, -27, 0.72], [18, -33, 0.7]] as const;
+    for (const [x, z, s] of spots.slice(0, ctx.near ? 5 : 2)) {
       ctx.mesh(g.wood, { x, z, s, ground: true, y: -0.2 });
       ctx.mesh(g.crown, { x, z, s, ground: true, y: -0.2 }, { leaf: 1, thin: 0.8 });
     }
-    const bulb = ctx.kit('#2f5a55');
-    bulb.tube([[0, 0, 0], [0.25, 1.1, 0], [0.1, 2.1, 0.1], [0.55, 2.7, 0.15]], (t) => 0.2 - 0.12 * t, { n: 6 });
-    bulb.ball(0.5, { x: 0.6, y: 1.85, z: 0.15, c: '#7ff0d0', glow: 1.3, n: 9, squash: 1.2 }).cone(0.56, 0.36, { x: 0.6, y: 2.92, z: 0.15, c: '#1f4a50', n: 9 });
-    for (let a = 0; a < 5; a++) bulb.tube([[0, 0.1, 0], [Math.sin(a * 1.26) * 0.6, 0.55, Math.cos(a * 1.26) * 0.6], [Math.sin(a * 1.26) * 1.1, 0.25, Math.cos(a * 1.26) * 1.1]], (t) => 0.14 - 0.12 * t, { n: 4, c: '#3f8576' });
-    const at = [[5, 31, 1.2], [8.5, 35, 0.9], [13, 32, 1.4], [11, 38, 0.8], [4, 36.5, 0.7], [15, 36.5, 1.0], [2.5, 33.5, 0.8]] as const;
-    ctx.instances(bulb, at.map(([x, z, s], i) => ({ x, z, s, ry: i * 83 })), { glow: 2.2 });
+    const at = [[9.5, 34, 6.4, 3, '#3f6fae', '#a8e8ff'], [5, 32, 4.4, 2, '#7a62b4', '#ffc0f0'], [13.6, 31, 5.2, 3, '#4a88b4', '#9affea'], [13, 37, 3.8, 2, '#6a5cae', '#c8c0ff'], [6.4, 37.4, 4.6, 2, '#3f7fa8', '#a8e8ff'], [16, 34.4, 3.0, 1, '#8a62a8', '#ffc0f0']] as const;
+    for (const [x, z, h, n, c, rim] of at) ctx.mesh(stackedCaps(ctx.kit(), h, n, c, rim), { x, z, ry: x * 31, ground: true }, { glow: 2 });
+    if (ctx.near) {
+      const small = stackedCaps(ctx.kit(), 1, 1, '#5a78b4', '#b8f0ff');
+      const list: { x: number; z: number; s: number; ry: number }[] = [];
+      for (let i = 0; i < 260; i++) {
+        const x = 1 + ctx.rnd() * 18;
+        const z = 25 + ctx.rnd() * 18;
+        if (ctx.mask('pit', x, z) > 0.4 && ctx.dry(x, z)) list.push({ x, z, s: 0.5 + ctx.rnd() ** 2 * 1.6, ry: ctx.rnd() * 360 });
+      }
+      ctx.instances(small, list, { glow: 2 });
+    }
   }
 
   // ---- arches of dark stone in the meadows
@@ -221,9 +238,18 @@ const build: SceneBuilder = (ctx) => {
     ctx.mesh(k, {});
   }
 
-  // ---- the Glutkessel breathes
-  ctx.plume({ x: 31, z: 32, y: ctx.h(31, 32) + 0.4, color: '#5a5254', hot: '#ff8a3a', n: 24, height: 9, size: [1, 3.6], alpha: 0.55, drift: [4, 1], life: 11 });
-  ctx.glow({ x: 31, z: 32, y: ctx.h(31, 32) + 1, color: '#ff6a1f', size: 4.5, power: 0.5, pulse: 0.3 });
+  // ---- swamp: uranium shines through the mist
+  {
+    const k = ctx.kit('#3a4238');
+    for (const [x, z, r] of [[38.5, 26.5, 1.0], [30.5, 31, 0.8], [24, 29.6, 0.7], [40.5, 40, 0.8]] as const) {
+      const y = ctx.h(x, z) - 0.15;
+      k.rock(r, { x, y, z, seed: 3, c: '#38443a' });
+      for (let i = 0; i < 5; i++) k.spire(r * 0.24, r * (0.9 + (i % 3) * 0.5), 5, { x: x + Math.sin(i * 2.4) * r * 0.6, z: z + Math.cos(i * 2.4) * r * 0.6, y: y + r * 0.35, rx: Math.cos(i * 2.4) * 22, rz: -Math.sin(i * 2.4) * 22, c: '#7dff5a', glow: 1.3, ao: 0 });
+      if (ctx.near) ctx.glow({ x, y: y + 1, z, color: '#7dff5a', size: 4.5, power: 0.35, pulse: 0.2 });
+    }
+    ctx.mesh(k, {}, { glow: 2.2 });
+    ctx.plume({ x: 32, z: 30, y: ctx.h(32, 30) + 0.3, color: '#b8c4a8', n: 22, height: 1.6, size: [2, 5], spread: 11, alpha: 0.2, drift: [1.2, 0.3], life: 14 });
+  }
 
   // ---- yard lamps: the night shift lives on these
   {
@@ -236,9 +262,12 @@ const build: SceneBuilder = (ctx) => {
   }
 
   // ---- nature
-  ctx.plant('spruce', { mask: 'violet', n: 2600, size: [0.6, 1.3], tint: ['#c9a2ff', '#a986e0', '#8f78c8'] });
-  ctx.plant('coral', { mask: 'teal', n: 520, size: [0.45, 1.1], tint: ['#59c6c0', '#8a7ad0', '#4f8aa0'] });
-  ctx.plant('reed', { mask: 'teal', n: 700, size: [0.4, 0.8], tint: ['#7fd0c0'] });
+  ctx.plant('spruce', { mask: 'north', n: 2600, size: [0.7, 1.5], tint: ['#c8ffd8', '#ffffff', '#e8ffb0'] });
+  ctx.plant('coral', { mask: 'pit', n: 420, size: [0.35, 0.9], tint: ['#59a6e0', '#8a7ad0', '#4f8ac0'] });
+  ctx.plant('broad', { mask: 'red', n: 900, size: [0.6, 1.5], tint: ['#ff7a50', '#ff5a40', '#e0903a'] });
+  ctx.plant('jungle', { mask: 'swamp', n: 420, size: [0.8, 1.8], tint: ['#d8e0a0', '#a8c088'] });
+  ctx.plant('reed', { mask: 'swamp', n: 1200, size: [0.35, 0.8] });
+  ctx.plant('dead', { mask: 'swamp', n: 90, size: [0.8, 1.7] });
   ctx.plant('broad', { mask: 'grove', n: 600, size: [0.5, 1.0] });
   ctx.plant('boulder', { n: 650, size: [0.15, 0.55], maxSlope: 1.2, tint: ['#cfc8d0', '#a89f9a'], area: (x, z) => (Math.hypot(x + 17, z - 19) < 20 ? 0 : 1) });
   ctx.plant('bush', { n: 900, size: [0.2, 0.45], area: (x, z) => (z > 30 && x < 2 ? 1 : x > 10 && z > -12 && z < 24 ? 1 : 0), maxSlope: 0.8 });

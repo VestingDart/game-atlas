@@ -1,6 +1,6 @@
 /**
- * Eigene Entwürfe für Kupferholm: Maschinen, Förderbänder, Seilbahn, Masten und die Himmelsschleuder.
- * Palette: Kupferbernstein und Petrol auf Beton, warmes Lampenlicht.
+ * Machines, belts, ropeway, pylons and the space elevator, all of our own design.
+ * Palette: copper amber and petrol on concrete, warm lamps.
  */
 import { Matrix4, Object3D, Quaternion, Vector3, type InstancedMesh } from 'three';
 import type { Kit } from '../../engine/kit';
@@ -265,121 +265,85 @@ export function ropeway(ctx: WorldCtx, pts: P3[], speed = 1.6): void {
 }
 
 /**
- * Die Himmelsschleuder: eine Startschiene, die flach aus dem Werk läuft, sich über die Bucht hebt und steil in den
- * Himmel zeigt. Spulenringe, A-Böcke, eine Ladehalle am Fuß. Frachtschlitten beschleunigen und fliegen davon.
+ * The space elevator: octagonal base with four buttresses, a lattice shaft, and a cable that leaves the picture.
+ * Two cargo pods pass each other on the way to orbit.
  */
-export function skySling(ctx: WorldCtx): void {
-  const z = 13.5;
-  // side profile x/y: flat run, then a long upward curve
-  const prof: [number, number][] = [[-29, 3.6], [-20, 3.6], [-12, 3.8], [-5, 4.6], [1, 6.2], [7, 8.8], [12, 12.2], [16.5, 16.4], [20, 21], [22.6, 25.6]];
-  const fine: P3[] = [];
-  for (let i = 0; i < prof.length - 1; i++) {
-    const [p0, p1, p2, p3] = [prof[Math.max(0, i - 1)]!, prof[i]!, prof[i + 1]!, prof[Math.min(prof.length - 1, i + 2)]!];
-    for (let j = 0; j < 5; j++) {
-      const t = j / 5;
-      const f = (q: 0 | 1) => 0.5 * (2 * p1[q] + (p2[q] - p0[q]) * t + (2 * p0[q] - 5 * p1[q] + 4 * p2[q] - p3[q]) * t * t + (3 * p1[q] - p0[q] - 3 * p2[q] + p3[q]) * t * t * t);
-      fine.push([f(0), f(1), z]);
-    }
-  }
-  fine.push([prof[prof.length - 1]![0], prof[prof.length - 1]![1], z]);
-
+export function spaceElevator(ctx: WorldCtx, x: number, z: number): void {
+  const ORANGE = '#e8862e';
+  const PALE = '#d8d2c4';
+  const H = 15;
   const k = ctx.kit(CONCRETE);
-  // twin rails with sleepers
-  for (const s of [0.55, -0.55]) {
-    k.tube(fine.map((p) => [p[0], p[1], p[2] + s] as P3), 0.29, { c: '#d8d2c4', n: 6 });
-    k.tube(fine.map((p) => [p[0], p[1] - 0.5, p[2] + s * 0.6] as P3), 0.19, { c: COPPER, n: 5 });
-  }
-  for (let i = 1; i < fine.length; i += 2) {
-    const [x, y] = fine[i]!;
-    k.beam([x, y - 0.05, z - 0.62], [x, y - 0.05, z + 0.62], 0.16, { c: STEEL });
-    k.beam([x, y - 0.5, z], [fine[i - 1]![0], fine[i - 1]![1], z], 0.1, { c: STEEL });
-  }
-  // coil rings, wider and denser towards the muzzle
-  const l = track(fine);
-  const p = new Vector3();
-  const q = new Vector3();
-  const coils: { s: number; r: number }[] = [];
-  for (let s = 9; s < l.total; s += 4.6) coils.push({ s, r: 1.25 + 0.55 * (s / l.total) });
-  coils.push({ s: l.total - 0.4, r: 2.3 });
-  for (const c of coils) {
-    l.at(c.s, p);
-    l.at(Math.min(l.total - 0.01, c.s + 0.3), q);
-    const tilt = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI || 55;
-    k.at({ x: p.x, y: p.y + 0.15, z, rz: tilt }, (g) => {
-      g.at({ ry: 90 }, (h) => {
-        h.hoop(c.r, 0.31, { y: -c.r, c: COPPER, n: 22 });
-        h.hoop(c.r * 0.82, 0.07, { y: -c.r * 0.82, c: CYAN, glow: 1.9, n: 22, z: 0.16 });
+  k.cyl(4.7, 5.1, 0.7, { n: 8, smooth: false, c: CONCRETE2 }).cyl(4.0, 4.3, 0.5, { y: 0.7, n: 8, smooth: false, c: PALE });
+  k.lathe([[4.32, 0.72], [4.36, 0.98]], { n: 8, smooth: false, c: ORANGE, open: true, ao: 0 });
+  k.ring(8, 4.52, (q, i) => {
+    q.box(0.9, 0.34, 0.5, { y: 0.7, c: i % 2 ? STEEL : ORANGE }).box(0.4, 0.12, 0.06, { y: 0.86, z: 0.27, c: LAMP, glow: 2, ao: 0 });
+  });
+  // buttresses: broad feet, bending into the shaft
+  k.ring(4, 0, (q) => {
+    q.tube([[0, 0.6, 4.3], [0, 3.4, 3.7], [0, 6.6, 2.5], [0, 9.6, 1.5], [0, 12.4, 1.15]], (t) => 0.78 - t * 0.42, { n: 6, c: PALE });
+    q.tube([[0, 1.0, 4.75], [0, 3.8, 4.15], [0, 7.0, 2.9], [0, 9.8, 1.85]], (t) => 0.2 - t * 0.08, { n: 5, c: ORANGE });
+    q.box(1.9, 1.5, 1.7, { y: 1.1, z: 3.9, c: PALE, top: 0.8 }).box(1.5, 0.36, 0.08, { y: 1.7, z: 4.72, c: CYAN, glow: 1.4, ao: 0 });
+    for (let i = 0; i < 4; i++) q.beam([-0.2, 3 + i * 2.2, 3.5 - i * 0.75], [0.2, 3.4 + i * 2.2, 1.0], 0.14, { c: STEEL });
+  }, 45);
+  // shaft: four rails with rings and diagonals
+  for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) k.box(0.3, H, 0.3, { x: sx * 0.95, z: sz * 0.95, y: 1, c: STEEL });
+  for (let i = 0; i < 9; i++) {
+    const y = 1.6 + i * 1.65;
+    for (let q = 0; q < 4; q++)
+      k.at({ ry: q * 90 }, () => {
+        k.box(2.2, 0.16, 0.2, { y, z: 0.95, c: i % 3 ? STEEL : ORANGE });
+        k.beam([-0.95, y, 0.95], [0.95, y + 1.6, 0.95], 0.08, { c: '#6a7076' });
       });
-      for (let a = 0; a < 6; a++) g.box(0.46, 0.34, 0.34, { c: PETROL, y: Math.cos((a * Math.PI) / 3) * c.r - 0.17, z: Math.sin((a * Math.PI) / 3) * c.r, ao: 0 });
-    });
+    if (i % 3 === 1) k.hoop(1.75, 0.09, { rx: 90, y, z: -1.75, c: CYAN, glow: 1.5, n: 28 });
   }
-  // A-frames down to ground or sea
-  for (const x of [-24, -17, -10, -3.5, 3, 9.5, 14.5, 19]) {
-    let y = 0;
-    for (let i = 1; i < fine.length; i++) if (fine[i]![0] >= x) { y = fine[i]![1] - 0.55; break; }
-    const g = Math.max(-1.2, ctx.h(x, z)) - 0.2;
-    const spread = 0.9 + (y - g) * 0.16;
-    for (const s of [1, -1]) {
-      k.tube([[x, g, z + s * spread], [x, y, z + s * 0.45]], (t) => 0.55 - 0.28 * t, { c: CONCRETE, n: 6 });
-      k.box(0.9, 0.5, 0.9, { x, y: g, z: z + s * spread, c: CONCRETE2 });
-    }
-    for (let h = 0.45; h < 0.95; h += 0.3) k.beam([x, g + (y - g) * h, z - spread + (spread - 0.45) * h], [x, g + (y - g) * h, z + spread - (spread - 0.45) * h], 0.14, { c: COPPER });
+  // head: a crown the cable runs out of
+  k.at({ y: H + 1 }, () => {
+    k.cyl(2.5, 1.5, 0.8, { n: 8, smooth: false, c: PALE }).cyl(2.6, 2.6, 0.3, { y: 0.8, n: 8, smooth: false, c: ORANGE });
+    k.ring(4, 1.9, (q) => q.box(0.5, 1.7, 0.4, { y: 1.1, c: STEEL, top: 0.5 }).ball(0.12, { y: 2.75, c: '#ff5a3c', glow: 3, n: 6, ao: 0 }), 45);
+    k.cyl(0.34, 0.6, 1.4, { y: 1.1, c: STEEL, n: 8 });
+  });
+  const TOP = 118;
+  for (const [sx, sz] of [[0.28, 0], [-0.28, 0], [0, 0.28]] as const) k.cyl(0.05, 0.07, TOP, { x: sx, z: sz, y: H + 2, c: '#c9c4ba', n: 4, ao: 0 });
+  for (let y = H + 8; y < TOP; y += 7) k.box(0.66, 0.1, 0.5, { y, c: STEEL, ao: 0 }).ball(0.09, { y: y + 0.1, c: LAMP, glow: 2.4, n: 6, ao: 0 });
+  const y0 = ctx.h(x, z) - 0.1;
+  ctx.mesh(k, { x, z, y: y0, ry: 12 }, { glow: 2.6, paint: 0.5 });
+  if (ctx.near) {
+    ctx.glow({ x, z, y: y0 + 2.4, color: LAMP, size: 11, power: 0.22 });
+    ctx.plume({ x, z, y: y0 + 1, color: '#d8d4cc', n: 16, height: 2.6, size: [0.5, 2.4], spread: 4.2, alpha: 0.28, drift: [0.8, 0.2], life: 7 });
   }
-  // two long stay masts at the steep end
-  for (const s of [1, -1]) {
-    k.tube([[13, -0.6, z + s * 6.5], [15.5, 12, z + s * 3.2], [17, 22, z + s * 1.1]], (t) => 0.55 - 0.4 * t, { c: CONCRETE, n: 7 });
-    k.beam([17, 22, z + s * 1.1], [21.4, 23.4, z + s * 0.6], 0.09, { c: STEEL }).beam([17, 22, z + s * 1.1], [9, 10.3, z + s * 0.6], 0.09, { c: STEEL });
-    k.ball(0.24, { x: 17, y: 22.05, z: z + s * 1.1, c: '#ff5a3c', glow: 3, n: 8 });
-  }
-  ctx.mesh(k, {}, { glow: 2.6, paint: 0.6 });
 
-  // loading hall at the breech
-  const h = ctx.kit(CONCRETE);
-  h.box(6.2, 0.5, 5.4, { c: CONCRETE2 });
-  for (const s of [1, -1]) {
-    h.box(5.6, 2.4, 1.1, { c: '#bdb5a5', z: s * 1.95, y: 0.5, top: 0.9 });
-    h.box(5.7, 0.35, 1.2, { c: COPPER, z: s * 1.95, y: 2.2 });
-    h.windows(4.6, 0.55, 9, 1, { y: 1.2, z: s * 2.51, ry: s > 0 ? 0 : 180, c: LAMP });
-    h.at({ x: -3.9, z: s * 1.8 }, (g) => tank(g, 0.8, 1.9));
-  }
-  h.box(1.8, 0.7, 4.2, { c: PETROL, x: -1.6, y: 2.9, top: 0.85 }).windows(1.2, 0.3, 4, 1, { x: -1.6, y: 3.08, z: 2.07, c: CYAN });
-  h.cyl(0.05, 0.09, 2.4, { c: STEEL, x: -1.6, y: 3.6, n: 5 }).ball(0.14, { c: '#ff5a3c', x: -1.6, y: 6, glow: 3, n: 6 });
-  ctx.mesh(h, { x: -28, y: ctx.h(-28, z) - 0.05, z }, { glow: 2.6 });
-
-  // cargo sleds: slow out of the hall, then faster, off the muzzle and fading upwards
-  const sled = ctx.kit('#e4ddcc');
-  sled.lathe([[0.3, -0.9], [0.5, -0.4], [0.45, 0.5], [0.05, 1.25]], { rz: -90, y: 0.62, n: 8, smooth: false });
-  sled.box(1.1, 0.22, 1.0, { c: COPPER, y: 0.14 });
-  for (const s of [1, -1]) sled.box(0.6, 0.08, 0.3, { c: PETROL, x: -0.6, y: 0.62, z: s * 0.55, ry: s * 25 });
-  sled.cyl(0.26, 0.26, 0.12, { rz: -90, x: -0.9, y: 0.62, c: CYAN, glow: 3, n: 8 });
-  const geo = sled.build();
-  const last = fine[fine.length - 1]!;
-  const prev = fine[fine.length - 3]!;
-  const dir = new Vector3(last[0] - prev[0], last[1] - prev[1], 0).normalize();
-  const n = ctx.near ? 3 : 1;
-  for (let i = 0; i < n; i++) {
-    const m = ctx.mesh(geo, {}, { glow: 3, paint: 0.3 });
-    m.rotation.order = 'ZYX';
-    const halo = ctx.near ? ctx.glow({ color: CYAN, size: 1.7, power: 0.5 }) : null;
+  // cargo pods: brake at the crown, race up the cable
+  const pod = ctx.kit(PALE);
+  pod.lathe([[0.3, -1.1], [0.72, -0.7], [0.78, 0.5], [0.4, 1.15], [0.2, 1.25]], { n: 10, smooth: false });
+  pod.lathe([[0.8, -0.2], [0.81, 0.15]], { n: 10, smooth: false, c: ORANGE, open: true, ao: 0 });
+  for (let i = 0; i < 4; i++) pod.at({ ry: i * 90 }, () => pod.box(0.3, 0.16, 0.06, { z: 0.72, y: 0.55, c: CYAN, glow: 2.2, ao: 0 }));
+  pod.cyl(0.34, 0.2, 0.25, { y: -1.35, c: CYAN, glow: 2.6, n: 8, ao: 0 });
+  const geo = pod.build();
+  for (let i = 0; i < 2; i++) {
+    const m = ctx.mesh(geo, { x, z, ry: 12 }, { glow: 3, paint: 0.3 });
+    const halo = ctx.near ? ctx.glow({ color: CYAN, size: 2.6, power: 0.45 }) : null;
     const move = (t: number) => {
-      const u = ((t / 9 + i / n) % 1) * 1.25;
-      const s = u * u * (l.total + 22);
-      if (s < l.total) {
-        l.at(s, p);
-        l.at(Math.min(l.total - 0.01, s + 0.4), q);
-      } else {
-        p.set(last[0], last[1], z).addScaledVector(dir, s - l.total);
-        q.copy(p).add(dir);
-      }
-      m.position.copy(p);
-      m.rotation.set(0, 0, Math.atan2(q.y - p.y, q.x - p.x || 0.01));
-      m.visible = s < l.total + 24;
-      if (halo) {
-        halo.position.set(p.x - Math.cos(m.rotation.z), p.y + 0.5 - Math.sin(m.rotation.z), z);
-        halo.visible = m.visible;
-      }
+      const u = (t / 22 + i * 0.5) % 1;
+      const w = Math.abs(u * 2 - 1);
+      const y = y0 + 2.4 + (1 - w) ** 2.4 * 95;
+      m.position.y = y;
+      if (halo) halo.position.set(x, y - 1.2, z);
     };
-    move(3.4);
+    move(5);
     ctx.tick(move);
   }
+}
+
+/** Mushroom giants of the crater: up to three caps on one stem, hollow below, lit from within. */
+export function stackedCaps(k: Kit, h: number, caps: number, c: string, rim: string): Kit {
+  k.tube([[0, -0.3, 0], [0.12 * h, h * 0.35, 0.05], [0.02, h * 0.7, 0], [0.08, h, 0]], (t) => h * (0.075 - t * 0.035), { c: '#aab4c4', tip: '#d8e4ea', n: 7 });
+  for (let i = 0; i < caps; i++) {
+    const y = h * (1 - i * 0.33);
+    const r = h * [0.3, 0.24, 0.33][i]!;
+    const x = h * [0.07, -0.06, 0.05][i]!;
+    k.lathe([[r * 0.18, y - r * 0.24], [r, y - r * 0.16], [r * 0.9, y + r * 0.1], [r * 0.5, y + r * 0.3], [0.04, y + r * 0.36]], { x, n: 14, smooth: true, c, glow: 0.12, ao: 0.2 });
+    k.hoop(r * 0.99, h * 0.012, { x, y: y - r * 0.15, z: -r * 0.99, rx: 90, c: rim, glow: 1.4, n: 18 });
+    for (let j = 0; j < 6; j++) k.ball(r * 0.06, { x: x + Math.sin(j * 2.4) * r * 0.55, z: Math.cos(j * 2.4) * r * 0.55, y: y + r * 0.13, c: rim, glow: 0.9, n: 6, ao: 0 });
+  }
+  return k;
 }

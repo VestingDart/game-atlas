@@ -34,11 +34,13 @@ und Kartenmaler, auf keinen Fall wie automatisch zusammengewürfelt. Qualität g
 - Mehrere Leute teilen sich vier Prozessorkerne und eine Kamera. Befehle kurz halten (unter einer Minute), nichts Rechenintensives nebenher.
 - Keine weiteren Agents starten.
 - Nichts erfinden: Fakten nur aus der Recherche. Unsicheres weglassen.
-- **Die Orte sind die Orte des Spiels.** Sie heißen in `meta.ts` so wie im Spiel (Namen sind Tatsachen, `name` deutsch, `orig` original) und liegen grob dort, wo die
-  Recherche sie nennt. Keine erfundenen Ortsnamen, kein „eigene Welt im Geist des Spiels“, kein Satz darüber, dass die Karte nicht echt ist. Der Spieler
-  will seine Welt wiedererkennen.
-- Eigen ist die Ausführung: eine stark vereinfachte Miniatur aus deiner Hand, Formen und Modelle selbst entworfen, nichts Stück für Stück nachgebaut. Keine Logos,
-  keine Spieldateien, keine kopierten Texte.
+- **Eigene Interpretation, keine Kopie.** Jede Welt ist ein selbst entworfenes Diorama zum Thema des Spiels, wie ein Kartenmaler es für einen Atlas malen würde.
+  Tatsachen aus der Recherche sind: wie die Gegenden heißen, wo sie ungefähr liegen, was für Landschaften es sind. Alles Sichtbare entwirfst du selbst:
+  Silhouetten, Grundrisse, Bauwerke, Wesen, Farben. Schöpfe dafür aus denselben Quellen wie die Spiele, also aus echter Architektur, echten Landschaften, Sagen und
+  Malerei (Burgen der Sengoku-Zeit, Karstberge, gotische Kathedralen, Krabben und Tiefseefische). Keine Figuren, keine Logos, keine Spieldateien, keine Texte
+  aus dem Spiel, kein Bauwerk Stein für Stein.
+- **Namen sind Tatsachen.** Die Orte heißen in `meta.ts` so wie im Spiel (`name` deutsch, `orig` original), damit der Spieler findet, was er sucht. Keine erfundenen
+  Ortsnamen und keine Sätze über den Atlas selbst in den Texten.
 - Jeder Ort bekommt `kind` für sein Kartenzeichen: `stadt dorf feste berg tempel ruine hafen hoehle natur werk kampf wrack`.
 
 ## Abschlussbericht

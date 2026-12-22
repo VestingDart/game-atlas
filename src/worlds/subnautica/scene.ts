@@ -1,9 +1,13 @@
+import { Color, Group } from 'three';
 import { Kit } from '../../engine/kit';
 import type { SceneBuilder, WorldCtx } from '../../engine/world';
-import { jellies, rayBoat, sailEel, school } from './creatures';
+import { aurora } from './aurora';
+import { cyclops, jellies, leviathan, school, seamoth } from './creatures';
 import { SEA, water } from './water';
 
 type P3 = [number, number, number];
+
+const shade = (c: string, f: number): string => `#${new Color(c).multiplyScalar(f).getHexString()}`;
 
 /** Scatters points inside a circle, only where `ok` agrees. */
 function scatter(ctx: WorldCtx, cx: number, cz: number, rad: number, n: number, ok: (x: number, z: number, h: number) => boolean = () => true) {
@@ -20,137 +24,121 @@ function scatter(ctx: WorldCtx, cx: number, cz: number, rad: number, n: number, 
 }
 const sized = (l: { x: number; z: number; ry: number; s: number }[], a: number, b: number) => l.map((p) => ({ ...p, s: a + (b - a) * p.s * p.s }));
 
-/**
- * The hero: "Halbmond", a ring freighter of our own design that broke up on impact. A third of the
- * ring still stands clear of the water, the spine and the drive drum lie across the crater floor.
- */
-function wreck(ctx: WorldCtx): void {
-  const HULL = '#56636e';
-  const PALE = '#c9c2ae';
-  const BAND = '#d99a2e';
-  const DARK = '#242a31';
-  const k = ctx.kit(HULL);
-  const R = 9.5;
-  // a ring of boxy segments standing upright, with a gap torn into it and one piece fallen off
-  const segs = 26;
-  for (let i = 0; i < segs; i++) {
-    if (i === 3 || i === 4 || i === 11) continue;
-    const a = (i / segs) * Math.PI * 2;
-    const deg = (a * 180) / Math.PI;
-    k.at({ x: Math.cos(a) * R, y: Math.sin(a) * R, rz: deg }, () => {
-      const c = i % 5 === 0 ? BAND : i % 2 ? PALE : HULL;
-      k.box(2.0, 2.42, 2.7, { c, y: -1.21, ao: 0.15 });
-      k.box(0.5, 2.0, 3.0, { x: 1.05, c: DARK, y: -1.0, ao: 0 });
-      k.box(0.35, 1.2, 2.2, { x: -1.1, c: DARK, y: -0.6, ao: 0 });
-      for (let j = 0; j < 4; j++) {
-        k.box(0.06, 0.2, 0.34, { x: 1.32, y: -0.1, z: -1.05 + j * 0.7, c: '#ffd27a', glow: (i + j) % 4 ? 1.2 : 0, ao: 0 });
-        k.box(0.3, 0.2, 0.06, { x: -0.4 + j * 0.28, y: -0.1, z: 1.37, c: '#ffd27a', glow: (i * 3 + j) % 5 ? 1 : 0, ao: 0 });
-      }
+/** Mountain island with palms, and the alien gun rising from the sea beside it. */
+function island(ctx: WorldCtx): void {
+  ctx.plant('palm', { mask: 'isle', n: 60, size: [1.0, 2.0], minH: 25, far: true });
+  ctx.plant('bush', { mask: 'isle', n: 220, size: [0.4, 0.9], minH: 25, tint: ['#c8ffd0', '#ffffff'] });
+  // a dark gate in the rock, the way down
+  const g = ctx.kit('#2c3632');
+  g.box(3.2, 3.4, 0.9, { c: '#2c3632', top: 0.8 }).box(1.7, 2.5, 1.0, { c: '#0c1412' });
+  for (const sx of [-1, 1]) g.box(0.12, 2.7, 0.1, { x: sx * 1.05, z: 0.5, c: '#7dffa0', glow: 1.6, ao: 0 });
+  ctx.mesh(g, { x: -3.4, y: ctx.h(-3.4, -24.4) - 0.5, z: -24.6, ry: 18, s: 0.62 }, { glow: 2.2, gloss: 0.4 });
+
+  const x = 7;
+  const z = -28;
+  const base = ctx.h(x, z) - 0.6;
+  const H = SEA + 5.6 - base;
+  const k = ctx.kit('#33403b');
+  k.box(8.4, H * 0.55, 6.6, { c: '#26302d', top: 0.86 }).box(6.6, H * 0.46, 5.2, { y: H * 0.54, c: '#33403b', top: 0.8 });
+  for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]] as const) k.box(1.3, H * 1.05, 1.3, { x: sx * 3.3, z: sz * 2.5, c: '#3e4c46', top: 0.7 });
+  for (let i = 0; i < 5; i++) {
+    k.box(5.0 - i * 0.3, 0.13, 0.12, { y: H * (0.42 + i * 0.125), z: 3.12 - i * 0.14, c: '#7dffa0', glow: 1.7, ao: 0 });
+    if (i % 2) k.box(0.13, H * 0.12, 0.12, { x: (i - 2) * 1.2, y: H * (0.42 + i * 0.125), z: 3.05 - i * 0.14, c: '#7dffa0', glow: 1.7, ao: 0 });
+  }
+  // the barrel, folded open towards the sky
+  k.at({ y: H * 0.98 }, () => {
+    k.cyl(2.3, 2.7, 1.2, { c: '#26302d', n: 10, smooth: false }).hoop(2.0, 0.12, { rx: 90, y: 1.25, z: -2.0, c: '#7dffa0', glow: 1.6, n: 24 });
+    k.at({ y: 1.6, rz: -34, ry: -28 }, () => {
+      for (const sz of [-1, 1]) k.box(1.5, 9.4, 0.8, { z: sz * 1.05, y: -1.6, c: '#46554e', top: 0.55 });
+      for (let i = 0; i < 6; i++) k.box(0.9, 0.3, 2.3, { y: 0.4 + i * 1.25, c: '#1c2422', ao: 0 }).box(0.24, 0.16, 1.5, { y: 0.8 + i * 1.25, c: '#7dffa0', glow: 2, ao: 0 });
+      k.box(2.6, 2.2, 3.4, { y: -1.4, c: '#33403b', top: 0.8 });
     });
-    // ragged ribs at the torn ends
-    if (i === 2 || i === 5 || i === 10 || i === 12) {
-      const dir = i === 2 || i === 10 ? 1 : -1;
-      for (let j = 0; j < 7; j++) {
-        const zz = -1.2 + j * 0.4;
-        const p = (rad: number, da: number): P3 => [Math.cos(a + da) * rad, Math.sin(a + da) * rad, zz];
-        k.tube([p(R + ((j % 3) - 1) * 0.8, dir * 0.09), p(R + ((j % 2) - 0.5) * 1.7, dir * (0.17 + (j % 3) * 0.05))], (u) => 0.13 * (1 - u * 0.8), { c: DARK, n: 4 });
+  });
+  ctx.mesh(k, { x, y: base, z, ry: 12 }, { glow: 2.4, gloss: 0.45, paint: 0.4 });
+  ctx.glow({ x, y: SEA + 6, z, color: '#6dff98', size: 7, power: 0.35, pulse: 0.2 });
+}
+
+/** The floating island: a wooded rock carried by huge gas bubbles. */
+function floating(ctx: WorldCtx): void {
+  const g = new Group();
+  const k = ctx.kit('#6a5c4c');
+  const lump = (a: number, i: number) => 1 + Math.sin(a * 3 + i) * 0.09 + Math.sin(a * 7 + i * 2.3) * 0.05;
+  // grass on top, rock below, both as one irregular turned shape
+  const shape = (rings: [number, number, string][]) => {
+    const n = ctx.near ? 34 : 12;
+    for (let i = 0; i < rings.length - 1; i++) {
+      const [r0, y0, c] = rings[i]!;
+      const [r1, y1] = rings[i + 1]!;
+      for (let j = 0; j < n; j++) {
+        const at = (r: number, y: number, m: number, q: number): P3 => {
+          const a = (m / n) * Math.PI * 2;
+          const rr = r * lump(a, q);
+          return [Math.sin(a) * rr * 1.16, y + Math.sin(a * 5 + q) * 0.12 + Math.sin(a * 2 + 1) * 0.2 * (y > 0 ? 1 : 0.4), Math.cos(a) * rr];
+        };
+        const [p, q, u, v] = [at(r0, y0, j, i), at(r0, y0, j + 1, i), at(r1, y1, j, i + 1), at(r1, y1, j + 1, i + 1)];
+        k.tris([p, q, v, p, v, u], { c: (i * 3 + j * 5) % 7 < 2 ? shade(c, 0.9) : c, ao: 0 });
       }
-      k.ball(0.55, { x: Math.cos(a + dir * 0.11) * R, y: Math.sin(a + dir * 0.11) * R - 0.55, c: '#ff6a1c', glow: 2, ao: 0 });
+    }
+  };
+  shape([[0.2, -4.4, '#4a4038'], [1.7, -3.7, '#54493e'], [3.3, -2.4, '#665846'], [4.5, -1.0, '#77674f'], [5.0, -0.2, '#8d7c60'], [4.7, 0.35, '#57773c'], [3.8, 0.75, '#4c7038'], [2.6, 1.15, '#5a8040'], [1.4, 1.7, '#66904a'], [0.05, 1.9, '#66904a']]);
+  for (let i = 0; i < 15; i++) {
+    const a = i * 2.4;
+    k.rock(0.5 + (i % 4) * 0.18, { x: Math.sin(a) * 5.2, y: -0.7 + (i % 3) * 0.2, z: Math.cos(a) * 4.5, seed: i, c: i % 2 ? '#7d6c54' : '#665846' });
+  }
+  for (let i = 0; i < 13; i++) {
+    const a = i * 2.4;
+    const d = 0.8 + Math.sqrt(i) * 0.85;
+    const r = 1.35 - (i % 5) * 0.16;
+    const [x, z] = [Math.sin(a) * d * 1.1, Math.cos(a) * d];
+    const y = -4.4 + d * 0.55 - (i % 3) * 0.7;
+    k.ball(r, { x, y: y - r, z, c: '#5c3f78', glow: 0.22, tip: '#c78fc4', ao: 0, n: 16 });
+    k.ball(r * 0.3, { x: x + r * 0.5, y: y - r * 0.1, z: z + r * 0.72, c: '#ffd6ec', glow: 0.5, ao: 0, n: 8 });
+  }
+  // the old base of the survivors
+  k.cyl(0.75, 0.75, 1.9, { x: 0.6, y: 1.9, z: 0.9, rz: 90, c: '#d8d4c4', n: 12 }).cyl(0.78, 0.78, 0.3, { x: -0.1, y: 1.9, z: 0.9, rz: 90, c: '#c8843a', n: 12 }).ball(0.3, { x: 0.2, y: 1.7, z: 1.62, c: '#6fd8ff', glow: 1.2, ao: 0, n: 10 });
+  g.add(ctx.mesh(k, {}, { glow: 2, gloss: 0.15, paint: 1 }));
+  const palm = ctx.kit('#6a5238');
+  for (const [x, z, h, a] of [[-1.6, 0.8, 2.4, 0.3], [1.9, -0.6, 2.8, -0.2], [2.9, 1.0, 1.9, -0.5], [-3.0, -0.4, 2.2, 0.4], [0.1, -1.6, 2.9, 0.1], [-0.6, 1.9, 1.8, 0.3]] as const) {
+    const y = Math.abs(x) > 2.5 ? 0.6 : 1.2;
+    palm.tube([[x, y, z], [x + a * 0.5, y + h * 0.6, z], [x + a * 1.4, y + h, z]], (t) => 0.12 - t * 0.05, { c: '#6a5238', n: 5 });
+    for (let i = 0; i < 8; i++) {
+      const b = i * 0.785;
+      const p: P3 = [x + a * 1.4, y + h, z];
+      const q: P3 = [p[0] + Math.sin(b) * 1.15, p[1] - 0.25, p[2] + Math.cos(b) * 1.15];
+      const m: P3 = [(p[0] + q[0]) / 2 + Math.cos(b) * 0.2, p[1] + 0.32, (p[2] + q[2]) / 2 - Math.sin(b) * 0.2];
+      const n: P3 = [(p[0] + q[0]) / 2 - Math.cos(b) * 0.2, p[1] + 0.32, (p[2] + q[2]) / 2 + Math.sin(b) * 0.2];
+      palm.tris([p, m, q, p, q, n], { c: '#2f6a34', tip: '#86b84c', ao: 0 });
     }
   }
-  // spokes and hub
-  for (const i of [0, 7, 14, 20]) {
-    const a = (i / segs) * Math.PI * 2;
-    k.beam([Math.cos(a) * 1.6, Math.sin(a) * 1.6, 0], [Math.cos(a) * (R - 1.1), Math.sin(a) * (R - 1.1), 0], 0.9, { c: HULL });
-    k.beam([Math.cos(a) * 1.6, Math.sin(a) * 1.6, 0.6], [Math.cos(a) * (R - 1.1), Math.sin(a) * (R - 1.1), 0.6], 0.22, { c: BAND });
-  }
-  k.cyl(2.1, 2.1, 3.4, { rx: 90, z: -1.7, c: PALE, n: 16, smooth: false });
-  k.cyl(1.3, 1.3, 4.0, { rx: 90, z: -2.0, c: DARK, n: 12 });
-  k.ball(1.05, { z: 1.7, y: -1.05, c: '#7fe0ff', glow: 0.7, ao: 0 });
-  ctx.mesh(k, { x: 3, y: 23.2, z: -6, ry: 16, rz: -9, rx: -7 }, { glow: 2.4, gloss: 0.3, paint: 0.8, flicker: 0.12 });
-
-  // the spine with cargo drums, snapped off and resting on the floor
-  const b = ctx.kit(HULL);
-  for (let i = 0; i < 9; i++) {
-    const z = i * 1.6;
-    b.cyl(0.8, 0.8, 1.5, { z, y: 1.0, rx: 90, c: i % 3 ? DARK : PALE, n: 10, smooth: false });
-    if (i % 2 === 0) for (const sx of [-1, 1]) b.cyl(0.95, 0.95, 2.4, { x: sx * 1.9, z: z - 1.2, y: 1.0, rx: 90, c: sx > 0 ? HULL : BAND, n: 10, smooth: false }).beam([0, 1, z], [sx * 1.9, 1, z], 0.3, { c: DARK });
-  }
-  b.cyl(2.3, 1.7, 3.0, { z: 14.6, y: 1.6, rx: 90, c: PALE, n: 12, smooth: false });
-  for (const [x, y] of [[0, 1.6], [1.4, 2.6], [-1.4, 2.6], [0, 0.4]] as const) b.cyl(0.75, 0.45, 1.2, { x, y, z: 17.4, rx: 90, c: DARK, n: 10 }).ball(0.4, { x, y: y - 0.4, z: 18.4, c: '#ff8a2c', glow: 1.4, ao: 0 });
-  ctx.mesh(b, { x: 7.5, z: -3, y: ctx.h(10, 2) - 0.2, ry: 52, rx: 4 }, { glow: 2.4, gloss: 0.3, paint: 0.8 });
-
-  // the fallen ring segment and scattered plating
-  const d = ctx.kit(HULL);
-  d.box(2.2, 2.4, 2.8, { c: PALE, rz: 28 }).box(0.6, 2, 3, { c: DARK, x: 1.1, y: 0.4, rz: 28 });
-  ctx.mesh(d, { x: -8, z: 0, ry: 40, rx: 14, y: -0.5, ground: true });
-  if (ctx.near) {
-    const plate = ctx.kit(PALE);
-    plate.box(1, 0.14, 0.7, { rz: 14, rx: 8 }).box(0.5, 0.12, 0.6, { x: 0.3, c: BAND, y: 0.12, rz: -10 });
-    ctx.instances(plate, sized(scatter(ctx, 4, -4, 15, 60), 0.4, 1.2), { gloss: 0.3 });
-  }
-
-  // fire and black smoke where the ring breaks the surface
-  const at = (x: number, y: number): P3 => [3 + x * 0.96, 23.2 + y, -6 - x * 0.27];
-  for (const [x, y, s] of [[5.5, 5.8, 1.5], [-5.6, 7.2, 1.2], [0.6, 9.4, 0.8]] as const) {
-    const [px, py, pz] = at(x + 1.2, y);
-    ctx.plume({ x: px, y: py, z: pz, color: '#ff7a22', hot: '#ffe08a', n: 16, size: [s * 1.2, s * 0.3], height: s * 2.6, spread: s * 0.4, life: 1.1, alpha: 0.95, add: true, glow: 2.2, drift: [0.5, 0.1] });
-    ctx.plume({ x: px, y: py + s, z: pz, color: '#3a3a42', hot: '#6a4a40', n: 26, size: [s * 0.9, s * 4], height: 11, spread: 0.4, life: 9, alpha: 0.6, drift: [5, 1] });
-    ctx.glow({ x: px, y: py + 0.6, z: pz, color: '#ff7a22', size: s * 3, power: 0.5, pulse: 0.3 });
-  }
-}
-
-/** Steep island with an old weather station: stone drum, copper dome, an amber lamp. */
-function island(ctx: WorldCtx): void {
-  const x = -5;
-  const z = -28;
-  const y = ctx.h(x, z);
-  const k = ctx.kit('#b8ac96');
-  k.cyl(3.0, 3.3, 0.45, { n: 8, smooth: false, c: '#7a7268' });
-  k.tower(1.25, 3.2, { y: 0.4, n: 10, c: '#c8bca4', flare: 1.1, merlons: 10 });
-  k.ball(1.05, { y: 3.6, half: true, c: '#4f9a86', squash: 0.9 }).cyl(0.06, 0.06, 1.5, { y: 4.4, c: '#38444a' });
-  for (let i = 0; i < 4; i++) k.at({ y: 5.6, ry: i * 90 }, () => k.beam([0, 0, 0], [0, 0, 0.9], 0.07, { c: '#38444a' }).ball(0.17, { z: 0.95, y: -0.17, c: '#e0785a', ao: 0 }));
-  k.windows(1.2, 1.6, 2, 3, { y: 1.0, z: 1.3, c: '#ffc46a' });
-  k.box(2.0, 1.1, 1.4, { x: 2.0, y: 0.45, c: '#a89c88' }).roof(2.3, 0.8, 1.7, { x: 2.0, y: 1.55, c: '#8a4a3a' }).windows(1.6, 0.5, 3, 1, { x: 2.0, z: 0.72, y: 0.8, c: '#ffc46a' });
-  ctx.mesh(k, { x, y: y - 0.1, z, ry: 8 }, { glow: 2.6, gloss: 0.15 });
-  ctx.glow({ x, y: y + 4.2, z, color: '#ffc46a', size: 2.6, power: 0.35, pulse: 0.25 });
-  ctx.plant('palm', { mask: 'isle', n: 46, size: [1.0, 1.9], minH: 25, far: true });
-  ctx.plant('bush', { mask: 'isle', n: 160, size: [0.4, 0.9], minH: 25, tint: ['#c8ffd0', '#ffffff'] });
-}
-
-/** A research raft of planks and barrels, moored over the deep with a striped tent and a windsock. */
-function raft(ctx: WorldCtx): void {
-  const x = 25;
-  const z = -33;
-  const g = ctx.kit('#8a6a48');
-  for (let i = 0; i < 11; i++) g.box(0.72, 0.24, 6.4 - Math.abs(i - 5) * 0.35, { x: -4 + i * 0.8, y: 0.3, c: i % 3 ? '#8a6a48' : '#a0805a' });
-  for (const sx of [-3.2, 0, 3.2]) for (const sz of [-2.2, 2.2]) g.cyl(0.55, 0.55, 1.5, { x: sx - 0.75, z: sz, y: -0.1, rz: -90, c: '#2e7c84', n: 10 });
-  for (let i = 0; i < 6; i++) g.tris([[-2.6, 0.55, -1.6 + i * 0.5], [-2.6, 0.55, -1.1 + i * 0.5], [-1.4, 2.3, -0.1], [-0.2, 0.55, -1.1 + i * 0.5], [-0.2, 0.55, -1.6 + i * 0.5], [-1.4, 2.3, -0.1]], { c: i % 2 ? '#e8e0cc' : '#c85a48', ao: 0 });
-  g.cyl(0.08, 0.1, 3.4, { x: 2.6, z: -1.2, y: 0.5, c: '#4a3a2c' }).cyl(0.12, 0.34, 1.5, { x: 2.7, z: -1.2, y: 3.75, rz: -96, c: '#ff8a5a', n: 8, open: true });
-  g.box(0.9, 0.7, 0.9, { x: 1.3, z: 1.2, y: 0.55, c: '#c8b48a', ry: 20 }).box(0.6, 0.5, 0.6, { x: 2.5, z: 1.0, y: 0.55, c: '#7a9a8a', ry: -15 });
-  g.ball(0.22, { x: 2.6, z: -1.2, y: 3.9, c: '#ffe08a', glow: 2, ao: 0, n: 8 });
-  const m = ctx.mesh(g, { x, y: SEA, z, ry: -22, s: 1.15 }, { glow: 2.4, side: 2 });
+  g.add(ctx.mesh(palm, {}, { side: 2 }));
+  g.position.set(-35, SEA, 33);
+  g.scale.setScalar(1.1);
+  ctx.put(g);
   ctx.tick((t) => {
-    m.position.y = SEA + Math.sin(t * 0.9) * 0.14;
-    m.rotation.z = Math.sin(t * 0.7) * 0.03;
+    g.position.y = SEA + Math.sin(t * 0.5) * 0.12;
+    g.rotation.y = Math.sin(t * 0.08) * 0.06;
   });
 }
 
-/** Bell-shaped survival buoy with a float collar. */
-function bellBuoy(ctx: WorldCtx): void {
-  const k = ctx.kit('#e4ded0');
-  k.lathe([[1.25, -0.7], [1.3, 0], [1.05, 0.8], [0.62, 1.45], [0.16, 1.75]], { n: 14, smooth: true, c: '#e4ded0', ao: 0.1 });
-  k.hoop(1.5, 0.34, { y: -0.05, z: -1.5, rx: 90, c: '#22808a' });
-  for (let i = 0; i < 4; i++) k.at({ ry: i * 90 + 45 }, () => k.ball(0.22, { z: 1.12, y: 0.15, c: '#ffd98a', glow: 1.6, ao: 0 }).beam([0, 0.0, 1.5], [0, 1.45, 0.62], 0.09, { c: '#22808a' }));
-  k.cyl(0.04, 0.04, 1.3, { y: 1.7, c: '#404850' }).ball(0.17, { y: 2.9, c: '#ff5a5a', glow: 2.6, ao: 0 });
-  const m = ctx.mesh(k, { x: -13, y: SEA - 0.1, z: 9 }, { glow: 2.5, gloss: 0.4, paint: 0.5 });
+/** The escape pod: white capsule, orange bands, four flotation bags. This is where it all starts. */
+function escapePod(ctx: WorldCtx): void {
+  const k = ctx.kit('#ece8dc');
+  k.lathe([[1.0, -1.1], [1.42, -0.6], [1.5, 0.3], [1.3, 1.15], [0.8, 1.7], [0.62, 1.8]], { n: 20, smooth: true, c: '#ece8dc', ao: 0.1 });
+  k.cyl(0.6, 0.66, 0.28, { y: 1.74, c: '#4a5254', n: 16 }).cyl(0.42, 0.42, 0.1, { y: 2.02, c: '#f2700c', n: 16 });
+  k.lathe([[1.51, -0.1], [1.52, 0.35]], { n: 20, c: '#f2700c', open: true, ao: 0 });
+  for (let i = 0; i < 4; i++)
+    k.at({ ry: i * 90 + 32 }, () => {
+      k.ball(0.62, { z: 1.85, y: -0.62, squash: 0.72, c: '#f2700c', n: 12 }).beam([0, -0.1, 1.3], [0, -0.1, 1.9], 0.3, { c: '#4a5254' });
+      k.box(0.5, 0.42, 0.1, { z: 1.36, y: 0.62, rx: -18, c: '#7fdcff', glow: 0.9, ao: 0 });
+      k.ball(0.1, { z: 1.52, y: -0.28, c: '#ffd98a', glow: 2, ao: 0, n: 6 });
+    });
+  k.cyl(0.03, 0.03, 1.5, { x: 0.3, y: 1.9, c: '#404850' }).ball(0.12, { x: 0.3, y: 3.3, c: '#ff5a3a', glow: 2.8, ao: 0, n: 8 });
+  const m = ctx.mesh(k, { x: -13, y: SEA + 0.2, z: 9, s: 1.15 }, { glow: 2.5, gloss: 0.45, paint: 0.4 });
   ctx.tick((t) => {
-    m.position.y = SEA - 0.1 + Math.sin(t * 1.1) * 0.18;
+    m.position.y = SEA + 0.2 + Math.sin(t * 1.1) * 0.18;
     m.rotation.z = Math.sin(t * 0.8) * 0.07;
+    m.rotation.x = Math.sin(t * 0.63 + 1) * 0.05;
   });
-  // anchor line down to the reef
-  const line = ctx.kit('#38444a').tube([[-13, ctx.h(-12.4, 9.6), 9.6], [-12.6, 21.5, 9.4], [-13, SEA - 0.8, 9]], 0.05, { n: 4 });
-  ctx.mesh(line, {});
 }
 
 /** Tall parasol fungi, the big ones by hand. */
@@ -164,43 +152,49 @@ function fungi(ctx: WorldCtx): void {
     return k;
   };
   const big: [number, number, number, number, string, string][] = [
-    [26, -16, 9.5, 3.4, '#2f6c8c', '#6affe0'],
-    [21, -19, 7, 2.4, '#35588e', '#8ad0ff'],
-    [31, -12, 6.2, 2.2, '#2a7a74', '#b0ffc8'],
-    [22, -11, 4.6, 1.7, '#5a4a92', '#c8a0ff'],
-    [30, -23, 7.8, 2.6, '#3a5890', '#6affe0'],
-    [17, -16, 3.6, 1.3, '#2a7a74', '#b0ffc8'],
+    [-33, -7, 11, 3.8, '#2f6c8c', '#6affe0'],
+    [-38, -11, 8, 2.7, '#35588e', '#8ad0ff'],
+    [-28, -3, 7, 2.4, '#2a7a74', '#b0ffc8'],
+    [-37, -1, 5.4, 1.9, '#5a4a92', '#c8a0ff'],
+    [-29, -13, 9, 2.9, '#3a5890', '#6affe0'],
+    [-25, -8, 4.4, 1.5, '#2a7a74', '#b0ffc8'],
   ];
   for (const [x, z, h, r, c, rim] of big) ctx.mesh(make(Math.min(h, SEA - 1.2 - ctx.h(x, z)), r, c, rim), { x, z, ground: true, ry: x * 17 }, { glow: 2.2, gloss: 0.15 });
-  if (ctx.near) ctx.instances(make(1, 0.45, '#2f6c8c', '#8affe8', true), sized(scatter(ctx, 25, -16, 10, 90, (x, z) => ctx.mask('shroom', x, z) > 0.4), 0.5, 2.2), { glow: 2.2 });
+  if (ctx.near) ctx.instances(make(1, 0.45, '#2f6c8c', '#8affe8', true), sized(scatter(ctx, -33, -7, 10, 110, (x, z) => ctx.mask('shroom', x, z) > 0.4), 0.5, 2.2), { glow: 2.2 });
 }
 
-/** A lost ship's anchor, house high, with its chain snaking along the brine. */
-function anchor(ctx: WorldCtx): void {
-  const IRON = '#6a5a50';
-  const k = ctx.kit(IRON);
-  k.cyl(0.36, 0.42, 6.4, { n: 8 }).box(3.6, 0.4, 0.4, { y: 5.0, c: '#7a6a5a' });
-  k.hoop(0.8, 0.2, { y: 6.3, c: IRON });
-  k.tube([[-3.0, 2.3, 0], [-2.3, 0.7, 0], [0, 0, 0], [2.3, 0.7, 0], [3.0, 2.3, 0]], 0.38, { n: 7 });
-  for (const sx of [-1, 1]) k.spire(0.7, 1.3, 4, { x: sx * 3.05, y: 2.0, rz: sx * -14, c: '#8a7460' });
-  ctx.mesh(k, { x: -12, y: ctx.h(-12, 33) - 0.3, z: 33, ry: 20, rz: 17 }, { gloss: 0.3 });
-  const chain = ctx.kit(IRON);
-  for (let i = 0; i < 16; i++) {
-    const x = -13.8 - i * 0.55;
-    const z = 33 + Math.sin(i * 0.5) * 1.4 + i * 0.18;
-    chain.hoop(0.34, 0.09, { x, z, y: ctx.h(x, z) + (i % 2 ? 0.05 : -0.2), rx: i % 2 ? 90 : 0, ry: 160, n: 10 });
+/** The dead giant in the brine: skull, spine and a row of ribs one could drive through. */
+function skeleton(ctx: WorldCtx): void {
+  const BONE = '#d8dcc0';
+  const k = ctx.kit(BONE);
+  const spine: P3[] = [[0, 3.4, 0], [3, 4.3, 0.2], [7, 4.4, 0], [11, 3.6, -0.5], [15, 2.2, -1.2], [19, 0.7, -2.4]];
+  k.tube(spine, (t) => 0.5 - t * 0.32, { c: BONE, tip: '#f0f4d8', n: 8 });
+  for (let i = 0; i < 9; i++) {
+    const t = i / 8;
+    const x = 2 + t * 13;
+    const top = 4.4 - Math.abs(t - 0.3) * 1.9;
+    const w = (3.3 - t * 1.9) * (i % 2 ? 1 : 0.94);
+    for (const sz of [-1, 1]) if (!(i === 5 && sz > 0)) k.tube([[x, top, 0], [x + 0.2, top - 0.3, sz * w * 0.75], [x + 0.5, top * 0.45, sz * w], [x + 0.9, 0.1, sz * w * 0.7]], (u) => 0.27 * (1 - u * 0.65), { c: BONE, n: 6 });
+    k.spire(0.3, 0.9, 4, { x, y: top + 0.2, rz: 18, c: BONE });
   }
-  ctx.mesh(chain, {}, { gloss: 0.3 });
+  // skull with an open jaw
+  k.at({ x: -0.6, y: 3.0, rz: 12 }, () => {
+    k.lathe([[0.7, 0.6], [1.7, -0.4], [1.75, -1.6], [1.15, -3.6], [0.5, -5.2], [0.1, -5.5]], { rz: -90, n: 12, smooth: true, c: BONE, ao: 0.1 });
+    for (const sz of [-1, 1]) k.ball(0.55, { x: -1.7, y: 0.1, z: sz * 1.4, c: '#1a2a22', ao: 0, n: 10 }).tube([[0.2, 0.9, sz * 0.8], [1.8, 2.0, sz * 1.6], [3.2, 2.2, sz * 2.3]], (u) => 0.34 * (1 - u * 0.8), { c: BONE, n: 6 });
+    k.tube([[0.2, -1.2, 1.3], [-2.6, -2.5, 1.0], [-5.2, -2.6, 0], [-2.6, -2.5, -1.0], [0.2, -1.2, -1.3]], 0.3, { c: BONE, n: 7 });
+    for (let i = 0; i < 7; i++) k.spire(0.17, 0.8, 4, { x: -5 + i * 0.62, y: -2.4, z: 0.25 + i * 0.12, c: '#f4f4e0' }).spire(0.17, 0.8, 4, { x: -5 + i * 0.62, y: -2.4, z: -0.25 - i * 0.12, c: '#f4f4e0' });
+  });
+  ctx.mesh(k, { x: -12, y: ctx.h(-11, 33) - 0.5, z: 33.5, ry: 14, s: 0.92 }, { gloss: 0.2, paint: 0.6 });
 }
 
 const build: SceneBuilder = (ctx) => {
   water(ctx);
-  wreck(ctx);
+  aurora(ctx);
   island(ctx);
-  raft(ctx);
+  floating(ctx);
   fungi(ctx);
-  bellBuoy(ctx);
-  anchor(ctx);
+  escapePod(ctx);
+  skeleton(ctx);
 
   // glow cavern: hanging bells on stalks
   {
@@ -212,9 +206,9 @@ const build: SceneBuilder = (ctx) => {
       k.ball(0.08, { x: 0.55, y: 0.78, c: '#ffd8ff', glow: 1.8, ao: 0, n: 6 });
       return k;
     };
-    ctx.instances(bell('#b466e0'), sized(scatter(ctx, -18, -13, 6, 22), 1.0, 2.6), { glow: 2, side: 2 });
-    if (ctx.near) ctx.instances(bell('#e07ac0'), sized(scatter(ctx, -18, -13, 7, 90), 0.4, 1.1), { glow: 1.8, side: 2 });
-    ctx.glow({ x: -18, y: ctx.h(-18, -13) + 2.4, z: -13, color: '#a050ff', size: 8, power: 0.3 });
+    ctx.instances(bell('#b466e0'), sized(scatter(ctx, -14, -15, 6, 22), 1.0, 2.6), { glow: 2, side: 2 });
+    if (ctx.near) ctx.instances(bell('#e07ac0'), sized(scatter(ctx, -14, -15, 7, 90), 0.4, 1.1), { glow: 1.8, side: 2 });
+    ctx.glow({ x: -14, y: ctx.h(-14, -15) + 2.4, z: -15, color: '#a050ff', size: 8, power: 0.3 });
   }
 
   // ember cauldron and brine river glow
@@ -225,16 +219,18 @@ const build: SceneBuilder = (ctx) => {
 
   // vehicles and animals
   if (ctx.near) {
-    const boat = rayBoat(ctx, 1.5);
-    ctx.travel(boat, [[-30, 19.5, 30], [-8, 20.5, 26], [10, 18.5, 20], [22, 19, 4], [8, 21.5, 12], [-14, 21.5, 24]], { speed: 1.5, bob: 0.15, bank: 0.25, offset: 0.08 });
-    sailEel(ctx, [[-12, 20.5, 24], [4, 22, 22], [17, 20.5, 13], [19, 21, -1], [9, 19, -14], [-8, 20, -12], [-22, 20, 3], [-24, 19, 18]], { s: 1.4, speed: 2.4 });
+    const sub = seamoth(ctx, 1.25);
+    ctx.travel(sub, [[-30, 19.5, 30], [-8, 20.5, 26], [10, 18.5, 20], [22, 19, 8], [8, 21.5, 14], [-14, 21.5, 24]], { speed: 1.5, bob: 0.15, bank: 0.25, offset: 0.08 });
+    const big = cyclops(ctx, 1.05);
+    ctx.travel(big, [[-30, 17.5, 8], [-38, 17, 18], [-26, 15, 32], [-16, 16, 30], [-22, 17.5, 16]], { speed: 0.5, bob: 0.1, bank: 0.05, offset: 0.4 });
+    leviathan(ctx, [[8, 18.5, 14], [18, 19.5, 7], [30, 19.5, 3], [38, 17, 10], [34, 18, 20], [20, 19, 20]], { s: 1.75, speed: 2.4 });
     school(ctx, { x: -13, y: 21.8, z: 9, r: 4.5, n: 60, c: '#f2c84a', belly: '#e8683c', s: 0.9, speed: 0.4 });
     school(ctx, { x: -27, y: 19.5, z: 20, r: 5, n: 80, c: '#9fd8e8', belly: '#3a6a90', s: 0.8, speed: -0.3 });
     school(ctx, { x: 20, y: 17.5, z: 14, r: 6, n: 50, c: '#ff8a70', belly: '#8a3048', s: 1.1, speed: 0.25 });
     school(ctx, { x: 2, y: 20.5, z: 27, r: 6, n: 60, c: '#d0e8ff', belly: '#4a70b0', s: 0.75, speed: 0.45 });
-    school(ctx, { x: 25, y: 20.5, z: -15, r: 6.5, n: 40, c: '#8affd0', belly: '#2a7a70', s: 0.9, speed: -0.22 });
-    jellies(ctx, [[34, 15, 2, 1.6], [36, 19, 10, 1.1], [-36, 15, 16, 2], [-33, 18, 30, 1.2], [-37, 11, -14, 1.5], [37, 14, -20, 1.3]], '#8ab8ff');
-    jellies(ctx, [[-18, 18, -13, 1], [-22, 16, -10, 0.7], [-31, 12, -6, 1.1]], '#e88ae0');
+    school(ctx, { x: -32, y: 20.5, z: -6, r: 6.5, n: 40, c: '#8affd0', belly: '#2a7a70', s: 0.9, speed: -0.22 });
+    jellies(ctx, [[36, 13, 30, 1.6], [38, 19, 16, 1.1], [-38, 14, 14, 2], [-20, 10, 38, 1.2], [4, 13, 36, 1.5], [22, 12, 38, 1.3]], '#8ab8ff');
+    jellies(ctx, [[-14, 18, -15, 1.2], [-17, 15, -12, 0.8], [-11, 16, -17, 0.9]], '#e88ae0');
   }
 
   // ---- plants of the sea floor
@@ -252,7 +248,7 @@ const build: SceneBuilder = (ctx) => {
         k.tris([[0, y, 0], [dx * 0.6 - dz * 0.22, y + 0.06, dz * 0.6 + dx * 0.22], [dx, y + 0.13, dz], [0, y, 0], [dx, y + 0.13, dz], [dx * 0.6 + dz * 0.22, y + 0.05, dz * 0.6 - dx * 0.22]], { c, tip, ao: 0 });
         if (i % 4 === 0) k.ball(0.018, { x: dx * 0.5, z: dz * 0.5, y, c: '#e8ff90', glow: 1, ao: 0, n: 5 });
       }
-      const spots = scatter(ctx, -14, 9, 30, 210, (x, z, h) => ctx.mask('kelp', x, z) > 0.5 && h < 18.4 && Math.hypot(x + 18, z + 13) > 9);
+      const spots = scatter(ctx, -14, 9, 30, 210, (x, z, h) => ctx.mask('kelp', x, z) > 0.5 && h < 18.4 && Math.hypot(x + 14, z + 15) > 9 && !(x < -23 && z < 3));
       ctx.instances(k, spots.map((p) => ({ ...p, s: Math.min(3 + p.s * 6, SEA - 1.2 - ctx.h(p.x, p.z)) })), { sway: 0.09, side: 2, thin: 0.7, glow: 1.6 });
     }
     // rust grass
@@ -291,13 +287,13 @@ const build: SceneBuilder = (ctx) => {
     cup.lathe([[0.1, 0], [0.16, 0.25], [0.55, 0.55], [0.62, 0.62]], { n: 10, c: '#c85a30', tip: '#ffc870', open: true });
     const reef = (x: number, z: number) => Math.hypot(x + 14, (z - 9) * 1.15);
     for (const [kit, n, a, b] of [[tubes, 110, 0.5, 1.5], [fan, 80, 0.5, 1.5], [brain, 70, 0.4, 1.5], [horn, 100, 0.5, 1.4], [cup, 60, 0.4, 1.3]] as const)
-      ctx.instances(kit, sized(scatter(ctx, -14, 9, 16, n, (x, z, h) => reef(x, z) < 15 && h < 21.5 && Math.hypot(x + 13, z - 9) > 2), a, b), { side: 2, glow: 2, sway: 0.04 });
+      ctx.instances(kit, sized(scatter(ctx, -14, 9, 16, n, (x, z, h) => reef(x, z) < 15 && h < 21.5 && Math.hypot(x + 13, z - 9) > 2.4), a, b), { side: 2, glow: 2, sway: 0.04 });
 
     // thorn vines in the black trench, pale with red knots
     const vine = ctx.kit('#c8c0c8');
     vine.tube([[0, 0, 0], [0.12, 0.35, 0.05], [-0.08, 0.7, 0], [0.05, 1, 0.08]], (t) => 0.025 - t * 0.012, { c: '#6a6a7a', tip: '#e0d8e0', n: 4 });
     for (let i = 0; i < 4; i++) vine.ball(0.055, { x: Math.sin(i * 2.4) * 0.09, z: Math.cos(i * 2.4) * 0.09, y: 0.28 + i * 0.19, c: '#ff3a4a', glow: 1.4, ao: 0, n: 6 });
-    for (const [cx, cz] of [[-31, -5], [-29, -17]] as const) ctx.instances(vine, sized(scatter(ctx, cx, cz, 9, 80, (_x, _z, h) => h < 12), 2, 5.5), { sway: 0.08, glow: 2 });
+    for (const [cx, cz] of [[-35, -28], [-26, -36]] as const) ctx.instances(vine, sized(scatter(ctx, cx, cz, 9, 80, (_x, _z, h) => h < 12), 2, 5.5), { sway: 0.08, glow: 2 });
 
     // brine plants and glowing buds everywhere in the deep
     const bud = ctx.kit('#2a6a5a');
