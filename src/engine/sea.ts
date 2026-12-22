@@ -1,4 +1,4 @@
-import { ClampToEdgeWrapping, Color, DataTexture, DataUtils, HalfFloatType, LinearFilter, Mesh, PlaneGeometry, RedFormat, ShaderMaterial, Vector4 } from 'three';
+import { ClampToEdgeWrapping, Color, DataTexture, DataUtils, HalfFloatType, LinearFilter, Mesh, PlaneGeometry, RedFormat, RGFormat, ShaderMaterial, Vector4 } from 'three';
 import type { AirUniforms } from './air';
 import { AIR_UNIFORMS, LIGHT, SHADOW_PARS } from './glsl';
 import type { Grid } from './terrain';
@@ -25,6 +25,7 @@ uniform vec3 uGrid;
 uniform vec3 uAbyss;
 uniform vec3 uShoal;
 uniform vec2 uCentre;
+uniform vec4 uSheet;       // printed area: x0, z0, x1, z1
 uniform float uWorldMix;
 uniform float uReach;
 uniform float uKind;
@@ -40,26 +41,38 @@ float isoline(float v, float width) {
 
 vec3 chart(vec2 p, float dist) {
   vec2 uv = (p - uBathyRect.xy) / uBathyRect.zw + 0.5;
-  float d = 96.0;
-  if (uv.x > 0.0 && uv.y > 0.0 && uv.x < 1.0 && uv.y < 1.0) d = texture2D(uBathy, uv).r;
+  float d = 200.0;
+  float k = 0.8;
+  if (uv.x > 0.0 && uv.y > 0.0 && uv.x < 1.0 && uv.y < 1.0) {
+    vec4 b = texture2D(uBathy, uv);
+    d = b.r;
+    k = b.g;
+  }
   float swell = texture2D(uNoise, p * 0.0042 + uTime * 0.0011).r - 0.5;
   float fine = texture2D(uNoise, p * 0.019 - uTime * 0.0017).r - 0.5;
   float dd = max(0.0, d + (swell * 15.0 + fine * 1.5) * smoothstep(0.0, 18.0, d));
   // spacing grows with depth, as on a printed chart
-  float v = pow(dd, 0.62) * 0.92 - uTime * 0.012;
-  float fade = exp(-dd * 0.034);
-  float l = isoline(v, 0.62) * (0.07 + 0.62 * fade);
-  float bold = isoline(v * 0.2, 0.95) * (0.1 + 0.7 * fade);
-  vec3 c = mix(uAbyss, uShoal, exp(-dd * 0.075) * 0.9);
+  // k: the more hours were sunk into a world, the steeper its sea floor drops
+  float v = pow(dd, 0.62) * 0.92 * k - uTime * 0.012;
+  float fade = exp(-dd * mix(0.05, 0.026, smoothstep(0.6, 2.2, k)));
+  float strong = mix(0.5, 1.25, smoothstep(0.55, 1.7, k));
+  float l = isoline(v, 0.62) * (0.06 + 0.6 * fade * strong);
+  float bold = isoline(v * 0.2, 0.95) * (0.08 + 0.7 * fade * strong);
+  // nothing is printed beyond the neatline
+  vec2 in0 = step(uSheet.xy, p) * step(p, uSheet.zw);
+  float sheet = in0.x * in0.y;
+  l *= sheet;
+  bold *= sheet;
+  vec3 c = mix(uAbyss * mix(0.55, 1.0, sheet), uShoal, exp(-dd * 0.075) * 0.9);
   c += uShoal * 0.35 * fine * exp(-dd * 0.03);
   float reveal = smoothstep(uDraw - 60.0, uDraw - 200.0, length(p));
   float edge = smoothstep(uDraw, uDraw - 18.0, length(p)) * smoothstep(uDraw - 90.0, uDraw - 20.0, length(p));
   c += uLine * (l + bold) * 0.62 * reveal + uLine * edge * (l + 0.2) * 1.2;
-  vec2 g = p / 100.0;
+  vec2 g = (p - uSheet.xy) / 100.0;
   vec2 gw = fwidth(g);
   vec2 gd = abs(fract(g - 0.5) - 0.5) / gw;
   float gl = max(1.0 - smoothstep(0.2, 1.1, gd.x), 1.0 - smoothstep(0.2, 1.1, gd.y));
-  c += uGrid * gl * 0.5 * smoothstep(3.0, 12.0, dd) * reveal;
+  c += uGrid * gl * 0.5 * sheet * smoothstep(3.0, 12.0, dd) * reveal;
   float hv = smoothstep(uLight0.z, 0.0, distance(p, uLight0.xy)) * uLight0.w;
   c += uLine * hv * (0.035 + l * 0.5);
   return c;
@@ -154,7 +167,7 @@ void main() {
   vec3 c = vec3(0.0);
   if (m < 1.0 || uKind < 0.5) {
     c = chart(vW.xz, dist);
-    float far = smoothstep(500.0, 1500.0, dist);
+    float far = smoothstep(900.0, 3200.0, dist);
     c = mix(c, uAbyss * 0.35, far);
   }
   if (m > 0.0 && uKind > 0.5 && uKind < 4.5) {
@@ -176,7 +189,7 @@ export class Sea {
   private depth: DataTexture | null = null;
 
   constructor(air: AirUniforms) {
-    this.blank = half(new Float32Array([96]), 1, 1);
+    this.blank = half(new Float32Array([200, 0.8]), 1, 1, 2);
     const mat = new ShaderMaterial({
       vertexShader: /* glsl */ `varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: FRAG,
@@ -194,6 +207,7 @@ export class Sea {
         uAbyss: { value: new Color('#070b0d') },
         uShoal: { value: new Color('#17323b') },
         uCentre: { value: { x: 0, y: 0 } },
+        uSheet: { value: new Vector4(-1e4, -1e4, 1e4, 1e4) },
         uWorldMix: { value: 0 },
         uReach: { value: 0 },
         uKind: { value: 1 },
@@ -208,11 +222,11 @@ export class Sea {
     this.mesh.frustumCulled = false;
   }
 
-  /** Distance to the nearest coast for the depth lines of the chart. */
+  /** Distance to the nearest coast and steepness of the sea floor, interleaved, for the depth lines of the chart. */
   setBathymetry(d: Float32Array, w: number, h: number, rect: Vector4): void {
     const u = this.mesh.material.uniforms;
     const old = u.uBathy!.value as DataTexture;
-    u.uBathy!.value = half(d, w, h);
+    u.uBathy!.value = half(d, w, h, 2);
     u.uBathyRect!.value = rect;
     if (old !== this.blank) old.dispose();
   }
@@ -238,10 +252,10 @@ export class Sea {
   }
 }
 
-function half(src: Float32Array, w: number, h: number): DataTexture {
-  const d = new Uint16Array(w * h);
+function half(src: Float32Array, w: number, h: number, channels: 1 | 2 = 1): DataTexture {
+  const d = new Uint16Array(w * h * channels);
   for (let i = 0; i < d.length; i++) d[i] = DataUtils.toHalfFloat(src[i]!);
-  const t = new DataTexture(d, w, h, RedFormat, HalfFloatType);
+  const t = new DataTexture(d, w, h, channels === 2 ? RGFormat : RedFormat, HalfFloatType);
   t.magFilter = LinearFilter;
   t.minFilter = LinearFilter;
   t.wrapS = t.wrapT = ClampToEdgeWrapping;

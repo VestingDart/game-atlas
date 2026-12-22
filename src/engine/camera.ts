@@ -68,7 +68,7 @@ export class CameraRig {
   readonly cam = new PerspectiveCamera(34, 1, 1, 5000);
   view: View = { x: 0, y: 0, z: 0, dist: 520, yaw: 0, pitch: 56 };
   goal: View = { ...this.view };
-  limits: Limits = { min: 90, max: 900, pitchMin: 24, pitchMax: 84, box: [-700, -450, 700, 450] };
+  limits: Limits = { min: 95, max: 1700, pitchMin: 24, pitchMax: 84, box: [-700, -450, 700, 450] };
   /** 'map': drag moves the sheet. 'orbit': drag turns around the target */
   mode: 'map' | 'orbit' = 'map';
   /** on the map the tilt follows the zoom unless the user changed it */

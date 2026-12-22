@@ -1,6 +1,6 @@
 import { Atlas, type Quality, type WorldEntry } from './engine/atlas';
 import type { SceneBuilder, WorldMeta } from './engine/world';
-import { SPOTS } from './worlds/layout';
+import { INK, ROSE, SHEET, SPOTS } from './worlds/layout';
 
 /**
  * Bare engine without interface, used by tools/shot.mjs. Runs only on the dev server and imports worlds
@@ -26,6 +26,16 @@ for (const id of ids) {
   }
 }
 await atlas.load(list);
+if (ids.length > 1) {
+  const face = async (family: string, file: string, d: FontFaceDescriptors) => document.fonts.add(await new FontFace(family, `url(/fonts/ui/${file})`, d).load());
+  await Promise.all([
+    face('Grenze', 'grenze-latin-400-italic.woff2', { style: 'italic', weight: '400' }),
+    face('Grenze', 'grenze-latin-600-normal.woff2', { weight: '600' }),
+    face('Grenze Gotisch', 'grenze-gotisch-latin-500-normal.woff2', { weight: '500' }),
+    face('Sofia Sans Condensed', 'sofia-sans-condensed-latin-600-normal.woff2', { weight: '600' }),
+  ]);
+  atlas.print(SHEET, INK, ROSE, { letters: '600 $ "Sofia Sans Condensed"', numbers: '600 $ Grenze' });
+}
 Object.assign(window, { atlas, ready: true });
 if (q.has('live')) {
   atlas.start();

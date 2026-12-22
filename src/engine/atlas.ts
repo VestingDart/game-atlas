@@ -1,6 +1,7 @@
 import { ACESFilmicToneMapping, Color, Group, NoToneMapping, Scene, Texture, Vector3, Vector4, WebGLRenderer, type Mesh } from 'three';
 import { applyAir, cloneAir, createAir, mixAir, resolveMood, shared, type AirState, type AirUniforms } from './air';
 import { CameraRig, type View } from './camera';
+import { ChartInk, type ChartText, type Sheet } from './chart';
 import { unproject } from './geo';
 import { noiseTexture } from './noise';
 import { Post } from './post';
@@ -64,6 +65,8 @@ export class World {
   /** 0 = only charted as a drawing, 1 = fully coloured */
   known = 1;
   knownNow = 1;
+  /** how steeply the charted sea floor drops around it, grows with the hours played */
+  steep = 1.15;
   rise = 1;
   /** current stretch of the models while they pop up */
   popped = 1;
@@ -360,9 +363,89 @@ export class Atlas {
         }
     }
     const dist = distanceField(land, W, H);
-    for (let i = 0; i < dist.length; i++) dist[i] = Math.min(400, dist[i]! * cell);
-    this.sea.setBathymetry(dist, W, H, new Vector4((a + c) / 2, (b + d) / 2, c - a, d - b));
-    this.rig.limits.box = [a + 90, b + 90, c - 90, d - 90];
+    this.chart = { dist, W, H, cell, a, b, rect: new Vector4((a + c) / 2, (b + d) / 2, c - a, d - b) };
+    this.sound();
+    this.rig.limits.box = this.box();
+  }
+
+  /** Distance from which the whole sheet with its border fits into the window. */
+  farthest(): number {
+    const s = this.sea.mesh.material.uniforms.uSheet!.value as Vector4;
+    if (s.x < -9000) return 1300;
+    const t = Math.tan((this.rig.cam.fov * Math.PI) / 360) * 2;
+    const h = (s.w - s.y + 130) * Math.sin((pitchFor(1700) * Math.PI) / 180);
+    return Math.min(2100, Math.max(h * 1.06, (s.z - s.x + 130) / this.rig.cam.aspect) / t + 60);
+  }
+
+  private box(): [number, number, number, number] {
+    const r = this.chart!.rect;
+    return [r.x - r.z / 2 + 90, r.y - r.w / 2 + 90, r.x + r.z / 2 - 90, r.y + r.w / 2 - 90];
+  }
+
+  private ink: ChartInk | null = null;
+
+  /** Prints names, frame and compass rose onto the water. The fonts have to be loaded by then. */
+  print(sheet: Sheet, texts: ChartText[], rose: { x: number; z: number; r: number }, fonts: { letters: string; numbers: string }): void {
+    this.ink = new ChartInk(sheet, texts, rose, { aniso: Math.min(8, this.renderer.capabilities.getMaxAnisotropy()), ...fonts });
+    this.scene.add(this.ink.mesh);
+    (this.sea.mesh.material.uniforms.uSheet!.value as Vector4).set(sheet.x, sheet.z, sheet.x + sheet.w, sheet.z + sheet.h);
+  }
+
+  private chart: { dist: Float32Array; W: number; H: number; cell: number; a: number; b: number; rect: Vector4 } | null = null;
+
+  /**
+   * Takes soundings: the sea floor drops faster around worlds with more hours, so their depth lines crowd together.
+   * Between two worlds the steepness blends over by distance.
+   */
+  private sound(): void {
+    const c = this.chart;
+    if (!c) return;
+    const step = 8;
+    const w = Math.ceil(c.W / step) + 1;
+    const h = Math.ceil(c.H / step) + 1;
+    const k = new Float32Array(w * h);
+    const list = [...this.worlds.values()];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const px = c.a + x * step * c.cell;
+        const pz = c.b + y * step * c.cell;
+        let sum = 0;
+        let weight = 0;
+        for (const l of list) {
+          const s = l.entry.spot;
+          const d = Math.max(4, Math.max(Math.abs(px - s.x), Math.abs(pz - s.z)) - 42 * s.s);
+          const q = 1 / (d * d * d);
+          sum += l.steep * q;
+          weight += q;
+        }
+        k[y * w + x] = weight ? sum / weight : 1;
+      }
+    const out = new Float32Array(c.W * c.H * 2);
+    for (let y = 0; y < c.H; y++) {
+      const v = y / step;
+      const y0 = v | 0;
+      const fy = v - y0;
+      for (let x = 0; x < c.W; x++) {
+        const u = x / step;
+        const x0 = u | 0;
+        const fx = u - x0;
+        const i = y0 * w + x0;
+        const q = (k[i]! * (1 - fx) + k[i + 1]! * fx) * (1 - fy) + (k[i + w]! * (1 - fx) + k[i + w + 1]! * fx) * fy;
+        const o = (y * c.W + x) * 2;
+        out[o] = Math.min(400, c.dist[y * c.W + x]! * c.cell);
+        out[o + 1] = q;
+      }
+    }
+    this.sea.setBathymetry(out, c.W, c.H, c.rect);
+  }
+
+  /** Hours per world; without data every sea floor drops alike. */
+  setHours(hours: Record<string, number> | null): void {
+    for (const w of this.worlds.values()) {
+      const h = hours ? (hours[w.id] ?? 0) : null;
+      w.steep = h === null ? 1.15 : h <= 0 ? 0.5 : 0.75 + 1.65 * Math.min(1, Math.log(1 + h) / Math.log(1 + 400));
+    }
+    this.sound();
   }
 
   // ------------------------------------------------------------- navigation
@@ -533,8 +616,8 @@ export class Atlas {
     }, 1500);
     this.rig.mode = 'map';
     this.rig.drift = 0;
-    this.rig.limits = { ...this.rig.limits, min: 95, max: 900, pitchMin: 24, pitchMax: 84 };
-    this.charted();
+    this.rig.limits = { ...this.rig.limits, min: 95, max: this.farthest(), pitchMin: 24, pitchMax: 84 };
+    if (this.chart) this.rig.limits.box = this.box();
     const s = w.entry.spot;
     const d = Math.min(620, Math.max(300, this.lastView?.dist ?? 380));
     this.rig.fly({ x: s.x, y: 0, z: s.z + 20, dist: d, yaw: 0, pitch: pitchFor(d) }, { done: () => (this.rig.autoPitch = pitchFor) });
@@ -706,6 +789,7 @@ export class Atlas {
     su.uWorldMix!.value = this.mix;
     su.uReach!.value = Math.pow(this.mix, 1.7) * 3400;
     su.uDraw!.value = this.intro < 1 ? this.intro * 4.2 * 620 : 1e5;
+    this.ink?.update(this.rig.view.dist, 1 - Math.min(1, m * 2.2), su.uDraw!.value as number);
     (su.uFoam!.value as Color).copy(this.airNow.foam);
     (su.uDomeTop!.value as Color).copy(this.airNow.domeTop);
     (su.uDomeBottom!.value as Color).copy(this.airNow.domeBottom);
@@ -719,7 +803,9 @@ export class Atlas {
     f.uSat!.value = this.airNow.saturation;
     f.uCon!.value = this.airNow.contrast;
     f.uTime!.value = this.time;
-    this.post.tilt = 0.85 - 0.25 * m;
+    // the whole sheet stays sharp up to its border, close up the lens plays along
+    const wide = Math.min(1, Math.max(0, (this.rig.view.dist - 420) / 700));
+    this.post.tilt = (0.85 - 0.72 * wide) * (1 - m) + 0.6 * m;
     for (const fn of this.frames) fn(dt);
   }
 
@@ -741,10 +827,11 @@ export class Atlas {
   still = false;
 
   /** Renders one finished picture without waiting for animations. For tests and postcards. */
-  async pose(o: { world?: string; place?: number; mood?: number; view?: Partial<View>; time?: number; known?: Record<string, number> }): Promise<void> {
+  async pose(o: { world?: string; place?: number; mood?: number; view?: Partial<View>; time?: number; known?: Record<string, number>; hours?: Record<string, number> }): Promise<void> {
     this.still = true;
     this.intro = 1;
     if (o.known) this.setKnown(o.known);
+    if (o.hours) this.setHours(o.hours);
     if (o.world) {
       const w = this.worlds.get(o.world);
       if (!w) throw new Error(`Welt ${o.world} fehlt`);

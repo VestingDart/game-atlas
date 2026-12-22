@@ -70,6 +70,11 @@ try {
   const list = [];
   const base = { world: isMap || opt.far ? undefined : id, mood: opt.mood !== undefined ? Number(opt.mood) : undefined, place: opt.place !== undefined ? Number(opt.place) : undefined, view: parseView(opt.view), time: opt.time ? Number(opt.time) : undefined };
   if (opt.ink) base.known = {};
+  // --hours=skyrim:127,witcher3:88 shows the chart with somebody's play time
+  if (opt.hours) {
+    base.hours = Object.fromEntries(String(opt.hours).split(',').map((p) => [p.split(':')[0], Number(p.split(':')[1])]));
+    base.known = Object.fromEntries(Object.entries(base.hours).map(([k, v]) => [k, v > 0 ? Math.min(1, 0.35 + v / 40) : 0]));
+  }
   if (isMap || opt.far) base.view = { dist: opt.far ? 190 : 620, yaw: 0, pitch: opt.far ? 40 : 58, ...base.view };
   if (opt.sheet) {
     list.push(base, { ...base, view: { ...base.view, yaw: 150 } }, { ...base, view: { dist: 175, pitch: 80, yaw: 0, x: 0, z: 0 } }, { ...base, place: Number(opt.place ?? 0) });

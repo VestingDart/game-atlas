@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Titelschriftzüge</title>
+<style>
+  body { margin: 0; background: #0a0f12; color: #ebe5d6; font: 12px system-ui, sans-serif; }
+  h2 { font-size: 13px; color: #8a8f8c; font-weight: 400; margin: 24px 24px 8px; }
+  #raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #1b2226; }
+  #raster figure { height: 250px; }
+  figure { margin: 0; padding: 12px; background: #0a0f12; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+  figcaption { position: absolute; left: 8px; top: 6px; color: #56605f; }
+  #liste figure { padding: 40px 80px 30px; border-bottom: 1px solid #1b2226; }
+  .why { color: #6f7876; text-align: center; margin-top: 18px; }
+  .satz { display: flex; flex-direction: column; align-items: center; font-synthesis: none; }
+  .satz.left { align-items: flex-start; width: max-content; margin: 0 auto; }
+  .satz div { white-space: nowrap; }
+</style>
+</head>
+<body>
+<h2>Raster</h2>
+<div id="raster"></div>
+<h2>Untereinander</h2>
+<div id="liste"></div>
+<script type="module">
+  import { TITEL, loadTitel } from '/src/lettering/titel.ts';
+
+  const fehlt = [];
+  async function bild(id, basis, why) {
+    const t = TITEL[id];
+    const fam = await loadTitel(id, '/');
+    if (fam.includes('serif') || fam.length !== t.files.length) fehlt.push(id);
+    const fig = document.createElement('figure');
+    fig.dataset.id = id;
+    fig.innerHTML = `<figcaption>${id}</figcaption>`;
+    const satz = document.createElement('div');
+    satz.className = `satz ${t.align ?? 'center'}`;
+    for (const z of t.lines) {
+      const d = document.createElement('div');
+      d.textContent = z.text;
+      Object.assign(d.style, {
+        fontFamily: `'${fam[(z.font ?? 1) - 1]}', serif`,
+        fontSize: `${basis * t.scale * z.size}px`,
+        lineHeight: String(t.leading),
+        letterSpacing: `${z.spacing ?? 0}em`,
+        textTransform: z.upper ? 'uppercase' : 'none',
+        transform: `translate(${z.dx ?? 0}em, ${z.dy ?? 0}em)`,
+      });
+      satz.append(d);
+    }
+    fig.append(satz);
+    if (why) fig.insertAdjacentHTML('beforeend', `<div class="why">${t.why}</div>`);
+    return fig;
+  }
+  for (const id of Object.keys(TITEL)) {
+    document.querySelector('#raster').append(await bild(id, 60, false));
+    document.querySelector('#liste').append(await bild(id, 110, true));
+  }
+  await document.fonts.ready;
+  const breit = [...document.querySelectorAll('#raster figure')]
+    .filter((f) => f.querySelector('.satz').scrollWidth > f.clientWidth - 16 || Math.max(...[...f.querySelectorAll('.satz div')].map((d) => d.offsetWidth)) > f.clientWidth - 16)
+    .map((f) => f.dataset.id);
+  window.bericht = { fehlt, breit, breiten: Object.fromEntries([...document.querySelectorAll('#liste figure')].map((f) => [f.dataset.id, Math.max(...[...f.querySelectorAll('.satz div')].map((d) => d.offsetWidth))])) };
+</script>
+</body>
+</html>

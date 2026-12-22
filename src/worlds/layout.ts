@@ -1,4 +1,5 @@
 import type { Spot } from '../engine/atlas';
+import { gridRef, type ChartText, type Sheet } from '../engine/chart';
 
 /** Where each world lies on the overview map. x east, z south, s = size (1 = 100 units wide). */
 export const SPOTS: Record<string, Spot & { sea: SeaId }> = {
@@ -64,3 +65,28 @@ export const SEAS: Record<SeaId, { name: string; about: string }> = {
   surv: { name: 'See der Überlebenden', about: 'Bauen, tauchen, frieren, überleben' },
   sterne: { name: 'Äußerer Rand', about: 'Krieg der Sterne und Krieg um Super-Erde' },
 };
+
+/** The printed sheet: 14 columns, 10 rows. */
+export const SHEET: Sheet = { x: -680, z: -515, w: 1400, h: 1000, cell: 100 };
+
+/** Search square of a world or place, for the index: "F 4". */
+export const feld = (x: number, z: number): string => gridRef(SHEET, x, z);
+
+const SEE = 'italic 400 $ Grenze';
+const TITEL = '500 $ "Grenze Gotisch"';
+
+/** Where the names lie on the water. */
+export const INK: ChartText[] = [
+  { text: 'Game', font: TITEL, size: 132, path: [[-642, -392], [-300, -392]], color: '#f2600c', alpha: 0.96, from: 330 },
+  { text: 'Atlas', font: TITEL, size: 132, path: [[-642, -291], [-300, -291]], color: '#f2600c', alpha: 0.96, from: 330 },
+  { text: SEAS.ac.name, font: SEE, size: 37, path: [[-644, 176], [-620, 392], [-296, 437]], align: 'spread' },
+  { text: SEAS.nord.name, font: SEE, size: 50, path: [[-292, -418], [-90, -496], [114, -408]], align: 'spread' },
+  { text: SEAS.from.name, font: SEE, size: 42, path: [[318, -424], [640, -470], [648, -214]], align: 'spread' },
+  { text: SEAS.ost.name, font: SEE, size: 36, path: [[392, -132], [520, -176], [706, -140]], align: 'spread' },
+  { text: SEAS.masch.name, font: SEE, size: 27, path: [[216, 80], [380, 92], [478, 0]], align: 'spread' },
+  { text: SEAS.surv.name, font: SEE, size: 36, path: [[-146, 362], [30, 482], [372, 410]], align: 'spread' },
+  { text: SEAS.sterne.name, font: SEE, size: 38, path: [[662, 120], [708, 330], [610, 452]], align: 'spread' },
+].map((t) => ({ alpha: 0.5, from: 240, ...t }) as ChartText);
+
+/** Compass rose in the open water between Paris and Meridian, its courses run over the whole sheet. */
+export const ROSE = { x: -136, z: -62, r: 50 };
