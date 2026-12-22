@@ -10,6 +10,7 @@
   import Randgitter from './Randgitter.svelte';
   import { atlas } from './state.svelte';
   import Steckbrief from './Steckbrief.svelte';
+  import Ton from './Ton.svelte';
   import { playOf } from './text';
   import { ui } from './ui.svelte';
   import Weltnamen from './Weltnamen.svelte';
@@ -180,10 +181,11 @@
       <button class="hinweis" onclick={() => atlas.go('report')}>{#if !narrow}<kbd>A</kbd>{/if}Auswertung</button>
       <button class="hinweis" onclick={() => atlas.go('compass')}>{#if !narrow}<kbd>K</kbd>Was spiele ich heute?{:else}Kompass{/if}</button>
       <button class="hinweis" onclick={() => atlas.go('steam')}>{#if !narrow}<kbd>S</kbd>{/if}Steam</button>
+      {#if !narrow}<Ton />{/if}
     </nav>
     {#if !narrow}
       <div class="right" data-sperr>
-        {#if !atlas.touch}
+        {#if !atlas.touch && width > (a ? 1560 : 960)}
           <span class="how">
             {#if !learnt.includes('sail')}<span class="hinweis"><kbd>Ziehen</kbd>Segeln</span>{/if}
             {#if !learnt.includes('zoom')}<span class="hinweis"><kbd>Mausrad</kbd>Näher ran</span>{/if}
@@ -234,7 +236,6 @@
   nav { display: flex; gap: clamp(14px, 2vw, 30px); pointer-events: auto; }
   .right { margin-left: auto; display: flex; align-items: center; gap: 36px; }
   .how { display: flex; gap: 26px; pointer-events: auto; }
-  @media (max-width: 1400px) { .how { display: none; } }
 
   /* phone: everything to be touched sits at the bottom */
   :global(#ui) .narrow .wohin { left: 16px; top: calc(100px + env(safe-area-inset-top)); min-height: 44px; }

@@ -55,7 +55,7 @@ export default {
       exposure: 1.17,
     },
     {
-      name: 'Feuerwerk über dem Sumida',
+      name: 'Feuerwerk über dem Sumida', sound: ['city', 'sea', 'firework'],
       sun: { from: 252, height: 32, color: '#9cb6f0', power: 1.45 },
       sky: '#414c86',
       ground: '#221b2c',

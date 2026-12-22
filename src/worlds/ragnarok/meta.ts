@@ -58,7 +58,7 @@ export default {
       bloom: 1.15,
     },
     {
-      name: 'Ragnarök',
+      name: 'Ragnarök', sound: ['wind', 'fire', 'battle', 'choir'],
       sun: { from: 112, height: 20, color: '#ff8a48', power: 2.4 },
       sky: '#7a4e62',
       ground: '#3a1c1c',

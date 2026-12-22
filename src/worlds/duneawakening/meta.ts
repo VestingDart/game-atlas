@@ -56,7 +56,7 @@ export default {
       exposure: 1.08,
     },
     {
-      name: 'Coriolis-Sturm',
+      name: 'Coriolis-Sturm', sound: ['desert', 'blizzard', 'storm'],
       sun: { from: 250, height: 30, color: '#ff9a55', power: 1.6 },
       sky: '#8a5a48',
       ground: '#4a2a1e',

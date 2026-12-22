@@ -7,6 +7,7 @@
   import { atlas, type View } from './state.svelte';
   import Steam from './Steam.svelte';
   import Suche from './Suche.svelte';
+  import { ton } from './ton.svelte';
   import { ui } from './ui.svelte';
   import Welt from './Welt.svelte';
 
@@ -52,6 +53,7 @@
     if ((key === ' ' || key === 'enter') && onControl) return;
     let used = true;
     if (key === '/') ui.suche = true;
+    else if (key === 't') ton.toggle();
     else if (key in AREAS) {
       if (atlas.view === AREAS[key]) atlas.back();
       else atlas.go(AREAS[key]!);
@@ -67,6 +69,10 @@
     void atlas.world;
     ui.wissen = false;
     ui.blatt = false;
+  });
+  $effect(() => ton.follow());
+  $effect(() => {
+    if (atlas.arriving) ton.arrive();
   });
   $effect(() => {
     void atlas.view;

@@ -58,7 +58,7 @@ export default {
       saturation: 1.05,
     },
     {
-      name: 'Nordlicht und Fackeln',
+      name: 'Nordlicht und Fackeln', sound: ['wind', 'sea', 'fire', 'choir'],
       sun: { from: 255, height: 30, color: '#9cc0e0', power: 1.2 },
       sky: '#3d6a78',
       ground: '#222a2c',

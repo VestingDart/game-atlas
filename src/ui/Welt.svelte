@@ -10,6 +10,7 @@
   import Stimmungen from './Stimmungen.svelte';
   import { playOf } from './text';
   import Titel from './Titel.svelte';
+  import Ton from './Ton.svelte';
   import { ui } from './ui.svelte';
   import Wissen from './Wissen.svelte';
   import Zeit from './Zeit.svelte';
@@ -168,7 +169,7 @@
       {#if atlas.touch}Überspringen{:else}<kbd>Leertaste</kbd>Überspringen{/if}
     </button>
   {:else if compact}
-    <div class="mood aufbild" data-sperr><Stimmungen /></div>
+    <div class="mood aufbild" data-sperr><Stimmungen /><Ton bare /></div>
     <Spielblatt {place} {height} />
   {:else}
     {#if place}
@@ -212,6 +213,7 @@
       <span class="keys">
         <button class="hinweis" onclick={() => atlas.tour()}><kbd>F</kbd>{atlas.touring ? 'Rundflug beenden' : 'Rundflug'}</button>
         {#if !place}<button class="hinweis" aria-pressed={wissen} onclick={() => (ui.wissen = !ui.wissen)}><kbd>I</kbd>Wissenswertes</button>{/if}
+        <Ton />
       </span>
     </div>
   {/if}
@@ -321,7 +323,7 @@
   .compact .setting { font-size: 16px; margin-top: 2px; }
   .compact .band { top: env(safe-area-inset-top); }
   .compact :global(.back) { left: 16px; top: calc(76px + env(safe-area-inset-top)); min-height: 44px; font-weight: 600; }
-  .mood { position: absolute; right: 12px; top: calc(76px + env(safe-area-inset-top)); }
+  .mood { position: absolute; right: 8px; top: calc(76px + env(safe-area-inset-top)); display: flex; }
   :global(#ui) .mood :global(.wahl button) { min-height: 44px; font-size: 16px; }
   :global(#ui) .mood :global(.wahl button[aria-pressed='false']) { font-size: 0; gap: 0; padding-inline: 13px; min-width: 44px; justify-content: center; }
   .scrim.phone { background: linear-gradient(rgba(7, 9, 11, .92), rgba(7, 9, 11, .62) 240px, rgba(7, 9, 11, 0) 380px), linear-gradient(transparent calc(100% - 420px), rgba(7, 9, 11, .9) calc(100% - 250px)); }

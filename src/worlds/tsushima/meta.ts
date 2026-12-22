@@ -50,7 +50,7 @@ export default {
       exposure: 1.12,
     },
     {
-      name: 'Nacht der Feuer',
+      name: 'Nacht der Feuer', sound: ['sea', 'wind', 'fire', 'battle'],
       sun: { from: 128, height: 36, color: '#a8c0ff', power: 1.35 },
       sky: '#3f5684',
       ground: '#1c1a26',

@@ -42,7 +42,7 @@ export default {
   company: 'solo',
   moods: [
     {
-      name: 'Spätherbst über den Wolken',
+      name: 'Spätherbst über den Wolken', sound: ['wind', 'birds', 'bells'],
       sun: { from: 260, height: 23, color: '#ffc58c', power: 2.7 },
       sky: '#93a6c4',
       ground: '#5a483c',
@@ -58,7 +58,7 @@ export default {
       saturation: 1.05,
     },
     {
-      name: 'Feuer über Ashina',
+      name: 'Feuer über Ashina', sound: ['wind', 'fire', 'battle'],
       sun: { from: 105, height: 30, color: '#ffa070', power: 2.1 },
       sky: '#62709a',
       ground: '#6a3420',

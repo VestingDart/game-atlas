@@ -55,7 +55,7 @@ export default {
       exposure: 1.24,
     },
     {
-      name: 'Die Wilde Jagd',
+      name: 'Die Wilde Jagd', sound: ['blizzard', 'battle', 'choir'],
       sun: { from: 110, height: 34, color: '#a8d8ec', power: 1.35 },
       sky: '#5d93a0',
       ground: '#27323a',

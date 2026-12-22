@@ -51,7 +51,7 @@ export default {
       saturation: 1.08,
     },
     {
-      name: 'Violetter Abend',
+      name: 'Violetter Abend', sound: ['sea', 'wind', 'insects'],
       sun: { from: 268, height: 16, color: '#ff9c78', power: 2.1 },
       sky: '#7a6cb0',
       ground: '#4a3450',

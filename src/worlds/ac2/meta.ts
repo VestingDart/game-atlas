@@ -49,7 +49,7 @@ export default {
       exposure: 1.1,
     },
     {
-      name: 'Karneval bei Nacht',
+      name: 'Karneval bei Nacht', sound: ['city', 'bells', 'firework'],
       sun: { from: 108, height: 36, color: '#93aaea', power: 1.2 },
       sky: '#343a6c',
       ground: '#33222c',

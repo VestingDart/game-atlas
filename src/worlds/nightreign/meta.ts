@@ -55,7 +55,7 @@ export default {
       bloom: 1.35,
     },
     {
-      name: 'Morgen von Tag eins',
+      name: 'Morgen von Tag eins', sound: ['wind', 'birds', 'choir'],
       sun: { from: 100, height: 22, color: '#ffd2a0', power: 2.5 },
       sky: '#98a8c8',
       ground: '#56463a',

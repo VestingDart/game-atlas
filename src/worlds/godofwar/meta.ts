@@ -54,7 +54,7 @@ export default {
       exposure: 1.1,
     },
     {
-      name: 'Glut aus Muspelheim',
+      name: 'Glut aus Muspelheim', sound: ['wind', 'fire', 'stream'],
       sun: { from: 78, height: 19, color: '#ff8a4a', power: 2.5 },
       sky: '#667aa0',
       ground: '#3a2626',

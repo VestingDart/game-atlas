@@ -53,7 +53,7 @@ export default {
       exposure: 1.08,
     },
     {
-      name: 'Nachtangriff',
+      name: 'Nachtangriff', sound: ['wind', 'machine', 'battle'],
       sun: { from: 108, height: 32, color: '#93a8de', power: 1.1 },
       sky: '#34406a',
       ground: '#241c22',

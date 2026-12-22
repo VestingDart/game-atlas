@@ -54,7 +54,7 @@ export default {
       saturation: 0.86,
     },
     {
-      name: 'Sandsturm',
+      name: 'Sandsturm', sound: ['desert', 'blizzard'],
       sun: { from: 252, height: 30, color: '#ffb46a', power: 1.8 },
       sky: '#b08a68',
       ground: '#5a4230',

@@ -59,7 +59,7 @@ export default {
       saturation: 1.06,
     },
     {
-      name: 'Weihnachtsnacht',
+      name: 'Weihnachtsnacht', sound: ['wind', 'bells', 'choir'],
       sun: { from: 110, height: 34, color: '#a6bcf0', power: 1.35 },
       sky: '#5468a8',
       ground: '#2c2c48',

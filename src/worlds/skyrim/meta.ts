@@ -73,5 +73,5 @@ export default {
   surround: 'sea',
   view: { dist: 120, yaw: 14, pitch: 24, x: 2, z: 0, y: 3 },
   terrain: { strata: ['#4b4c4e', '#5f5d59', '#77716a', '#3f4246'], rim: '#4a4030' },
-  sound: ['wind', 'birds'],
+  sound: ['wind', 'birds', 'choir'],
 } satisfies WorldMeta;

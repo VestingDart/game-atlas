@@ -36,7 +36,7 @@ export default {
   company: 'solo',
   moods: [
     {
-      name: 'Morgen auf Koboh',
+      name: 'Morgen auf Koboh', sound: ['wind', 'birds', 'space'],
       sun: { from: 252, height: 27, color: '#ffd9b0', power: 2.5 },
       sky: '#8fa6d8',
       ground: '#6a3f42',

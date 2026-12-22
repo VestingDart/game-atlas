@@ -58,7 +58,7 @@ export default {
       saturation: 1.05,
     },
     {
-      name: 'Sternennacht',
+      name: 'Sternennacht', sound: ['wind', 'choir', 'night'],
       sun: { from: 262, height: 34, color: '#7d97d6', power: 0.75 },
       sky: '#2c3a62',
       ground: '#17151f',

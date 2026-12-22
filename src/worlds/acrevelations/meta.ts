@@ -56,7 +56,7 @@ export default {
       bloom: 1.05,
     },
     {
-      name: 'Hafenbrand',
+      name: 'Hafenbrand', sound: ['sea', 'city', 'fire'],
       sun: { from: 250, height: 34, color: '#9a98e8', power: 1.45 },
       sky: '#4a4580',
       ground: '#241824',

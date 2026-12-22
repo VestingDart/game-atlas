@@ -59,7 +59,7 @@ export default {
       saturation: 1.08,
     },
     {
-      name: 'Winternacht über den Dächern',
+      name: 'Winternacht über den Dächern', sound: ['wind', 'bells'],
       sun: { from: 110, height: 34, color: '#9ab6ee', power: 1.5 },
       sky: '#5a70a8',
       ground: '#4a3a40',

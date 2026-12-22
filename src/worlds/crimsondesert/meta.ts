@@ -55,7 +55,7 @@ export default {
       exposure: 1.06,
     },
     {
-      name: 'Roter Sturm',
+      name: 'Roter Sturm', sound: ['desert', 'blizzard', 'storm'],
       sun: { from: 270, height: 16, color: '#ff9452', power: 2.1 },
       sky: '#a96a58',
       ground: '#3a1f1c',

@@ -6,6 +6,8 @@ import { Color, Matrix4, Vector3, Vector4, type IUniform, type Texture } from 't
  */
 export interface Mood {
   name: string;
+  /** layers of sound, if they differ from what the world brings, see engine/sound.ts */
+  sound?: string[];
   /** compass bearing the sun shines from (0 = north, 90 = east) and height above the horizon, degrees */
   sun: { from: number; height: number; color: string; power: number };
   /** ambient light from above / reflected from below */
