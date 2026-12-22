@@ -52,6 +52,8 @@ Abbau `off()`. Feste DOM-Knoten, nur `transform` und `opacity`.
 - `frameOf(id, out)` Kasten der Insel im Fenster und `name`, der Punkt auf dem Wasser südlich davon, an den ihr Name gehört
 - `toScreen(vec, out)`, `mapAt(px, py)`, `gridOnEdge(SHEET, top)` Gitterlinien am Fensterrand, passend zu `feld()`
 - `worlds.get(id).locate(place, vec)` Ort in der Welt, `bounds`, `heading` Blickrichtung, `bearings()` Peilung zu allen Welten, `neighbours(id, n)`
+- Orte: `meta.places[i]` mit `name`, `orig?`, `text`, `kind?` (`stadt dorf feste berg tempel ruine hafen hoehle natur werk kampf wrack`, für das Kartenzeichen; ohne Angabe
+  ein schlichter Punkt)
 - `rig.view` (`dist` 95 bis rund 1750 auf der Karte), `rig.flight`, `rig.inset.left/right/top/bottom` (Anteil 0 bis 1, den Tafeln verdecken: das Motiv rückt in die freie Fläche)
 
 Die Übersicht ist ein gedrucktes Blatt: Rahmen mit Gitterbuchstaben, Gewässernamen, Windrose und der große Titel „Game Atlas“ sind schon in 3D gedruckt. Die

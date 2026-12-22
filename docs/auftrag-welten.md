@@ -34,7 +34,12 @@ und Kartenmaler, auf keinen Fall wie automatisch zusammengewürfelt. Qualität g
 - Mehrere Leute teilen sich vier Prozessorkerne und eine Kamera. Befehle kurz halten (unter einer Minute), nichts Rechenintensives nebenher.
 - Keine weiteren Agents starten.
 - Nichts erfinden: Fakten nur aus der Recherche. Unsicheres weglassen.
-- Keine Logos, keine Spieldateien, keine kopierten Texte.
+- **Die Orte sind die Orte des Spiels.** Sie heißen in `meta.ts` so wie im Spiel (Namen sind Tatsachen, `name` deutsch, `orig` original) und liegen grob dort, wo die
+  Recherche sie nennt. Keine erfundenen Ortsnamen, kein „eigene Welt im Geist des Spiels“, kein Satz darüber, dass die Karte nicht echt ist. Der Spieler
+  will seine Welt wiedererkennen.
+- Eigen ist die Ausführung: eine stark vereinfachte Miniatur aus deiner Hand, Formen und Modelle selbst entworfen, nichts Stück für Stück nachgebaut. Keine Logos,
+  keine Spieldateien, keine kopierten Texte.
+- Jeder Ort bekommt `kind` für sein Kartenzeichen: `stadt dorf feste berg tempel ruine hafen hoehle natur werk kampf wrack`.
 
 ## Abschlussbericht
 

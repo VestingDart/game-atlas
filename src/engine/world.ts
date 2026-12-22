@@ -11,11 +11,15 @@ import { CAST } from './shadow';
 import { clipAt, heightAt, maskAt, type Grid, type Terrain, type TerrainLook } from './terrain';
 import { townKits, type TownStyle } from './town';
 
+/** Which sign stands for a place on the map. */
+export type PlaceKind = 'stadt' | 'dorf' | 'feste' | 'berg' | 'tempel' | 'ruine' | 'hafen' | 'hoehle' | 'natur' | 'werk' | 'kampf' | 'wrack';
+
 export interface Place {
   /** official German name */
   name: string;
   /** original name when it differs */
   orig?: string;
+  kind?: PlaceKind;
   x: number;
   z: number;
   /** units above the ground; for places in the air or under water */

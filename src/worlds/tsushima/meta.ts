@@ -15,8 +15,8 @@ export default {
   intro: 'Du reitest los, um eine Quest zu machen, und zehn Minuten später folgst du einem Fuchs. Kein Kompass, keine Minikarte, nur der Wind, der dir zeigt, wo es langgeht.',
   tonight: ['Ein Duell im roten Spinnenlilienfeld', 'Den Wind rufen und einfach losreiten', 'Alle Haiku-Plätze an der Westküste'],
   places: [
-    { name: 'Komoda-Strand', x: -14.5, z: 20, text: 'Hier landen die Mongolen, hier fallen achtzig Samurai.' },
-    { name: 'Izuhara', x: -3, z: 34, text: 'Der Süden: Reisfelder, Bambus, erste Lager.' },
+    { name: 'Komoda-Strand', kind: 'kampf', x: -14.5, z: 20, text: 'Hier landen die Mongolen, hier fallen achtzig Samurai.' },
+    { name: 'Izuhara', kind: 'hafen', x: -3, z: 34, text: 'Der Süden: Reisfelder, Bambus, erste Lager.' },
   ],
   facts: [],
   compass: { tension: 0.2, story: 0.4 },
