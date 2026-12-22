@@ -1,0 +1,146 @@
+{
+  "id": "fallenorder",
+  "title": "Star Wars Jedi: Fallen Order",
+  "shortTitle": "Fallen Order",
+  "steam": {
+    "appIds": [
+      1172380
+    ],
+    "note": "eine ID",
+    "verified": true
+  },
+  "developer": "Respawn Entertainment",
+  "publisher": "Electronic Arts",
+  "released": "2019-11-15",
+  "releasedOnSteam": "2019-11-15",
+  "genreDe": "Action-Adventure",
+  "settingDe": "Fünf Jahre nach der Order 66",
+  "hours": {
+    "main": 17,
+    "mainPlus": null,
+    "all": null,
+    "source": "Windows Central (Durchschnitt 15 bis 20 Stunden), nicht HowLongToBeat"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 79,
+    "platform": "PC"
+  },
+  "steamAchievements": 39,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Schrottplatz",
+      "en": "Scrapper Yard",
+      "where": "Startgebiet",
+      "x": 0,
+      "z": 0,
+      "what": "Abwrackwerft im Dauerregen, wo alte Republik-Kreuzer zerlegt werden und Cal sich verraten muss.",
+      "map": "Bracca",
+      "deVerified": false
+    },
+    {
+      "de": "Tresor der Zeffo",
+      "en": "Zeffo Vault",
+      "where": "Zentrum des Gebiets",
+      "x": 0,
+      "z": -8,
+      "what": "Uralte Kammer, in der Cal den Plan vom Holocron erfährt; davor hoppeln Bogglinge.",
+      "map": "Bogano",
+      "deVerified": false
+    },
+    {
+      "de": "Greez’ Landeplatz (Bogano)",
+      "en": "Bogano landing site",
+      "where": "Südrand",
+      "x": -6,
+      "z": 22,
+      "what": "Grüne Grasebene mit Abgründen, wo BD-1 dazustößt.",
+      "map": "Bogano",
+      "deVerified": false
+    },
+    {
+      "de": "Imperiale Ausgrabung",
+      "en": "Imperial Dig Site",
+      "where": "Zeffo, windige Hochebene",
+      "x": 8,
+      "z": -5,
+      "what": "Windgepeitschte Klippen, wo das Imperium Ruinen ausgräbt.",
+      "map": "Zeffo",
+      "deVerified": false
+    },
+    {
+      "de": "Grabmal von Eilram",
+      "en": "Tomb of Eilram",
+      "where": "Zeffo, in den Bergen",
+      "x": -18,
+      "z": -20,
+      "what": "Grabrätsel mit Windkugeln und steinernen Grabwächtern.",
+      "map": "Zeffo",
+      "deVerified": false
+    },
+    {
+      "de": "Ursprungsbaum",
+      "en": "Origin Tree",
+      "where": "Hochpunkt von Kashyyyk",
+      "x": 5,
+      "z": -30,
+      "what": "Gigantischer Wroshyr-Baum, den man bis in die Krone klettert, wo ein Riesenvogel wartet.",
+      "map": "Kashyyyk",
+      "deVerified": false
+    },
+    {
+      "de": "Dorf der Nachtbrüder",
+      "en": "Nightbrother Village",
+      "where": "Dathomir",
+      "x": 0,
+      "z": 8,
+      "what": "Rotes Ödland mit Schluchten, Nachtbrüdern und Merrin im Schatten.",
+      "map": "Dathomir",
+      "deVerified": false
+    },
+    {
+      "de": "Kristallhöhlen",
+      "en": "Crystal Caves",
+      "where": "im Eis von Ilum",
+      "x": 0,
+      "z": -10,
+      "what": "Hier bricht Cals Kyberkristall, und man sucht sich eine eigene Klingenfarbe.",
+      "map": "Ilum"
+    },
+    {
+      "de": "Festung der Inquisitoren",
+      "en": "Fortress Inquisitorius",
+      "where": "Unterwasserfestung auf Nur",
+      "x": 0,
+      "z": 0,
+      "what": "Finale in der Unterwasserbasis, mit Trilla und einem Auftritt, bei dem man nur noch rennt.",
+      "map": "Nur"
+    }
+  ],
+  "geography": "Getrennte Planeten. Bracca: verregnetes Schrottgebirge aus Schiffswracks. Bogano: flache grüne Grasinseln über tiefen Schluchten, der Tresor in der Mitte. Zeffo: windige graugrüne Berge mit Schluchten, Eishöhlen und Gräbern. Kashyyyk: sumpfiger Dschungel, darüber riesige Bäume. Dathomir: rote Felsen, Abgründe und Dunst. Ilum: Schnee und Eishöhlen. Nur: Ozeanwelt mit Festung unter Wasser.",
+  "icons": [
+    "Lichtschwert mit Doppelklinge",
+    "Droide BD-1 auf Cals Schulter",
+    "Poncho",
+    "Raumschiff Stinger Mantis",
+    "Wracks im Regen",
+    "rotes Licht Dathomirs"
+  ],
+  "facts": [
+    "Von den Planeten sind Bogano, Zeffo, Kashyyyk, Dathomir und Ilum frei bereisbar, Bracca und Nur sind reine Story-Stationen.",
+    "Keine der fünf frei bereisbaren Welten aus Fallen Order kann man im Nachfolger wieder besuchen."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/1172380/STAR_WARS/",
+    "https://primagames.com/news/star-wars-jedi-survivor-metacritic-score-revealed",
+    "https://www.windowscentral.com/gaming/how-long-is-star-wars-jedi-survivor",
+    "https://www.gamepur.com/guides/all-planets-jedi-fallen-order",
+    "https://www.gamepro.de/artikel/star-wars-jedi-fallen-order-alle-planeten,3351186.html",
+    "https://vgtimes.ru/games/star-wars-jedi-fallen-order/achievements-and-trophies/"
+  ]
+}

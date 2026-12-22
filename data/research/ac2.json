@@ -1,0 +1,160 @@
+{
+  "id": "ac2",
+  "title": "Assassin's Creed II",
+  "shortTitle": "AC II",
+  "steam": {
+    "appIds": [
+      33230
+    ],
+    "note": "33230 = Assassin's Creed II",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2009-11-17",
+  "releasedOnSteam": "2010-03-05",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "Italien der Renaissance, 1476–1499",
+  "hours": {
+    "main": 19,
+    "mainPlus": 26,
+    "all": 36,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 86,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Florenz",
+      "en": "Florence",
+      "where": "Toskana, im Norden der Mitte",
+      "x": -12,
+      "z": -6,
+      "lat": 43.7696,
+      "lon": 11.2558,
+      "what": "Ezios Heimat. Von der Domkuppel aus sieht man die ganze rote Dächerlandschaft."
+    },
+    {
+      "de": "Santa Maria del Fiore",
+      "en": "Santa Maria del Fiore",
+      "where": "Mitten in Florenz",
+      "x": -11,
+      "z": -7,
+      "lat": 43.7731,
+      "lon": 11.256,
+      "what": "Der Dom mit Brunelleschis Kuppel, das Wahrzeichen zum Hochklettern."
+    },
+    {
+      "de": "Monteriggioni",
+      "en": "Monteriggioni",
+      "where": "Toskana, südlich von Florenz",
+      "x": -14,
+      "z": 3,
+      "lat": 43.39,
+      "lon": 11.2233,
+      "what": "Kleines Städtchen mit Mauerring und Villa Auditore, die man Stück für Stück ausbaut."
+    },
+    {
+      "de": "Villa Auditore",
+      "en": "Villa Auditore",
+      "where": "Im Ort Monteriggioni",
+      "x": -15,
+      "z": 4,
+      "lat": 43.3895,
+      "lon": 11.2229,
+      "what": "Deine Basis mit Waffensammlung, Gemälden und Altaïrs Rüstung hinter den Assassinensiegeln."
+    },
+    {
+      "de": "San Gimignano",
+      "en": "San Gimignano",
+      "where": "Toskana, südwestlich von Florenz",
+      "x": -18,
+      "z": 0,
+      "lat": 43.4677,
+      "lon": 11.0432,
+      "what": "Die Stadt der Geschlechtertürme, zwischen Weinbergen."
+    },
+    {
+      "de": "Apenninen",
+      "en": "Apennine Mountains",
+      "where": "Gebirge zwischen Toskana und Romagna",
+      "x": -4,
+      "z": -11,
+      "lat": 44.05,
+      "lon": 11.4,
+      "what": "Bergpässe auf dem Weg nach Forlì und Venedig."
+    },
+    {
+      "de": "Forlì",
+      "en": "Forlì",
+      "where": "Romagna, nordöstlich der Apenninen",
+      "x": -1,
+      "z": -13,
+      "lat": 44.2227,
+      "lon": 12.0407,
+      "what": "Festungsstadt der Caterina Sforza in sumpfigem Umland."
+    },
+    {
+      "de": "Venedig",
+      "en": "Venice",
+      "where": "Nordosten, in der Lagune",
+      "x": 5,
+      "z": -34,
+      "lat": 45.4343,
+      "lon": 12.3388,
+      "what": "Kanäle, Gondeln, Karneval. Ab hier hilft Schwimmen mehr als Rennen."
+    },
+    {
+      "de": "Markusdom",
+      "en": "St Mark's Basilica",
+      "where": "Venedig, am Markusplatz",
+      "x": 6,
+      "z": -33,
+      "lat": 45.4345,
+      "lon": 12.3397,
+      "what": "Kuppeln und Markusplatz, nebenan Dogenpalast und Campanile."
+    },
+    {
+      "de": "Rom",
+      "en": "Rome",
+      "where": "Weit im Süden",
+      "x": 12,
+      "z": 38,
+      "lat": 41.9022,
+      "lon": 12.4539,
+      "what": "Finale im Vatikan: Ezio gegen Rodrigo Borgia unter der Sixtinischen Kapelle."
+    }
+  ],
+  "geography": "Nord- und Mittelitalien. Die Toskana mit Hügeln, Zypressen und Weinbergen liegt westlich der Mitte: Florenz am Arno, südlich davon San Gimignano und Monteriggioni. Die Apenninen ziehen sich diagonal von Nordwest nach Südost. Nordöstlich davon liegt in der flachen Romagna Forlì, weiter nördlich Venedig in der Lagune an der Adria. Rom liegt weit im Süden; im Südwesten liegt das Tyrrhenische Meer.",
+  "icons": [
+    "Kuppel des Doms von Florenz",
+    "Gondeln und Kanäle in Venedig",
+    "Leonardos Flugmaschine",
+    "Karnevalsmasken",
+    "Weißer Kapuzenmantel mit rotem Gürtel",
+    "Türme von San Gimignano",
+    "Warmes Abendlicht auf Terrakottadächern"
+  ],
+  "facts": [
+    "Die Sequenzen um die Schlacht von Forlì und das Fegefeuer der Eitelkeiten wurden aus Zeitgründen gestrichen und später als DLC nachgereicht.",
+    "An historischen Gebäuden sind 20 Glyphen versteckt, die zusammen eine geheime Videosequenz freischalten.",
+    "Leonardo da Vinci hilft Ezio im Spiel unter anderem mit einer Flugmaschine, mit der man über Venedig gleitet."
+  ],
+  "sources": [
+    "https://steamdb.info/app/33230",
+    "https://store.steampowered.com/app/33230/",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_II",
+    "https://gamesradar.com/assassins-creed-2-retrospective",
+    "https://www.epicdope.com/how-long-does-it-take-to-complete-ac-ii/",
+    "https://alviran.net/blog/assassins-creed-games-ranked-2026/"
+  ]
+}

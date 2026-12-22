@@ -1,0 +1,32 @@
+{
+  "name": "game-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ein 3D-Atlas aller Spielwelten, verbunden mit der eigenen Steam-Bibliothek.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "bake": "node bake/bake.ts",
+    "shot": "node tools/shot.mjs",
+    "check": "tsc --noEmit -p tsconfig.json && svelte-check --tsconfig ./tsconfig.json --threshold error",
+    "test": "node --test 'server/**/*.test.mjs' 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "sharp": "^0.35.6",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "5.9",
+    "vite": "^8.4.5"
+  }
+}

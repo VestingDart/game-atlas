@@ -1,0 +1,152 @@
+{
+  "id": "ac1",
+  "title": "Assassin's Creed (Director's Cut Edition)",
+  "shortTitle": "Assassin's Creed",
+  "steam": {
+    "appIds": [
+      15100
+    ],
+    "note": "15100 = Director's Cut Edition (PC)",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2007-11-13",
+  "releasedOnSteam": "2008-04-10",
+  "genreDe": "Action-Adventure mit Stealth",
+  "settingDe": "Heiliges Land, 1191, zur Zeit des Dritten Kreuzzugs",
+  "hours": {
+    "main": 15,
+    "mainPlus": null,
+    "all": null,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 79,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Masyaf",
+      "en": "Masyaf",
+      "where": "Im Norden, im syrischen Küstengebirge",
+      "x": 8,
+      "z": -44,
+      "lat": 35.046,
+      "lon": 36.343,
+      "what": "Die Burg der Assassinen auf dem Bergrücken. Hier beginnt Altaïr, und hier endet es auch."
+    },
+    {
+      "de": "Damaskus",
+      "en": "Damascus",
+      "where": "Weit im Osten, jenseits der Berge",
+      "x": 38,
+      "z": -4,
+      "lat": 33.511,
+      "lon": 36.306,
+      "what": "Große Handelsstadt mit Souks, Umayyaden-Moschee und Zitadelle, in warmes Gelb getaucht."
+    },
+    {
+      "de": "Akkon",
+      "en": "Acre",
+      "where": "Westen, direkt an der Mittelmeerküste",
+      "x": -26,
+      "z": 9,
+      "lat": 32.922,
+      "lon": 35.069,
+      "what": "Graue Kreuzfahrerstadt mit Hafen, Festung und großer Kathedrale. Die düsterste der drei Städte."
+    },
+    {
+      "de": "Jerusalem",
+      "en": "Jerusalem",
+      "where": "Süden, im judäischen Bergland",
+      "x": -13,
+      "z": 42,
+      "lat": 31.778,
+      "lon": 35.235,
+      "what": "Heilige Stadt mit dem Felsendom, engen Gassen und vielen Wachen."
+    },
+    {
+      "de": "Salomons Tempel",
+      "en": "Solomon's Temple",
+      "where": "In Jerusalem, unter dem Tempelberg",
+      "x": -11,
+      "z": 43,
+      "lat": 31.776,
+      "lon": 35.236,
+      "what": "Ort der ersten Mission: Altaïr verpatzt den Auftrag und verliert seinen Rang.",
+      "deVerified": false
+    },
+    {
+      "de": "Arsuf",
+      "en": "Arsuf",
+      "where": "An der Küste südlich von Akkon",
+      "x": -38,
+      "z": 25,
+      "lat": 32.196,
+      "lon": 34.807,
+      "what": "Schlachtfeld des Finales, wo Altaïr sich zu Richard Löwenherz durchschlägt."
+    },
+    {
+      "de": "Königreich",
+      "en": "Kingdom",
+      "where": "Das offene Land zwischen Masyaf und den Städten",
+      "x": 0,
+      "z": 0,
+      "lat": 32.79,
+      "lon": 35.53,
+      "what": "Hügelland mit Dörfern, Wachposten und Aussichtstürmen, das man zu Pferd durchquert."
+    },
+    {
+      "de": "Großmeisterzimmer in Masyaf",
+      "en": "Al Mualim's Study",
+      "where": "Oberste Etage der Burg von Masyaf",
+      "x": 9,
+      "z": -45,
+      "lat": 35.047,
+      "lon": 36.344,
+      "what": "Al Mualims Bibliothek, in der es nach jedem Attentat die nächste Predigt gibt.",
+      "deVerified": false
+    },
+    {
+      "de": "Assassinenbüro Jerusalem",
+      "en": "Jerusalem Bureau",
+      "where": "In der Altstadt von Jerusalem",
+      "x": -14,
+      "z": 41,
+      "lat": 31.779,
+      "lon": 35.231,
+      "what": "Versteck mit offenem Dach, in dem man den Auftrag abholt und die Feder bekommt.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Levante als Ausschnitt: Im Westen verläuft die Mittelmeerküste von Norden nach Süden mit Akkon und Arsuf. Dahinter folgt Hügelland. Im Norden liegt Masyaf am Osthang des syrischen Küstengebirges. Im Osten, hinter Antilibanon und Golan, liegt Damaskus am Rand der Wüste. Im Süden sitzt Jerusalem auf den judäischen Höhen; östlich davon fällt das Jordantal ab.",
+  "icons": [
+    "Weiße Assassinenrobe mit Kapuze",
+    "Versteckte Klinge und fehlender Ringfinger",
+    "Adler über den Türmen",
+    "Todessprung in den Heuwagen",
+    "Felsendom",
+    "Burg Masyaf auf dem Felsgrat",
+    "Farbstimmung: Damaskus gold, Akkon graublau, Jerusalem grünlich"
+  ],
+  "facts": [
+    "Das Spiel entstand unter Creative Director Patrice Désilets ursprünglich aus Ideen rund um die Prince-of-Persia-Reihe.",
+    "Der Orden im Spiel ist von den historischen Nizariten inspiriert, die tatsächlich Burgen wie Masyaf und Alamut hielten.",
+    "Die Director's Cut Edition für den PC erschien fünf Monate nach den Konsolenfassungen mit zusätzlichen Ermittlungsarten."
+  ],
+  "sources": [
+    "https://steamdb.info/app/15100",
+    "https://store.steampowered.com/app/15100/",
+    "https://www.pcgames.de/Assassins-Creed-Spiel-18271/Specials/Rueckblick-Retro-Prince-of-Persie-Ubisoft-1406680/2/",
+    "https://gamerant.com/assassins-creed-games-how-long-beat-hltb-list/",
+    "https://assassinscreed.fandom.com/wiki/Kingdom"
+  ]
+}

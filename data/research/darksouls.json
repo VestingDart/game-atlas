@@ -1,0 +1,175 @@
+{
+  "id": "darksouls",
+  "title": "Dark Souls: Remastered",
+  "shortTitle": "Dark Souls",
+  "steam": {
+    "appIds": [
+      570940
+    ],
+    "note": "Remastered; die Prepare to Die Edition ist nicht mehr im Verkauf",
+    "verified": true
+  },
+  "developer": "FromSoftware (Remaster mit QLOC)",
+  "publisher": "Bandai Namco Entertainment (Japan: FromSoftware)",
+  "released": "2018-05-23",
+  "releasedOnSteam": "2018-05-23",
+  "genreDe": "Action-Rollenspiel",
+  "settingDe": "Lordran, Land der alten Lords am Ende des Zeitalters des Feuers",
+  "hours": {
+    "main": 28,
+    "mainPlus": 47,
+    "all": 71,
+    "source": "HowLongToBeat-Werte nach Drittseite (cubiq.ru)"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belegte Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 84,
+    "platform": "PC"
+  },
+  "steamAchievements": 41,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Feuerband-Schrein",
+      "en": "Firelink Shrine",
+      "where": "Zentrum",
+      "x": 0,
+      "z": 4,
+      "what": "Der Knotenpunkt, zu dem man immer zurückfindet, mit Leuchtfeuer und Krestfallen-Krieger.",
+      "deVerified": false,
+      "y": 0
+    },
+    {
+      "de": "Undead Burg",
+      "en": "Undead Burg",
+      "where": "nördlich und oberhalb des Schreins",
+      "x": 2,
+      "z": -8,
+      "what": "Die erste richtige Prüfung: enge Gassen, Brandbomben und der Stierdämon auf der Brücke.",
+      "deVerified": false,
+      "y": 10
+    },
+    {
+      "de": "Undead Parish",
+      "en": "Undead Parish",
+      "where": "weiter nördlich",
+      "x": 4,
+      "z": -18,
+      "what": "Kirchenviertel mit Glocke; der Aufzug zurück zum Schrein ist der große Aha-Moment.",
+      "deVerified": false,
+      "y": 18
+    },
+    {
+      "de": "Darkroot Garden",
+      "en": "Darkroot Garden",
+      "where": "Westen",
+      "x": -26,
+      "z": -16,
+      "what": "Blau schimmernder Wald mit dem Grab von Artorias.",
+      "deVerified": false,
+      "y": 2
+    },
+    {
+      "de": "Sen's Fortress",
+      "en": "Sen's Fortress",
+      "where": "hinter der Parish",
+      "x": 12,
+      "z": -28,
+      "what": "Fallenburg voller Pendelklingen und rollender Steinkugeln.",
+      "deVerified": false,
+      "y": 28
+    },
+    {
+      "de": "Anor Londo",
+      "en": "Anor Londo",
+      "where": "hoch oben im Nordosten",
+      "x": 24,
+      "z": -34,
+      "what": "Goldene Götterstadt im Abendlicht, wo Ornstein und Smough warten.",
+      "y": 50
+    },
+    {
+      "de": "The Duke's Archives",
+      "en": "The Duke's Archives",
+      "where": "nördlich von Anor Londo",
+      "x": 18,
+      "z": -46,
+      "what": "Riesige Bibliothek von Seath mit drehenden Treppen.",
+      "deVerified": false,
+      "y": 50
+    },
+    {
+      "de": "Blighttown",
+      "en": "Blighttown",
+      "where": "Südwesten, tief unter der Burg",
+      "x": -18,
+      "z": 14,
+      "what": "Wackelige Holzgerüste über einem Giftsumpf, berüchtigt für Bildraten-Einbrüche im Original.",
+      "deVerified": false,
+      "y": -22
+    },
+    {
+      "de": "New Londo Ruins",
+      "en": "New Londo Ruins",
+      "where": "unterhalb des Schreins im Südosten",
+      "x": 14,
+      "z": 18,
+      "what": "Geflutete Stadt voller Geister, die man nur verflucht treffen kann.",
+      "deVerified": false,
+      "y": -18
+    },
+    {
+      "de": "Tomb of Giants",
+      "en": "Tomb of Giants",
+      "where": "unter den Katakomben, Süden",
+      "x": 4,
+      "z": 34,
+      "what": "Fast stockfinstere Gruft mit riesigen Skeletten.",
+      "deVerified": false,
+      "y": -34
+    },
+    {
+      "de": "Lost Izalith",
+      "en": "Lost Izalith",
+      "where": "unter den Demon Ruins",
+      "x": -8,
+      "z": 24,
+      "what": "Lavameer und die Ruine der Hexenstadt mit dem Bett des Chaos.",
+      "deVerified": false,
+      "y": -44
+    },
+    {
+      "de": "Ash Lake",
+      "en": "Ash Lake",
+      "where": "unter dem Great Hollow, tiefster Punkt",
+      "x": -30,
+      "z": 26,
+      "what": "Stiller grauer See mit Baumstämmen bis zum Himmel; viele finden ihn nie.",
+      "deVerified": false,
+      "y": -50
+    }
+  ],
+  "geography": "Keine flache Karte, sondern ein senkrecht gestapeltes, verschachteltes Gebiet. Der Schrein liegt in der Mitte auf Höhe 0. Nach Norden und oben: Burg, Pfarrbezirk, Festung, darüber die ummauerte Götterstadt Anor Londo und die Archive. Nach Westen: dunkler Wald und Schlucht. Nach unten: Kanalisation, Giftsumpf, Lava und ganz unten der Aschensee; im Südosten die geflutete Stadt. Positionen und Höhen sind Schätzungen.",
+  "icons": [
+    "Leuchtfeuer mit eingestecktem Schwert",
+    "Anor Londos gotische Türme im Sonnenuntergang",
+    "Sonnenritter Solaire",
+    "Hölzerne Gerüste über Giftsumpf",
+    "Riesige Baumstämme im Aschensee"
+  ],
+  "facts": [
+    "Die Gebiete hängen ohne Ladebildschirme zusammen, Aufzüge und Abkürzungen führen immer wieder zum Feuerband-Schrein.",
+    "Das Original von 2011 galt bei PC Games als schlecht ins Deutsche übersetzt."
+  ],
+  "sources": [
+    "https://steamdb.info/app/570940/subs",
+    "https://steamcommunity.com/stats/570940/achievements",
+    "https://gaming.yugatech.com/games/dark-souls-remastered/",
+    "https://cubiq.ru/gametime/dark-souls-remastered-2/",
+    "https://www.pcgames.de/Dark-Souls-Remastered-Spiel-61470/Tipps/Einsteiger-Guide-Aushoehlung-Menschlichkeit-Leuchtfeuer-1257402/"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "kena",
+  "title": "Kena: Bridge of Spirits",
+  "shortTitle": "Kena",
+  "steam": {
+    "appIds": [
+      1954200
+    ],
+    "note": "eine ID",
+    "verified": true
+  },
+  "developer": "Ember Lab",
+  "publisher": "Ember Lab",
+  "released": "2021-09-21",
+  "releasedOnSteam": "2022-09-27",
+  "genreDe": "Action-Adventure",
+  "settingDe": "Verlassenes Dorf in einem Bergtal, in dem ruhelose Geister festhängen",
+  "hours": {
+    "main": 10.5,
+    "mainPlus": 14.5,
+    "all": 20.5,
+    "source": "HowLongToBeat laut Deku Deals"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 83,
+    "platform": "PC"
+  },
+  "steamAchievements": 41,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Village",
+      "en": "Village",
+      "where": "Zentrum des Tals",
+      "x": 0,
+      "z": 0,
+      "what": "Das verlassene Dorf, das man Stück für Stück mit den Rot wieder aufbaut.",
+      "deVerified": false
+    },
+    {
+      "de": "Village Heart",
+      "en": "Village Heart",
+      "where": "Mitte des Dorfs",
+      "x": 0,
+      "z": -4,
+      "what": "Der verdorbene Kern des Dorfs, an dem alle Fäden zusammenlaufen.",
+      "deVerified": false
+    },
+    {
+      "de": "Forgotten Forest",
+      "en": "Forgotten Forest",
+      "where": "südlich bis westlich des Dorfs",
+      "x": -18,
+      "z": 20,
+      "what": "Überwucherter Wald am Anfang mit leuchtenden Blumen und ersten Verderbnisknoten.",
+      "deVerified": false
+    },
+    {
+      "de": "Taro’s Tree",
+      "en": "Taro’s Tree",
+      "where": "im Wald westlich",
+      "x": -28,
+      "z": 6,
+      "what": "Der große Baum, an dem sich die Geschichte des Geists Taro entscheidet.",
+      "deVerified": false
+    },
+    {
+      "de": "Fields",
+      "en": "Fields",
+      "where": "östlich des Dorfs",
+      "x": 24,
+      "z": 6,
+      "what": "Offene Felder mit Windmühlenresten; hier kämpft man gegen Adira.",
+      "deVerified": false
+    },
+    {
+      "de": "Forge",
+      "en": "Forge",
+      "where": "Osten, bei den Feldern",
+      "x": 32,
+      "z": -6,
+      "what": "Adiras alte Schmiede, später als Reisepunkt nutzbar.",
+      "deVerified": false
+    },
+    {
+      "de": "Rusu Mountain",
+      "en": "Rusu Mountain",
+      "where": "nördlich des Dorfs",
+      "x": 4,
+      "z": -30,
+      "what": "Der Weg hinauf in den Schnee zum Kapitel um Toshi.",
+      "deVerified": false
+    },
+    {
+      "de": "Mountain Shrine",
+      "en": "Mountain Shrine",
+      "where": "ganz im Norden auf dem Gipfel",
+      "x": 0,
+      "z": -44,
+      "what": "Der Bergschrein, das Ziel von Kenas Reise.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Ein bewaldetes Bergtal mit dem Dorf in der Mitte. Ringsum dichter grüner Wald mit Bächen und alten Steinpfaden, auf einer Seite offene Felder mit der Schmiede, im Norden steigt das Gelände zum verschneiten Berg mit dem Schrein an. Die genaue Lage der Gebiete zueinander ist geschätzt, die Quellen beschreiben sie nicht.",
+  "icons": [
+    "kleine schwarze Rot-Geister mit großen Augen und Hüten",
+    "Kenas Stab, der zum Bogen wird",
+    "Geistermasken",
+    "riesige verdorbene Wurzeln in Rot",
+    "warmes Grün und Türkis im Filmlook"
+  ],
+  "facts": [
+    "Kena war das erste Spiel von Ember Lab, einem Studio, das vorher Animationen und Werbespots machte.",
+    "Für die Musik arbeitete Komponist Jason Gallaty mit dem balinesischen Ensemble Gamelan Çudamani zusammen.",
+    "Der Erfolg des Kurzfilms Terrible Fate half dem Studio, das Spiel überhaupt finanziert zu bekommen.",
+    "Die Steam-Version erschien erst ein Jahr nach PS4, PS5 und Epic, zusammen mit einem kostenlosen Jubiläumsupdate."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/1954200/_/",
+    "https://www.dekudeals.com/items/kena-bridge-of-spirits?platform=all",
+    "https://www.exophase.com/game/kena-bridge-of-spirits-steam/prices/",
+    "https://www.gematsu.com/2022/08/kena-bridge-of-spirits-coming-to-steam-on-september-27-alongside-anniversary-update",
+    "https://www.unrealengine.com/developer-interviews/the-magic-of-creating-kena-bridge-of-spirits",
+    "https://Www.wikipedia.org/wiki/Kena:_Bridge_of_Spirits",
+    "https://dexerto.com/guides/all-meditation-spot-locations-in-kena-bridge-of-spirits-1657149"
+  ]
+}

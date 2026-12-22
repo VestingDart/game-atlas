@@ -1,0 +1,163 @@
+{
+  "id": "battlefront2",
+  "title": "Star Wars Battlefront II (2017)",
+  "shortTitle": "Battlefront II",
+  "steam": {
+    "appIds": [
+      1237950
+    ],
+    "note": "Celebration Edition; nicht verwechseln mit dem Battlefront II von 2005 (6060)",
+    "verified": true
+  },
+  "developer": "DICE",
+  "publisher": "Electronic Arts",
+  "released": "2017-11-17",
+  "releasedOnSteam": null,
+  "genreDe": "Mehrspieler-Shooter",
+  "settingDe": "Schlachten aus allen drei Filmepochen; Kampagne um die Imperiale Iden Versio",
+  "hours": {
+    "main": 5.5,
+    "mainPlus": null,
+    "all": null,
+    "source": "HowLongToBeat (Kampagne) laut PC Gamer"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": null,
+  "steamAchievements": 43,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Naboo",
+      "en": "Naboo",
+      "where": "Straßen und Palast von Theed",
+      "x": -20,
+      "z": -10,
+      "what": "Droidenarmee gegen Klone zwischen Kuppeldächern, mit einem Panzer, den man eskortiert oder aufhält.",
+      "map": "Naboo"
+    },
+    {
+      "de": "Kamino",
+      "en": "Kamino",
+      "where": "Klonfabrik im Ozean",
+      "x": 30,
+      "z": -20,
+      "what": "Weiße Plattformen im Sturm, drinnen die Klonkammern.",
+      "map": "Kamino"
+    },
+    {
+      "de": "Geonosis",
+      "en": "Geonosis",
+      "where": "rote Wüste",
+      "x": 15,
+      "z": 25,
+      "what": "Roter Staub, Felstürme und Kampfläufer aus den Klonkriegen.",
+      "map": "Geonosis"
+    },
+    {
+      "de": "Kashyyyk",
+      "en": "Kashyyyk",
+      "where": "Strand und Dschungel",
+      "x": -30,
+      "z": 20,
+      "what": "Wookiees verteidigen den Strand unter riesigen Bäumen.",
+      "map": "Kashyyyk"
+    },
+    {
+      "de": "Tatooine",
+      "en": "Tatooine",
+      "where": "Mos Eisley",
+      "x": 25,
+      "z": 30,
+      "what": "Gassen, Cantina und Jabbas Palast für Helden gegen Schurken.",
+      "map": "Tatooine"
+    },
+    {
+      "de": "Yavin 4",
+      "en": "Yavin 4",
+      "where": "Dschungelmond mit Tempeln",
+      "x": -35,
+      "z": -25,
+      "what": "Stufentempel im Dschungel und Jägerstarts von der Rebellenbasis.",
+      "map": "Yavin 4"
+    },
+    {
+      "de": "Hoth",
+      "en": "Hoth",
+      "where": "Eiswüste",
+      "x": -5,
+      "z": -35,
+      "what": "AT-ATs stapfen durch den Schnee auf die Echo-Basis zu.",
+      "map": "Hoth"
+    },
+    {
+      "de": "Endor",
+      "en": "Endor",
+      "where": "Waldmond",
+      "x": 5,
+      "z": 10,
+      "what": "Speeder zwischen Mammutbäumen, Ewoks und ein nächtlicher Jagdmodus aus Sicht der Sturmtruppen.",
+      "map": "Endor"
+    },
+    {
+      "de": "Todesstern II",
+      "en": "Death Star II",
+      "where": "Kampfstation",
+      "x": 0,
+      "z": -5,
+      "what": "Enge graue Korridore und Hangars, ideal für Blastergefechte.",
+      "map": "Todesstern II"
+    },
+    {
+      "de": "Takodana",
+      "en": "Takodana",
+      "where": "Maz Kanatas Burg",
+      "x": -15,
+      "z": 35,
+      "what": "Grüne Seenlandschaft mit der alten Burg im Kreuzfeuer.",
+      "map": "Takodana"
+    },
+    {
+      "de": "Jakku",
+      "en": "Jakku",
+      "where": "Wüste mit Schiffswracks",
+      "x": 35,
+      "z": 5,
+      "what": "Kampf im Schatten eines abgestürzten Sternzerstörers.",
+      "map": "Jakku"
+    },
+    {
+      "de": "Starkiller-Basis",
+      "en": "Starkiller Base",
+      "where": "verschneiter Planet",
+      "x": 20,
+      "z": -35,
+      "what": "Schneewald und Bunker der Ersten Ordnung, nachts im roten Licht.",
+      "map": "Starkiller-Basis"
+    }
+  ],
+  "geography": "Keine zusammenhängende Welt, sondern einzelne Schauplätze auf getrennten Planeten; die x/z-Werte ordnen jeden nur als eigene kleine Karte an. Naboo: helle Stadt an Wasserfällen. Kamino: Plattformen im Ozean. Geonosis, Tatooine und Jakku: Wüsten. Kashyyyk: Strand vor Dschungel. Yavin 4, Endor und Takodana: Wald. Hoth und Starkiller-Basis: Schnee. Weitere Karten sind unter anderem Bespin, Crait, Kessel, D’Qar, Felucia, Scarif und Ajan Kloss.",
+  "icons": [
+    "X-Flügler und TIE-Jäger",
+    "AT-AT",
+    "Lichtschwertduell Luke gegen Vader",
+    "weiße Sturmtruppenhelme",
+    "rote und blaue Blasterblitze",
+    "Todesstern am Himmel"
+  ],
+  "facts": [
+    "Die Kampagne wurde vor Erscheinen mit fünf bis sieben Stunden angekündigt, viele waren nach etwa fünf durch.",
+    "Die Celebration Edition bündelt alle Anpassungsinhalte, die bis zum 20. Dezember 2019 erschienen sind."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/1237950/STAR_WARS_Battlefront_II",
+    "https://steamdb.info/sub/436045",
+    "https://www.exophase.com/game/star-wars-battlefront-ii-steam/prices/",
+    "https://www.ea.com/games/starwars/battlefront/battlefront-2/multiplayer/maps",
+    "https://www.ea.com/de-de/games/starwars/battlefront/news/galactic-assault-maps",
+    "https://www.pcgamer.com/star-wars-battlefront-2-campaign-is-5-7-hours-long"
+  ]
+}

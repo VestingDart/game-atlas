@@ -1,0 +1,42 @@
+import type { WorldMeta } from '../../engine/world';
+
+export default {
+  id: 'tsushima',
+  title: 'Ghost of Tsushima',
+  short: 'Ghost of Tsushima',
+  appIds: [2215430],
+  studio: 'Sucker Punch',
+  publisher: 'Sony',
+  released: '2020-07-17',
+  genre: 'Open-World-Action',
+  setting: 'Insel Tsushima, 1274',
+  lettering: { font: 'brush', text: 'Ghost of Tsushima' },
+  tint: '#e8b23a',
+  intro: 'Du reitest los, um eine Quest zu machen, und zehn Minuten später folgst du einem Fuchs. Kein Kompass, keine Minikarte, nur der Wind, der dir zeigt, wo es langgeht.',
+  tonight: ['Ein Duell im roten Spinnenlilienfeld', 'Den Wind rufen und einfach losreiten', 'Alle Haiku-Plätze an der Westküste'],
+  places: [
+    { name: 'Komoda-Strand', x: -14.5, z: 20, text: 'Hier landen die Mongolen, hier fallen achtzig Samurai.' },
+    { name: 'Izuhara', x: -3, z: 34, text: 'Der Süden: Reisfelder, Bambus, erste Lager.' },
+  ],
+  facts: [],
+  compass: { tension: 0.2, story: 0.4 },
+  company: 'solo+koop',
+  moods: [
+    {
+      name: 'Goldene Stunde',
+      sun: { from: 222, height: 21, color: '#ffbf7d', power: 2.7 },
+      sky: '#8aa3c4',
+      ground: '#6b4a2c',
+      ambient: 1.05,
+      haze: '#d9a877',
+      hazeSun: '#ffd59a',
+      hazeDensity: 0.8,
+      dome: { top: '#5f86b0', bottom: '#f2c391', clouds: 0.5, cloudColor: '#ffe9d2' },
+      water: { shallow: '#4f9a94', deep: '#173f55', foam: '#fff3e0' },
+      exposure: 1.12,
+    },
+  ],
+  surround: 'sea',
+  view: { dist: 104, yaw: -30, pitch: 30, x: 1, z: 2 },
+  geo: { lat: 34.41, lon: 129.33, km: 82 },
+} satisfies WorldMeta;

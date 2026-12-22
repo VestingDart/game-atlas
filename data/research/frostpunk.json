@@ -1,0 +1,146 @@
+{
+  "id": "frostpunk",
+  "title": "Frostpunk",
+  "shortTitle": "Frostpunk",
+  "steam": {
+    "appIds": [
+      323190
+    ],
+    "note": "323190 = Frostpunk; Frostpunk 2 (1601580) ist ein eigenes Spiel",
+    "verified": true
+  },
+  "developer": "11 bit studios",
+  "publisher": "11 bit studios",
+  "released": "2018-04-24",
+  "releasedOnSteam": "2018-04-24",
+  "genreDe": "Aufbau- und Überlebensstrategie",
+  "settingDe": "Alternatives 19. Jahrhundert, eine Eiszeit; die letzte Stadt liegt in einem Krater um einen Kohlegenerator",
+  "hours": {
+    "main": null,
+    "mainPlus": null,
+    "all": null,
+    "source": null
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine geprüfte Angabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": null,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Generator",
+      "en": "Generator",
+      "where": "Mitte der Stadt",
+      "x": 0,
+      "z": 0,
+      "what": "Der riesige Kohleofen, um den sich alles dreht; geht er aus, ist es vorbei.",
+      "map": "New London",
+      "deVerified": false
+    },
+    {
+      "de": "Wohnring",
+      "en": "Housing Ring",
+      "where": "Erster Ring um den Generator",
+      "x": 0,
+      "z": 8,
+      "what": "Zelte und Hütten so dicht wie möglich am Feuer, weil jeder Meter Wärme zählt.",
+      "map": "New London",
+      "deVerified": false
+    },
+    {
+      "de": "Krankenstation",
+      "en": "Medical Post",
+      "where": "Innere Ringe",
+      "x": -9,
+      "z": 4,
+      "what": "Hier liegen die Erfrorenen, und du entscheidest, ob amputiert wird.",
+      "map": "New London",
+      "deVerified": false
+    },
+    {
+      "de": "Leuchtfeuer",
+      "en": "Beacon",
+      "where": "Am Stadtrand",
+      "x": 18,
+      "z": -14,
+      "what": "Der Ballon mit Lampe, ohne den niemand ins Frostland aufbrechen kann.",
+      "map": "New London",
+      "deVerified": false
+    },
+    {
+      "de": "Kohlemine",
+      "en": "Coal Mine",
+      "where": "An der Kraterwand",
+      "x": -28,
+      "z": -18,
+      "what": "Der Nachschub für den Generator; nachts fragst du dich, ob du Kinder schicken sollst.",
+      "map": "New London",
+      "deVerified": false
+    },
+    {
+      "de": "Kraterwand",
+      "en": "Crater Wall",
+      "where": "Rand der Stadt",
+      "x": 0,
+      "z": -44,
+      "what": "Die steile Eiswand rund um die Stadt, mit Rohstoffen direkt am Fels.",
+      "map": "New London",
+      "deVerified": false
+    },
+    {
+      "de": "New London",
+      "en": "New London",
+      "where": "Ausgangspunkt der Expeditionen, Lage schematisch",
+      "x": 0,
+      "z": 0,
+      "what": "Deine eigene Stadt als Basis, zu der Späher Überlebende und Material heimbringen.",
+      "map": "Frostland",
+      "deVerified": false
+    },
+    {
+      "de": "Winterhome",
+      "en": "Winterhome",
+      "where": "Im Frostland, Lage schematisch",
+      "x": 22,
+      "z": -18,
+      "what": "Die Schwesterstadt, die man voller Hoffnung sucht und als Ruine findet; danach kippt die Stimmung.",
+      "map": "Frostland",
+      "deVerified": false
+    },
+    {
+      "de": "Tesla City",
+      "en": "Tesla City",
+      "where": "Weit draußen, Lage schematisch",
+      "x": -30,
+      "z": -28,
+      "what": "Fundort von Teslas Technik, weit weg und jeden Umweg wert.",
+      "map": "Frostland",
+      "deVerified": false
+    }
+  ],
+  "geography": "Die Stadt liegt kreisrund in einem tiefen Krater aus Eis und Fels, mit dem Generator exakt in der Mitte und Gebäuden in konzentrischen Ringen, verbunden durch strahlenförmige Wege und Dampfleitungen. Ringsum ragen steile Wände auf. Das Frostland außerhalb ist eine verschneite Ebene mit verstreuten Expeditionszielen, deren Positionen hier nur schematisch sind.",
+  "icons": [
+    "glühender Generatorturm mit Rauch",
+    "konzentrische Gebäuderinge",
+    "riesige Automaten auf Spinnenbeinen",
+    "Leuchtballon",
+    "Thermometer",
+    "blauweißer Schnee gegen orange Glut"
+  ],
+  "facts": [
+    "Vom polnischen Studio 11 bit studios, das zuvor This War of Mine entwickelt hat.",
+    "Gesetze wie Kinderarbeit oder Suppe mit Sägemehl sind echte Spielentscheidungen mit Folgen für Hoffnung und Unzufriedenheit.",
+    "Der Nachfolger Frostpunk 2 (Steam 1601580) spielt ebenfalls in der vereisten Welt, diesmal mit Stadtvierteln und Fraktionen."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/323190",
+    "https://steamdb.info/app/323190/info",
+    "https://store.steampowered.com/app/1601580/frostpunk_2"
+  ]
+}

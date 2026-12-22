@@ -1,0 +1,170 @@
+{
+  "id": "duneawakening",
+  "title": "Dune: Awakening",
+  "shortTitle": "Dune: Awakening",
+  "steam": {
+    "appIds": [
+      1172710
+    ],
+    "note": "1172710 = Hauptspiel",
+    "verified": true
+  },
+  "developer": "Funcom",
+  "publisher": "Funcom",
+  "released": "2025-06-10",
+  "releasedOnSteam": "2025-06-10",
+  "genreDe": "Online-Survival in offener Welt",
+  "settingDe": "Wüstenplanet Arrakis in einer alternativen Zeitlinie, in der Paul Atreides nie geboren wurde",
+  "hours": {
+    "main": 107,
+    "mainPlus": null,
+    "all": null,
+    "source": "DekuDeals (Solo-Angabe, nicht auf HowLongToBeat geprüft)"
+  },
+  "worldKm2": {
+    "value": 65,
+    "note": "nur Hagga-Becken (etwa 8,1 x 8,1 km); die Tiefe Wüste ist laut Guides rund achtmal so groß",
+    "source": "https://game8.co/games/Dune-Awakening/archives/523470"
+  },
+  "metacritic": {
+    "score": 78,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "online",
+  "places": [
+    {
+      "de": "Hagga-Becken Süd",
+      "en": "Hagga Basin South",
+      "where": "Süden des Beckens, Startgebiet",
+      "x": 0,
+      "z": 30,
+      "what": "Hier startest du mit nichts, lernst Wasser aus Leichen zu gewinnen und duckst dich vor dem Sandwurm.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "Vermillius Gap",
+      "en": "Vermillius Gap",
+      "where": "Randzonen im Osten und Westen",
+      "x": 26,
+      "z": 14,
+      "what": "Rötlicher Fels am Übergang zum Schildwall, wo die ersten Prüfungen der Fremen warten.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "Mysa Tarill",
+      "en": "Mysa Tarill",
+      "where": "Südwesten",
+      "x": -28,
+      "z": 30,
+      "what": "Felsgebiet direkt neben dem Startbereich, erste Station für bessere Rohstoffe.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "Jabal Eifrit",
+      "en": "Jabal Eifrit",
+      "where": "In West-, Süd- und Ostteil gegliedert",
+      "x": -24,
+      "z": 2,
+      "what": "Die Koboldberge: zerklüfteter Fels voller Lager und Höhlen.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "Hagga-Graben",
+      "en": "Hagga Rift",
+      "where": "Äußerster Nordwesten",
+      "x": -34,
+      "z": -34,
+      "what": "Tiefe Schlucht, in der Fliegen und Klettern mehr zählt als Laufen.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "Sheol",
+      "en": "Sheol",
+      "where": "Mittleres Becken",
+      "x": 0,
+      "z": -8,
+      "what": "Verstrahltes Gebiet, in das man nur mit Schutzanzug geht.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "O'odham",
+      "en": "O'odham",
+      "where": "Norden bis Nordosten, Lage geschätzt",
+      "x": 18,
+      "z": -26,
+      "what": "Für Arrakis erstaunlich grüne Gegend mit Bewuchs zwischen den Felsen.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "Schildwall",
+      "en": "Shield Wall",
+      "where": "Rand des Beckens",
+      "x": 0,
+      "z": -44,
+      "what": "Der Gebirgsring, der das Becken vor der offenen Wüste und den größten Würmern abschirmt.",
+      "map": "Hagga-Becken",
+      "deVerified": false
+    },
+    {
+      "de": "Arrakeen",
+      "en": "Arrakeen",
+      "where": "Eigener Ort, über die Weltkarte erreichbar",
+      "x": 0,
+      "z": 0,
+      "what": "Hauptstadt mit den Atreides und sozialem Treffpunkt: Händler, Aufträge, Bank.",
+      "map": "Arrakeen",
+      "deVerified": false
+    },
+    {
+      "de": "Harko Village",
+      "en": "Harko Village",
+      "where": "Eigener Ort, über die Weltkarte erreichbar",
+      "x": 0,
+      "z": 0,
+      "what": "Die Siedlung der Harkonnen, das düstere Gegenstück zu Arrakeen.",
+      "map": "Harko Village",
+      "deVerified": false
+    },
+    {
+      "de": "Tiefe Wüste",
+      "en": "Deep Desert",
+      "where": "Jenseits des Schildwalls",
+      "x": 0,
+      "z": 0,
+      "what": "Riesige PvP-Wüste, die regelmäßig vom Coriolis-Sturm umgepflügt wird; hier liegt das beste Spice.",
+      "map": "Tiefe Wüste",
+      "deVerified": false
+    }
+  ],
+  "geography": "Das Hagga-Becken ist ein annähernd quadratischer Kessel von etwa 8 km Kantenlänge, rundum vom Gebirge des Schildwalls umschlossen. Innen wechseln offene Sandflächen mit Felsinseln, die vor Sandwürmern schützen. Das Startgebiet liegt im Süden, der tiefe Hagga-Graben im Nordwesten. Jenseits des Walls beginnt die flache Tiefe Wüste mit Spice-Feldern. Arrakeen und Harko Village sind eigene kleine Karten.",
+  "icons": [
+    "Sandwurm mit kreisrundem Maul",
+    "Ornithopter",
+    "orange Spice-Felder",
+    "Destillanzug mit blauen Augen",
+    "Coriolis-Sturmwand",
+    "abgestürzte Schiffswracks",
+    "hartes Ocker-Sonnenlicht"
+  ],
+  "facts": [
+    "Die Geschichte spielt in einer Zeitlinie, in der Paul Atreides nie geboren wurde.",
+    "Die Tiefe Wüste wird durch wiederkehrende Coriolis-Stürme umgeformt, Basen dort sind nicht von Dauer.",
+    "Funcom meldete kurz nach dem Start über 189.000 gleichzeitige Spielerinnen und Spieler."
+  ],
+  "sources": [
+    "https://awakening.wiki/Hagga_Basin",
+    "https://game8.co/games/Dune-Awakening/archives/523470",
+    "https://www.keengamer.com/articles/guides/dune-awakening-region-guide-all-zones-maps-pvp-areas/",
+    "https://legacy.prod.metacritic.com/game/pc/dune-awakening",
+    "https://www.dekudeals.com/items/dune-awakening",
+    "https://www.gamedeveloper.com/press-release/over-189-000-concurrent-players-dune-awakening-begins-on-the-golden-path"
+  ]
+}

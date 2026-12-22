@@ -1,0 +1,159 @@
+{
+  "id": "acblackflag",
+  "title": "Assassin's Creed IV: Black Flag",
+  "shortTitle": "Black Flag",
+  "steam": {
+    "appIds": [
+      242050,
+      3751950
+    ],
+    "note": "242050 = Original 2013, 3751950 = Remake Black Flag Resynced (2026)",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2013-10-29",
+  "releasedOnSteam": null,
+  "genreDe": "Open-World-Piratenabenteuer",
+  "settingDe": "Karibik, 1715–1722, Goldenes Zeitalter der Piraterie",
+  "hours": {
+    "main": 23,
+    "mainPlus": 41,
+    "all": 62,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 235,
+    "note": "inklusive Meer, Fan-Messung",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 84,
+    "platform": "PC"
+  },
+  "steamAchievements": 60,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Havanna",
+      "en": "Havana",
+      "where": "Westen, Nordküste Kubas",
+      "x": -26,
+      "z": -18,
+      "lat": 23.1136,
+      "lon": -82.3666,
+      "what": "Spanische Kolonialstadt mit Kirchtürmen und bunten Häusern."
+    },
+    {
+      "de": "Nassau",
+      "en": "Nassau",
+      "where": "Norden, auf den Bahamas",
+      "x": 12,
+      "z": -25,
+      "lat": 25.0443,
+      "lon": -77.3504,
+      "what": "Die Piratenrepublik mit Strandkneipen und Blackbeard als Nachbarn."
+    },
+    {
+      "de": "Kingston",
+      "en": "Kingston",
+      "where": "Süden, auf Jamaika",
+      "x": 14,
+      "z": 26,
+      "lat": 17.9712,
+      "lon": -76.7936,
+      "what": "Britische Hafenstadt mit Plantagen ringsum."
+    },
+    {
+      "de": "Great Inagua",
+      "en": "Great Inagua",
+      "where": "Osten, südliche Bahamas",
+      "x": 30,
+      "z": 2,
+      "lat": 21.05,
+      "lon": -73.4,
+      "what": "Edwards eigene Bucht mit Villa, Hafen und deiner Flotte.",
+      "deVerified": false
+    },
+    {
+      "de": "Tulum",
+      "en": "Tulum",
+      "where": "Westen, Küste Yucatáns",
+      "x": -44,
+      "z": 3,
+      "lat": 20.215,
+      "lon": -87.429,
+      "what": "Maya-Ruinen über türkisem Wasser, Heimat der Assassinen."
+    },
+    {
+      "de": "Kap Bonavista",
+      "en": "Cape Bonavista",
+      "where": "Westspitze Kubas",
+      "x": -40,
+      "z": -10,
+      "lat": 21.9,
+      "lon": -84.5,
+      "what": "Erste Insel nach dem Schiffbruch, Sandstrand und Dschungel.",
+      "deVerified": false
+    },
+    {
+      "de": "Andreas Island",
+      "en": "Andreas Island",
+      "where": "Bahamas, östlich von Nassau",
+      "x": 20,
+      "z": -20,
+      "lat": 24.7,
+      "lon": -76.0,
+      "what": "Kleine Insel mit Fort, typisches Ziel für Kaperfahrten und Plünderungen.",
+      "deVerified": false
+    },
+    {
+      "de": "Long Bay",
+      "en": "Long Bay",
+      "where": "Südosten, nahe Jamaika",
+      "x": 26,
+      "z": 20,
+      "lat": 18.6,
+      "lon": -74.5,
+      "what": "Dschungelbucht mit Schmugglern und Schatzkarten.",
+      "deVerified": false
+    },
+    {
+      "de": "Observatorium",
+      "en": "The Observatory",
+      "where": "Jamaika, tief im Dschungel",
+      "x": 12,
+      "z": 22,
+      "lat": 18.1,
+      "lon": -77.3,
+      "what": "Uralte Anlage, um die sich die ganze Jagd nach dem Weisen dreht.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Offene Karibik als großes Meer mit vielen Inseln. Im Norden und Nordosten liegen die flachen Bahamas mit Riffen um Nassau. Kuba zieht sich als lange Insel von Westen zur Mitte, Havanna an der Nordwestküste. Ganz im Westen liegt die Küste Yucatáns, im Süden Jamaika mit Bergen, im Südosten die Windward-Passage Richtung Hispaniola. Im offenen Meer toben Stürme mit Riesenwellen.",
+  "icons": [
+    "Brigg Jackdaw mit schwarzen Segeln",
+    "Shanty singende Crew",
+    "Buckelwale und Harpunen",
+    "Vier Pistolen am Gurt",
+    "Türkises Wasser und weiße Strände",
+    "Maya-Tempel",
+    "Riesenwellen und Wasserhosen"
+  ],
+  "facts": [
+    "Das Remake Black Flag Resynced von Ubisoft Singapur erschien am 9. Juli 2026 auf Basis der Anvil-Engine aus Shadows.",
+    "Laut GamesRadar war Resynced das erste Assassin's Creed mit mehr als 100.000 gleichzeitigen Spielern auf Steam.",
+    "Die Steam-Version des Originals bekam erst im Dezember 2024, elf Jahre nach Release, Errungenschaften.",
+    "Die Gegenwartshandlung des Originals spielt in einem Entwicklerstudio von Abstergo in Montreal."
+  ],
+  "sources": [
+    "https://steamdb.info/app/242050",
+    "https://store.steampowered.com/app/3751950/",
+    "https://news.ubisoft.com/de-de/article/3TjOFiv6BDHwziF06nW4O8/assassins-creed-black-flag-resynced-everything-you-need-to-know-for-launch",
+    "https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-black-flag-resynced-is-the-first-assassins-creed-game-ever-to-hit-over-100-000-concurrent-players-on-steam-and-it-only-took-3-days/",
+    "https://www.pcgamer.com/games/assassins-creed/black-flag-resynced-guide/",
+    "https://www.pcgamesn.com/assassin-s-creed-iv-black-flag/steam-achievements",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://www.thegamer.com/assassins-creed-games-hours-needed-to-complete/"
+  ]
+}

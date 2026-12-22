@@ -1,0 +1,151 @@
+{
+  "id": "acorigins",
+  "title": "Assassin's Creed Origins",
+  "shortTitle": "Origins",
+  "steam": {
+    "appIds": [
+      582160
+    ],
+    "note": "582160 = Assassin's Creed Origins",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2017-10-27",
+  "releasedOnSteam": "2017-10-27",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Ägypten der Ptolemäer, 49–43 v. Chr.",
+  "hours": {
+    "main": 30,
+    "mainPlus": 53,
+    "all": 86,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 80,
+    "note": "Fan- bzw. Presseangabe",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 84,
+    "platform": "PC"
+  },
+  "steamAchievements": 67,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Siwa",
+      "en": "Siwa",
+      "where": "Westen, Oase in der Wüste",
+      "x": -44,
+      "z": 6,
+      "lat": 29.2041,
+      "lon": 25.5195,
+      "what": "Bayeks Heimatdorf mit Palmen, Salzseen und dem Orakeltempel."
+    },
+    {
+      "de": "Alexandria",
+      "en": "Alexandria",
+      "where": "Norden, an der Küste",
+      "x": -4,
+      "z": -38,
+      "lat": 31.2001,
+      "lon": 29.9187,
+      "what": "Griechische Metropole mit breiten Straßen und der großen Bibliothek."
+    },
+    {
+      "de": "Leuchtturm von Alexandria",
+      "en": "Lighthouse of Alexandria",
+      "where": "Insel Pharos vor Alexandria",
+      "x": -6,
+      "z": -42,
+      "lat": 31.2139,
+      "lon": 29.8856,
+      "what": "Das Weltwunder, von oben sieht man Hafen und Meer."
+    },
+    {
+      "de": "Kyrene",
+      "en": "Cyrene",
+      "where": "Nordwesten, in Libyen",
+      "x": -46,
+      "z": -34,
+      "lat": 32.825,
+      "lon": 21.858,
+      "what": "Römisch geprägte Stadt im grünen Hügelland mit Arena."
+    },
+    {
+      "de": "Memphis",
+      "en": "Memphis",
+      "where": "Niltal südlich des Deltas",
+      "x": 22,
+      "z": 0,
+      "lat": 29.849,
+      "lon": 31.254,
+      "what": "Alte Hauptstadt mit riesigen Tempeln und dem Apis-Stier."
+    },
+    {
+      "de": "Pyramiden von Gizeh",
+      "en": "Pyramids of Giza",
+      "where": "Westlich des Nils bei Memphis",
+      "x": 18,
+      "z": -6,
+      "lat": 29.9792,
+      "lon": 31.1342,
+      "what": "Man kann hineinkriechen und außen herunterrutschen."
+    },
+    {
+      "de": "Große Sphinx",
+      "en": "Great Sphinx",
+      "where": "Vor den Pyramiden",
+      "x": 19,
+      "z": -5,
+      "lat": 29.9753,
+      "lon": 31.1376,
+      "what": "Halb im Sand, daneben jede Menge Gräber."
+    },
+    {
+      "de": "Faiyum",
+      "en": "Faiyum",
+      "where": "Südwestlich von Memphis",
+      "x": 12,
+      "z": 14,
+      "lat": 29.31,
+      "lon": 30.84,
+      "what": "Fruchtbare Senke mit See und Krokodiltempeln."
+    },
+    {
+      "de": "Krokodilopolis",
+      "en": "Krokodilopolis",
+      "where": "Im Faiyum",
+      "x": 14,
+      "z": 15,
+      "lat": 29.3167,
+      "lon": 30.85,
+      "what": "Stadt des Krokodilgottes Sobek mit Arena.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Ägypten mit dem Mittelmeer im Norden. Im Nordosten fächert sich das grüne Nildelta auf, der Nil fließt von Süden heran; Memphis und Gizeh liegen an seinem Westufer. Alexandria sitzt an der Küste westlich des Deltas, davor die Insel Pharos. Südwestlich von Memphis die Senke des Faiyum mit See. Der ganze Westen und Süden ist Wüste mit Dünen, Felsplateaus und der Oase Siwa; im Nordwesten das Hügelland der Kyrenaika.",
+  "icons": [
+    "Pyramiden und Sphinx",
+    "Leuchtturm von Alexandria",
+    "Adler Senu",
+    "Krokodile und Nilpferde",
+    "Streitwagen",
+    "Goldener Wüstensand und Sandstürme",
+    "Feluken auf dem Nil"
+  ],
+  "facts": [
+    "Mit der Discovery Tour wurde die Karte zu einem kampffreien Museumsmodus mit geführten Touren.",
+    "Origins stellte die Reihe auf Rollenspielsystem mit Stufen und Beute um.",
+    "Die Handlung erzählt, wie Bayek und Aya den Vorläuferorden der Assassinen gründen."
+  ],
+  "sources": [
+    "https://steamdb.info/app/582160",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Origins",
+    "https://vgtimes.ru/games/assassins-creed-origins/achievements-and-trophies/",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://delayedrespawnse.com/blog/how-long-does-it-take-to-beat-every-assassins-creed-game/",
+    "https://alviran.net/blog/assassins-creed-games-ranked-2026/"
+  ]
+}

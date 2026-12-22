@@ -1,0 +1,149 @@
+{
+  "id": "eldenring",
+  "title": "Elden Ring",
+  "shortTitle": "Elden Ring",
+  "steam": {
+    "appIds": [
+      1245620
+    ],
+    "note": null,
+    "verified": true
+  },
+  "developer": "FromSoftware",
+  "publisher": "Bandai Namco Entertainment (Japan: FromSoftware)",
+  "released": "2022-02-25",
+  "releasedOnSteam": "2022-02-25",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Das Zwischenland nach dem Zerbrechen des Eldenrings",
+  "hours": {
+    "main": 50,
+    "mainPlus": null,
+    "all": 132,
+    "source": "Hauptspiel: Spanne aus Guides; 100 % laut Sportskeeda nach HowLongToBeat"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belegte Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 94,
+    "platform": "PC"
+  },
+  "steamAchievements": 42,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Limgrave",
+      "en": "Limgrave",
+      "where": "Süden der Karte",
+      "x": -6,
+      "z": 24,
+      "what": "Das grüne Startgebiet, wo der erste Baumwächter alle Neulinge verprügelt."
+    },
+    {
+      "de": "Schloss Sturmschleier",
+      "en": "Stormveil Castle",
+      "where": "nordwestlich von Limgrave",
+      "x": -16,
+      "z": 16,
+      "what": "Erste große Burg auf den Klippen; oben wartet Godrick der Verpflanzte."
+    },
+    {
+      "de": "Liurnia, das Seenland",
+      "en": "Liurnia of the Lakes",
+      "where": "Westen, nördlich von Sturmschleier",
+      "x": -24,
+      "z": 0,
+      "what": "Nebliger Flachsee mit Ruinen, so weit man sieht."
+    },
+    {
+      "de": "Akademie Raya Lucaria",
+      "en": "Raya Lucaria Academy",
+      "where": "Mitte von Liurnia",
+      "x": -24,
+      "z": -4,
+      "what": "Magierschule auf einer Insel im See; hier trifft man Rennala."
+    },
+    {
+      "de": "Caelid",
+      "en": "Caelid",
+      "where": "Osten",
+      "x": 22,
+      "z": 22,
+      "what": "Rotes, von Scharlachfäule zerfressenes Land mit Hunden und Riesenkrähen."
+    },
+    {
+      "de": "Schloss Rotmähne",
+      "en": "Redmane Castle",
+      "where": "Südosten von Caelid",
+      "x": 32,
+      "z": 30,
+      "what": "Festung an der Küste, in der das Radahn-Fest stattfindet."
+    },
+    {
+      "de": "Altus-Plateau",
+      "en": "Altus Plateau",
+      "where": "Hochebene in der Mitte-Nord",
+      "x": -8,
+      "z": -14,
+      "what": "Goldene Hochebene vor den Toren der Hauptstadt."
+    },
+    {
+      "de": "Leyndell, Königliche Hauptstadt",
+      "en": "Leyndell, Royal Capital",
+      "where": "östlich des Plateaus, am Fuß des Erdbaums",
+      "x": 4,
+      "z": -16,
+      "what": "Goldene Stadt mit dem Skelett eines Drachen mitten in den Straßen."
+    },
+    {
+      "de": "Volcano Manor",
+      "en": "Volcano Manor",
+      "where": "Gelmirberg im Nordwesten",
+      "x": -34,
+      "z": -18,
+      "what": "Herrenhaus im Vulkan, das Befleckte gegen Befleckte anheuert.",
+      "deVerified": false
+    },
+    {
+      "de": "Mountaintops of the Giants",
+      "en": "Mountaintops of the Giants",
+      "where": "Nordosten",
+      "x": 20,
+      "z": -32,
+      "what": "Verschneite Gipfel mit der Esse der Riesen.",
+      "deVerified": false
+    },
+    {
+      "de": "Miquellas Haligbaum",
+      "en": "Miquella's Haligtree",
+      "where": "ganz im Norden",
+      "x": 4,
+      "z": -46,
+      "what": "Versteckter Riesenbaum; in seinen Wurzeln wartet Malenia."
+    }
+  ],
+  "geography": "Ringförmiger Kontinent um ein Binnenmeer mit riesigem goldenem Erdbaum im Zentrum-Norden. Süden: grünes Limgrave mit der Weinenden Halbinsel; Osten: rotes Caelid, nördlich davon die Drachenhügel; Westen: das Seenland Liurnia; darüber im Norden die Altus-Hochebene, westlich der Vulkan Gelmir; Nordosten: verschneite Riesenberge; ganz im Norden jenseits des Meeres der Haligbaum. Unter der Erde liegen weitere Städte.",
+  "icons": [
+    "Der leuchtend goldene Erdbaum",
+    "Geisterpferd Sturzbach",
+    "Scharlachrote Fäulelandschaft",
+    "Schloss auf Klippen mit Sturmwolken",
+    "Goldene Gnadenlichter",
+    "Wandernde Riesentürme auf dem Rücken von Schildkröten"
+  ],
+  "facts": [
+    "George R. R. Martin schrieb die Mythologie, auf der die Welt aufbaut.",
+    "Bandai Namco meldete rund drei Jahre nach Release 30 Millionen verkaufte bzw. ausgelieferte Exemplare.",
+    "Die Erweiterung Shadow of the Erdtree verkaufte sich in weniger als einer Woche über fünf Millionen Mal."
+  ],
+  "sources": [
+    "https://steamcommunity.com/stats/1245620/achievements",
+    "https://legacy.prod.metacritic.com/game/pc/elden-ring/critic-reviews",
+    "https://www.sportskeeda.com/esports/how-long-does-it-take-to-beat-elden-ring",
+    "https://www.pcgamer.com/au/games/rpg/we-are-profoundly-thankful-for-your-lasting-devotion-elden-ring-celebrates-30-million-copies-sold-just-a-month-before-elden-ring-nightreign/",
+    "https://www.bandainamcoent.com/news/elden-ring-reaches-20-million-units-sold-worldwide-in-its-first-year",
+    "https://www.giga.de/tipp/elden-ring-steinschwertschluessel-wichtstatuen-finden-mit-belohnungen/"
+  ]
+}

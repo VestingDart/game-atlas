@@ -1,0 +1,167 @@
+{
+  "id": "satisfactory",
+  "title": "Satisfactory",
+  "shortTitle": "Satisfactory",
+  "steam": {
+    "appIds": [
+      526870
+    ],
+    "note": "526870 = einzige Steam-Ausgabe",
+    "verified": true
+  },
+  "developer": "Coffee Stain Studios",
+  "publisher": "Coffee Stain Publishing",
+  "released": "2024-09-10",
+  "releasedOnSteam": "2020-06-08",
+  "genreDe": "Fabrikbau-Spiel in offener Welt aus der Ego-Perspektive",
+  "settingDe": "Ein fremder Planet (MASSAGE-2(A-B)b), den du im Auftrag des Konzerns FICSIT industrialisierst",
+  "hours": {
+    "main": 112,
+    "mainPlus": 148,
+    "all": 221,
+    "source": "DekuDeals (HowLongToBeat-Werte)"
+  },
+  "worldKm2": {
+    "value": 47.1,
+    "note": "Gesamtgröße der Welt laut Wiki (7,972 km x 6,8 km), handgebaut",
+    "source": "https://satisfactory.wiki.gg/wiki/World"
+  },
+  "metacritic": {
+    "score": 91,
+    "platform": "PC"
+  },
+  "steamAchievements": 44,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Grasfelder",
+      "en": "Grass Fields",
+      "where": "Süden, leicht westlich der Mitte",
+      "x": -14,
+      "z": 38,
+      "what": "Das Anfängergebiet: viel flache Wiese, Steinbögen am Horizont und viele unreine Rohstoffknoten."
+    },
+    {
+      "de": "Steinwüste",
+      "en": "Rocky Desert",
+      "where": "Westen bis Nordwesten",
+      "x": -34,
+      "z": -8,
+      "what": "Offene Wüste voller Knoten, mit dem höchsten Punkt und der längsten Höhle der Karte."
+    },
+    {
+      "de": "Nordwald",
+      "en": "Northern Forest",
+      "where": "Norden, Mitte",
+      "x": 0,
+      "z": -20,
+      "what": "Hügeliger grüner Wald mit reichlich Rohstoffen; ohne Fundamente baut man hier schief."
+    },
+    {
+      "de": "Dünenwüste",
+      "en": "Dune Desert",
+      "where": "Osten bis Nordosten",
+      "x": 35,
+      "z": -18,
+      "what": "Riesige Sandfläche, ideal für Megafabriken; Biomasse gibt es fast nur in den Baumoasen."
+    },
+    {
+      "de": "Titan Forest",
+      "en": "Titan Forest",
+      "where": "Östlich der Mitte",
+      "x": 12,
+      "z": 6,
+      "what": "Gigantische Bäume, steiles Gelände und fiese Tiere; schön und unpraktisch zugleich.",
+      "deVerified": false
+    },
+    {
+      "de": "Sumpf",
+      "en": "Swamp",
+      "where": "Osten, südlich der Dünenwüste",
+      "x": 30,
+      "z": 14,
+      "what": "Flaches Wasser, Bäume und aggressive Fauna, dafür Bauxit, Quarz und Uran.",
+      "deVerified": false
+    },
+    {
+      "de": "Blauer Krater",
+      "en": "Blue Crater",
+      "where": "Südosten",
+      "x": 14,
+      "z": 36,
+      "what": "Abgesackte Senke voller riesiger, mehrstöckiger Pilze mit Hohlräumen dazwischen.",
+      "deVerified": false
+    },
+    {
+      "de": "Red Jungle",
+      "en": "Red Jungle",
+      "where": "Westliche Mitte",
+      "x": -22,
+      "z": 14,
+      "what": "Hochland mit rotem Laub, großen Bäumen und Steinbögen.",
+      "deVerified": false
+    },
+    {
+      "de": "Lake Forest",
+      "en": "Lake Forest",
+      "where": "Zentrum",
+      "x": 0,
+      "z": 0,
+      "what": "Wald um einen großen See, mit etwas Sumpf an der Klippe; guter Platz für Wasserkraftwerke.",
+      "deVerified": false
+    },
+    {
+      "de": "Spire Coast",
+      "en": "Spire Coast",
+      "where": "Nordküste",
+      "x": 14,
+      "z": -30,
+      "what": "Küste mit hohen Felsnadeln im Meer und viel Platz für Ölverarbeitung.",
+      "deVerified": false
+    },
+    {
+      "de": "Desert Canyons",
+      "en": "Desert Canyons",
+      "where": "Norden, zwischen Spire Coast und Nordwald",
+      "x": -4,
+      "z": -30,
+      "what": "Lange Schlucht mit unzerstörbaren Steinpilzen.",
+      "deVerified": false
+    },
+    {
+      "de": "Southern Forest",
+      "en": "Southern Forest",
+      "where": "Süden, östlich der Grasfelder",
+      "x": 0,
+      "z": 35,
+      "what": "Dichter Wald mit blauem Laub.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Fast quadratische Insellandschaft von rund 8 x 7 km, umgeben von Meer und Klippen. Die Grasfelder liegen im Süden, die Steinwüste als Hochland im Westen, der Nordwald im Norden. Ganz im Osten erstreckt sich die flache Dünenwüste, südlich davon Sumpf und Abyss Cliffs. In der Mitte liegen der See des Lake Forest und der schroffe Titanwald, der Rote Dschungel und der westliche Dünenwald schließen westlich an. Im Südosten sinkt der Blaue Krater ein, an der Nordküste ragen Felsnadeln aus dem Wasser.",
+  "icons": [
+    "Weltraumaufzug mit Seil in den Orbit",
+    "Förderbänder und Konstruktoren in FICSIT-Orange",
+    "Lizard Doggo",
+    "Hyperloop-Röhren",
+    "Steinbögen über Grasland",
+    "rosa und blaue Riesenpflanzen",
+    "Züge auf aufgeständerten Trassen"
+  ],
+  "facts": [
+    "Die 47,1 km² große Welt ist komplett von Hand gebaut, nichts daran wird zufällig erzeugt.",
+    "Coffee Stain wurde von Studierenden der Universität Skövde gegründet und ist auch für Goat Simulator bekannt.",
+    "Version 1.0 erschien am 10. September 2024, Update 1.1 am 10. Juni 2025 und Update 1.2 am 2. Juni 2026 mit Regen und Tanklastern.",
+    "Konsolenfassungen folgten am 4. November 2025 auf dem Stand von Update 1.1."
+  ],
+  "sources": [
+    "https://satisfactory.wiki.gg/wiki/World",
+    "https://satisfactory.wiki.gg/wiki/Biomes",
+    "https://satisfactory.wiki.gg/de/wiki/Welt",
+    "https://coffeestain.com/news/satisfactory-1-2-update-out-now/",
+    "https://steamdb.info/app/526870/graphs",
+    "https://www.dekudeals.com/items/satisfactory",
+    "https://www.pcgamesn.com/satisfactory/1-1-release-date",
+    "https://en.wikipedia.org/wiki/Coffee_Stain_Studios"
+  ]
+}

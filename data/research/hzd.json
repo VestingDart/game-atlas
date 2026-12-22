@@ -1,0 +1,153 @@
+{
+  "id": "hzd",
+  "title": "Horizon Zero Dawn Remastered",
+  "shortTitle": "Horizon Zero Dawn",
+  "steam": {
+    "appIds": [
+      2561580,
+      1151640
+    ],
+    "note": "2561580 = Remastered, 1151640 = Complete Edition von 2020",
+    "verified": true
+  },
+  "developer": "Guerrilla (Remaster mit Nixxes)",
+  "publisher": "PlayStation Publishing",
+  "released": "2024-10-31",
+  "releasedOnSteam": "2024-10-31",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Colorado, Utah und Wyoming rund 1000 Jahre in der Zukunft",
+  "hours": {
+    "main": null,
+    "mainPlus": null,
+    "all": null,
+    "source": "HowLongToBeat nicht geprüft"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belegte Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 86,
+    "platform": "PC (nur 5 Kritiken)"
+  },
+  "steamAchievements": 79,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Mother's Heart",
+      "en": "Mother's Heart",
+      "where": "Osten, im Land der Nora",
+      "x": 30,
+      "z": 14,
+      "what": "Hauptdorf der Nora, in deren Land Aloy als Ausgestoßene aufwächst.",
+      "deVerified": false,
+      "lat": 38.84,
+      "lon": -105.04
+    },
+    {
+      "de": "All-Mother Mountain",
+      "en": "All-Mother Mountain",
+      "where": "Osten, bei Mother's Heart",
+      "x": 36,
+      "z": 18,
+      "what": "Heiliger Berg der Nora, in dem das Geheimnis um Aloys Herkunft steckt.",
+      "deVerified": false,
+      "lat": 38.744,
+      "lon": -104.846
+    },
+    {
+      "de": "Devil's Grief",
+      "en": "Devil's Grief",
+      "where": "Nordosten",
+      "x": 24,
+      "z": -20,
+      "what": "Die Hochhausruinen des alten Denver.",
+      "deVerified": false,
+      "lat": 39.744,
+      "lon": -104.99
+    },
+    {
+      "de": "Daytower",
+      "en": "Daytower",
+      "where": "Pass zwischen Nora- und Carja-Land",
+      "x": 12,
+      "z": 4,
+      "what": "Grenzfestung, hinter der sich der Westen öffnet.",
+      "deVerified": false
+    },
+    {
+      "de": "Meridian",
+      "en": "Meridian",
+      "where": "Zentrum-West, auf einem Tafelberg",
+      "x": -14,
+      "z": 2,
+      "what": "Hauptstadt der Carja mit Palast auf einem Felsplateau und dem großen Turm in Sichtweite.",
+      "lat": 38.85,
+      "lon": -110.93
+    },
+    {
+      "de": "Maker's End",
+      "en": "Maker's End",
+      "where": "Norden",
+      "x": -4,
+      "z": -24,
+      "what": "Ruine des Firmenturms von Faro, wo klar wird, wer schuld ist.",
+      "deVerified": false
+    },
+    {
+      "de": "GAIA Prime",
+      "en": "GAIA Prime",
+      "where": "Berge im Nordosten",
+      "x": 14,
+      "z": -34,
+      "what": "Unterirdische Anlage mit den Antworten zum Untergang der alten Welt.",
+      "deVerified": false,
+      "lat": 40.776,
+      "lon": -110.373
+    },
+    {
+      "de": "Sunfall",
+      "en": "Sunfall",
+      "where": "äußerster Nordwesten",
+      "x": -42,
+      "z": -22,
+      "what": "Festungsstadt der Schatten-Carja.",
+      "deVerified": false,
+      "lat": 37.59,
+      "lon": -112.19
+    },
+    {
+      "de": "Song's Edge",
+      "en": "Song's Edge",
+      "where": "The Cut, verschneiter Norden (Frozen Wilds)",
+      "x": 26,
+      "z": -44,
+      "what": "Siedlung der Banuk am Fuß der Berge in The Frozen Wilds.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Osten: bewaldete Berge und Täler der Nora, dahinter Richtung Mitte ein Gebirgszug mit Pass. Westen: Carja-Reich mit roten Canyons, Tafelbergen, Wüste und im Südwesten Dschungel. Norden: Schnee und die Erweiterungsregion The Cut im Nordosten. Ein See- und Flusssystem liegt um Meridian. lat/lon bezeichnen das reale Vorbild; die Spielkarte ist nicht maßstäblich.",
+  "icons": [
+    "Langhals (Tallneck), eine wandelnde Antennen-Giraffe",
+    "Donnerkiefer",
+    "Blaue und rote Maschinenaugen",
+    "Meridians Turm",
+    "Überwucherte Hochhausruinen",
+    "Aloys rote Zöpfe und Fokus"
+  ],
+  "facts": [
+    "Meridian liegt auf einem Tafelberg in einem Gebiet, das die Alten Eagle Canyon in Utah nannten.",
+    "Das Stadion in den Ruinen entspricht dem Footballstadion von Denver.",
+    "Song's Edge sollte laut den Lokalisierungsdateien ursprünglich Cold Neck heißen."
+  ],
+  "sources": [
+    "https://isthereanydeal.com/steam/app/2561580",
+    "https://legacy.prod.metacritic.com/game/pc/horizon-zero-dawn-remastered",
+    "https://www.exophase.com/game/horizon-zero-dawn-remastered-steam/prices/",
+    "https://horizon.fandom.com/wiki/List_of_Real_Locations_in_Horizon_Zero_Dawn",
+    "https://horizon.fandom.com/wiki/Meridian",
+    "https://www.watchmojo.com/articles/real-life-landmarks-in-horizon-zero-dawn",
+    "https://www.thegamer.com/15-awesome-areas-in-horizon-zero-dawn-you-didnt-know-about/"
+  ]
+}

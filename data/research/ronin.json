@@ -1,0 +1,185 @@
+{
+  "id": "ronin",
+  "title": "Rise of the Ronin",
+  "shortTitle": "Rise of the Ronin",
+  "steam": {
+    "appIds": [
+      1340990
+    ],
+    "note": "PC-Version 2025",
+    "verified": true
+  },
+  "developer": "Team Ninja",
+  "publisher": "Koei Tecmo (PS5: Sony Interactive Entertainment)",
+  "released": "2024-03-22",
+  "releasedOnSteam": "2025-03-11",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Japan in der Bakumatsu-Zeit um 1860: Yokohama, Edo, Kyoto",
+  "hours": {
+    "main": 20,
+    "mainPlus": null,
+    "all": 55,
+    "source": "Schätzungen aus Guides (CharlieIntel u. a.)"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belegte Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 76,
+    "platform": "PS5"
+  },
+  "steamAchievements": 51,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Honcho",
+      "en": "Honcho",
+      "where": "Zentrum von Yokohama am Hafen",
+      "x": 0,
+      "z": 0,
+      "what": "Herz der Hafenstadt, in der sich japanische Händler und Ausländer mischen.",
+      "map": "Yokohama",
+      "lat": 35.448,
+      "lon": 139.641
+    },
+    {
+      "de": "Motomachi",
+      "en": "Motomachi",
+      "where": "südöstlich des Zentrums",
+      "x": 8,
+      "z": 10,
+      "what": "Geschäftsviertel am Fuß der Ausländerhügel.",
+      "map": "Yokohama",
+      "lat": 35.442,
+      "lon": 139.65
+    },
+    {
+      "de": "Yamate",
+      "en": "Yamate",
+      "where": "Hügel südöstlich am Hafen",
+      "x": 14,
+      "z": 16,
+      "what": "Anhöhe über der Bucht, ideal zum Losgleiten mit dem Avicula-Gleiter.",
+      "map": "Yokohama",
+      "lat": 35.437,
+      "lon": 139.652
+    },
+    {
+      "de": "Edo Castle",
+      "en": "Edo Castle",
+      "where": "Mitte von Edo",
+      "x": -8,
+      "z": 0,
+      "what": "Sitz des Shoguns, um den sich die Stadtviertel ziehen.",
+      "deVerified": false,
+      "map": "Edo",
+      "lat": 35.685,
+      "lon": 139.753
+    },
+    {
+      "de": "Nihonbashi",
+      "en": "Nihonbashi",
+      "where": "östlich der Burg",
+      "x": 4,
+      "z": 2,
+      "what": "Die berühmte Brücke und das geschäftige Händlerviertel.",
+      "map": "Edo",
+      "lat": 35.684,
+      "lon": 139.774
+    },
+    {
+      "de": "Senso-ji",
+      "en": "Sensoji Temple",
+      "where": "Asakusa, Nordosten",
+      "x": 16,
+      "z": -18,
+      "what": "Großer Tempel in Asakusa, nahe der Azuma-Brücke über den Sumida.",
+      "deVerified": false,
+      "map": "Edo",
+      "lat": 35.7148,
+      "lon": 139.7967
+    },
+    {
+      "de": "Yoshiwara",
+      "en": "Yoshiwara",
+      "where": "nördlich von Asakusa",
+      "x": 12,
+      "z": -26,
+      "what": "Ummauertes Vergnügungsviertel, in dem man Informationen und Ärger findet.",
+      "map": "Edo",
+      "lat": 35.723,
+      "lon": 139.796
+    },
+    {
+      "de": "Nijo Castle",
+      "en": "Nijo Castle",
+      "where": "Westen der Innenstadt",
+      "x": -12,
+      "z": -2,
+      "what": "Residenz des Shoguns in Kyoto, direkt am Horikawa-Viertel.",
+      "deVerified": false,
+      "map": "Kyoto",
+      "lat": 35.0142,
+      "lon": 135.7481
+    },
+    {
+      "de": "Gosho",
+      "en": "Gosho",
+      "where": "Norden der Innenstadt",
+      "x": 2,
+      "z": -14,
+      "what": "Kaiserpalast mit Gärten und den Anwesen des Adels.",
+      "map": "Kyoto",
+      "lat": 35.0254,
+      "lon": 135.7621
+    },
+    {
+      "de": "Gion",
+      "en": "Gion",
+      "where": "östlich des Kamo-Flusses",
+      "x": 16,
+      "z": 6,
+      "what": "Teehäuser und Läden; abends das lebendigste Viertel Kyotos.",
+      "map": "Kyoto",
+      "lat": 35.0037,
+      "lon": 135.7752
+    },
+    {
+      "de": "Mibu",
+      "en": "Mibu",
+      "where": "Südwesten",
+      "x": -16,
+      "z": 12,
+      "what": "Viertel, das man mit der Shinsengumi verbindet.",
+      "map": "Kyoto",
+      "lat": 35.001,
+      "lon": 135.743
+    }
+  ],
+  "geography": "Drei getrennte Stadtkarten. Yokohama: Hafenstadt an einer Bucht im Osten, flaches Zentrum, Hügel (Yamate) im Südosten, Sümpfe und Land im Hinterland. Edo: große flache Stadt mit der Burg samt Wassergräben in der Mitte, Sumida-Fluss im Osten, Bucht im Südosten. Kyoto: rechtwinkliges Straßenraster in einem Talkessel, Kamo-Fluss im Osten, bewaldete Berge im Osten, Norden und Westen.",
+  "icons": [
+    "Schwarze Schiffe (Kurofune) im Hafen",
+    "Avicula-Gleiter am Rücken",
+    "Kirschblüten und Holzmachiya",
+    "Burggräben von Edo",
+    "Westliche Backsteinbauten neben japanischen Dächern",
+    "Katana gegen Revolver"
+  ],
+  "facts": [
+    "Es war das erste Open-World-Spiel von Team Ninja.",
+    "Laut Koei Tecmo begann die Planung noch vor der Veröffentlichung von Nioh 2017.",
+    "William Adams, der Held aus Nioh, taucht als versteckter Boss auf."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/1340990",
+    "https://www.gematsu.com/2025/01/rise-of-the-ronin-coming-to-pc-on-march-11",
+    "https://www.koeitecmoeurope.com/?p=2632",
+    "https://charlieintel.com/games/how-long-is-rise-of-the-ronin-time-to-beat-main-story-completionist-run-312807",
+    "https://www.sportskeeda.com/esports/rise-ronin-pc-complete-list-achievements-trophies",
+    "https://gamingbolt.com/rise-of-the-ronin-developer-outlines-notable-areas-in-edo-yokohama-and-kyoto",
+    "https://blog.playstation.com/?p=391864",
+    "https://www.thegamer.com/rise-of-the-ronin-development-seven-years-ago/"
+  ]
+}

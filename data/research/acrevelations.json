@@ -1,0 +1,161 @@
+{
+  "id": "acrevelations",
+  "title": "Assassin's Creed Revelations",
+  "shortTitle": "Revelations",
+  "steam": {
+    "appIds": [
+      201870
+    ],
+    "note": "201870 = Assassin's Creed Revelations",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2011-11-15",
+  "releasedOnSteam": "2011-11-29",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "Konstantinopel, 1511–1512, dazu Masyaf und Kappadokien",
+  "hours": {
+    "main": 13,
+    "mainPlus": 22,
+    "all": 35,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 0.94,
+    "note": "nur Konstantinopel, Fan-Messung",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 80,
+    "platform": "PC"
+  },
+  "steamAchievements": 48,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Hagia Sophia",
+      "en": "Hagia Sophia",
+      "where": "Historische Halbinsel, im Osten",
+      "x": 18,
+      "z": 14,
+      "lat": 41.0086,
+      "lon": 28.9802,
+      "what": "Die große Kuppel mit Minaretten, der Orientierungspunkt der Stadt.",
+      "map": "Konstantinopel"
+    },
+    {
+      "de": "Galataturm",
+      "en": "Galata Tower",
+      "where": "Nördlich des Goldenen Horns",
+      "x": 5,
+      "z": -22,
+      "lat": 41.0256,
+      "lon": 28.9744,
+      "what": "Höchster Punkt von Galata mit Blick über Horn und Bosporus.",
+      "map": "Konstantinopel"
+    },
+    {
+      "de": "Großer Basar",
+      "en": "Grand Bazaar",
+      "where": "Mitte der Halbinsel",
+      "x": 2,
+      "z": 14,
+      "lat": 41.0107,
+      "lon": 28.968,
+      "what": "Überdachte Gassen voller Händler, gut zum Untertauchen.",
+      "map": "Konstantinopel"
+    },
+    {
+      "de": "Topkapi-Palast",
+      "en": "Topkapi Palace",
+      "where": "Östliche Landspitze",
+      "x": 28,
+      "z": 8,
+      "lat": 41.0115,
+      "lon": 28.9834,
+      "what": "Sitz des Sultans an der Spitze zwischen Horn und Bosporus.",
+      "map": "Konstantinopel"
+    },
+    {
+      "de": "Goldenes Horn",
+      "en": "Golden Horn",
+      "where": "Meeresarm zwischen Halbinsel und Galata",
+      "x": -6,
+      "z": -10,
+      "lat": 41.027,
+      "lon": 28.96,
+      "what": "Der Hafenarm, über den man mit dem Boot übersetzt und den eine Kette sperrt.",
+      "map": "Konstantinopel"
+    },
+    {
+      "de": "Arsenal",
+      "en": "Imperial Arsenal",
+      "where": "Nordufer des Goldenen Horns, westlich von Galata",
+      "x": -18,
+      "z": -18,
+      "lat": 41.035,
+      "lon": 28.955,
+      "what": "Werft der osmanischen Flotte, die Ezio später in Brand steckt.",
+      "map": "Konstantinopel",
+      "deVerified": false
+    },
+    {
+      "de": "Valens-Aquädukt",
+      "en": "Aqueduct of Valens",
+      "where": "Westliche Halbinsel",
+      "x": -14,
+      "z": 10,
+      "lat": 41.016,
+      "lon": 28.9555,
+      "what": "Langer römischer Bogenzug quer durch die Stadt.",
+      "map": "Konstantinopel"
+    },
+    {
+      "de": "Kappadokien",
+      "en": "Cappadocia",
+      "where": "Zentralanatolien, unterirdische Stadt",
+      "x": 0,
+      "z": 0,
+      "lat": 38.374,
+      "lon": 34.735,
+      "what": "Höhlenstadt Derinkuyu, ein Labyrinth aus Tunneln, Fackeln und Templern.",
+      "map": "Kappadokien"
+    },
+    {
+      "de": "Masyaf",
+      "en": "Masyaf",
+      "where": "Syrien, am Berghang",
+      "x": 0,
+      "z": 0,
+      "lat": 35.046,
+      "lon": 36.343,
+      "what": "Altaïrs verschneite Burg mit der verschlossenen Bibliothek unter dem Fels.",
+      "map": "Masyaf"
+    }
+  ],
+  "geography": "Konstantinopel wird durch Wasser dreigeteilt: Im Süden die historische Halbinsel mit sieben Hügeln, vom Marmarameer umspült und im Westen durch die Theodosianische Mauer begrenzt. Nördlich davon schneidet das Goldene Horn von Osten nach Nordwesten ins Land, dahinter steigt Galata an. Im Osten trennt der Bosporus Europa von Asien. Kappadokien ist eine eigene Karte unter Tuffstein, Masyaf eine Bergfestung.",
+  "icons": [
+    "Hagia Sophia",
+    "Galataturm",
+    "Hakenklinge und Seilrutschen",
+    "Bomben zum Selberbauen",
+    "Kette im Goldenen Horn",
+    "Grauhaariger Ezio",
+    "Feenkamine und Höhlenstadt"
+  ],
+  "facts": [
+    "Das Spiel wurde parallel in sechs Ubisoft-Studios entwickelt.",
+    "Ezio spielt hier als Mann über 50, und in Rückblenden steuert man ein letztes Mal Altaïr.",
+    "Die Mehrspielerdienste wurden am 25. Januar 2024 abgeschaltet."
+  ],
+  "sources": [
+    "https://steamdb.info/app/201870",
+    "https://store.steampowered.com/app/201870",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Revelations",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://backlog.rip/game/assassins-creed-revelations",
+    "https://www.techpowerup.com/329780/ubisoft-adds-steam-achievements-to-swathe-of-assassins-creed-games",
+    "https://steamcommunity.com/stats/201870/achievements"
+  ]
+}

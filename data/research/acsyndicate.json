@@ -1,0 +1,149 @@
+{
+  "id": "acsyndicate",
+  "title": "Assassin's Creed Syndicate",
+  "shortTitle": "Syndicate",
+  "steam": {
+    "appIds": [
+      368500
+    ],
+    "note": "368500 = Assassin's Creed Syndicate",
+    "verified": true
+  },
+  "developer": "Ubisoft Quebec",
+  "publisher": "Ubisoft",
+  "released": "2015-10-23",
+  "releasedOnSteam": "2015-11-19",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "London, 1868, Industrielle Revolution",
+  "hours": {
+    "main": 19,
+    "mainPlus": 33,
+    "all": 54,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 3.7,
+    "note": "sieben Stadtbezirke, Fan-Messung",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 76,
+    "platform": "allgemein (Leitplattform, nicht PC-spezifisch)"
+  },
+  "steamAchievements": null,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Big Ben",
+      "en": "Big Ben",
+      "where": "Westminster, Südwesten, am Themseufer",
+      "x": -30,
+      "z": 14,
+      "lat": 51.5007,
+      "lon": -0.1246,
+      "what": "Uhrturm zum Hochklettern, mit Blick über Parlament und Fluss."
+    },
+    {
+      "de": "Buckingham Palace",
+      "en": "Buckingham Palace",
+      "where": "Westminster, ganz im Westen",
+      "x": -44,
+      "z": 8,
+      "lat": 51.5014,
+      "lon": -0.1419,
+      "what": "Sitz von Königin Victoria."
+    },
+    {
+      "de": "St Paul's Cathedral",
+      "en": "St Paul's Cathedral",
+      "where": "City of London, Mitte-Ost",
+      "x": 14,
+      "z": -6,
+      "lat": 51.5138,
+      "lon": -0.0984,
+      "what": "Die große Kuppel der City."
+    },
+    {
+      "de": "Tower of London",
+      "en": "Tower of London",
+      "where": "Osten, am Fluss",
+      "x": 36,
+      "z": 4,
+      "lat": 51.5081,
+      "lon": -0.0759,
+      "what": "Alte Festung neben der Tower-Baustelle."
+    },
+    {
+      "de": "Whitechapel",
+      "en": "Whitechapel",
+      "where": "Osten",
+      "x": 42,
+      "z": -10,
+      "lat": 51.5155,
+      "lon": -0.0705,
+      "what": "Arme Gassen, hier gründen die Zwillinge ihre Bande, die Rooks."
+    },
+    {
+      "de": "Southwark",
+      "en": "Southwark",
+      "where": "Südlich der Themse",
+      "x": 12,
+      "z": 14,
+      "lat": 51.5035,
+      "lon": -0.095,
+      "what": "Fabriken und Lagerhäuser am Südufer."
+    },
+    {
+      "de": "Lambeth",
+      "en": "Lambeth",
+      "where": "Südwesten, südlich der Themse",
+      "x": -22,
+      "z": 26,
+      "lat": 51.495,
+      "lon": -0.115,
+      "what": "Arbeiterviertel mit der Irrenanstalt."
+    },
+    {
+      "de": "Trafalgar Square",
+      "en": "Trafalgar Square",
+      "where": "Zwischen Strand und Westminster",
+      "x": -28,
+      "z": 0,
+      "lat": 51.508,
+      "lon": -0.1281,
+      "what": "Nelsonsäule und Kutschenverkehr."
+    },
+    {
+      "de": "Themse",
+      "en": "River Thames",
+      "where": "Quer durch die Karte",
+      "x": 0,
+      "z": 6,
+      "lat": 51.508,
+      "lon": -0.11,
+      "what": "Voller Kähne und Dampfer; man springt von Deck zu Deck."
+    }
+  ],
+  "geography": "Viktorianisches London mit der Themse als breitem Band, das von Südwesten (Westminster) nach Norden knickt und dann nach Osten fließt. Nördlich des Flusses liegen von West nach Ost Westminster, Strand, City of London und Whitechapel, südlich Lambeth und Southwark. Das Gelände ist flach; Höhe kommt durch Türme, Kirchen, Schlote und Bahnbrücken.",
+  "icons": [
+    "Big Ben",
+    "Seilwerfer",
+    "Kutschenjagden",
+    "Züge als fahrendes Versteck",
+    "Zylinder und grüne Bandenjacken",
+    "Nebel, Rauch und Gaslaternen"
+  ],
+  "facts": [
+    "Man spielt abwechselnd die Zwillinge Jacob und Evie Frye.",
+    "Charles Dickens, Charles Darwin und Karl Marx treten als Auftraggeber auf.",
+    "London ist laut Entwicklern rund 30 % größer als das Paris aus Unity."
+  ],
+  "sources": [
+    "https://steamdb.info/app/368500",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Syndicate",
+    "https://www.gamereactor.eu/an-assassins-guide-to-london/",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://www.thegamer.com/assassins-creed-games-hours-needed-to-complete/",
+    "https://www.cbr.com/best-assassins-creed-games-ranked-by-metacritic/"
+  ]
+}

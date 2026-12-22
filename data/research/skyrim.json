@@ -1,0 +1,159 @@
+{
+  "id": "skyrim",
+  "title": "The Elder Scrolls V: Skyrim",
+  "shortTitle": "Skyrim",
+  "steam": {
+    "appIds": [
+      489830,
+      72850
+    ],
+    "note": "489830 = Special Edition (Haupt-ID), 72850 = Original von 2011, laut SteamDB im Store nicht mehr gelistet",
+    "verified": true
+  },
+  "developer": "Bethesda Game Studios",
+  "publisher": "Bethesda Softworks",
+  "released": "2011-11-11",
+  "releasedOnSteam": "2011-11-11",
+  "genreDe": "Open-World-Rollenspiel",
+  "settingDe": "Himmelsrand, 201. Jahr der Vierten Ära",
+  "hours": {
+    "main": 34,
+    "mainPlus": 116,
+    "all": 232,
+    "source": "HowLongToBeat laut Sekundärquellen"
+  },
+  "worldKm2": {
+    "value": 38,
+    "note": "Fan-Schätzung (rund 14,8 Quadratmeilen), ohne Dungeons",
+    "source": "https://gamerant.com/secrets-behind-making-skyrim-video-game/"
+  },
+  "metacritic": {
+    "score": 94,
+    "platform": "PC"
+  },
+  "steamAchievements": 75,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Weißlauf",
+      "en": "Whiterun",
+      "where": "Mitte der Karte, auf einem Hügel in der Tundra",
+      "x": 0,
+      "z": 0,
+      "what": "Handelsstadt mit der Drachenfeste ganz oben; hier landet fast jeder zuerst."
+    },
+    {
+      "de": "Flusswald",
+      "en": "Riverwood",
+      "where": "südlich von Weißlauf am Weißen Fluss",
+      "x": 0,
+      "z": 10,
+      "what": "Kleines Sägewerksdorf, die erste Station nach der Flucht aus Helgen."
+    },
+    {
+      "de": "Helgen",
+      "en": "Helgen",
+      "where": "ganz im Süden, südlich von Flusswald",
+      "x": 3,
+      "z": 18,
+      "what": "Hier soll dein Kopf rollen, bis Alduin die Hinrichtung sprengt."
+    },
+    {
+      "de": "Einsamkeit",
+      "en": "Solitude",
+      "where": "Nordwesten, auf einer Klippe mit Felsbogen über dem Meer",
+      "x": -22,
+      "z": -37,
+      "what": "Hauptstadt der Kaiserlichen mit dem Blauen Palast; die Stadt sitzt auf einem riesigen Steinbogen."
+    },
+    {
+      "de": "Windhelm",
+      "en": "Windhelm",
+      "where": "Nordosten, am Fluss vor der Ostküste",
+      "x": 28,
+      "z": -14,
+      "what": "Verschneite, alte Steinstadt und Sitz von Ulfric Sturmmantel."
+    },
+    {
+      "de": "Winterfeste",
+      "en": "Winterhold",
+      "where": "Nordostküste",
+      "x": 26,
+      "z": -31,
+      "what": "Fast ins Meer gestürztes Dorf, dahinter die Magierakademie auf ihrem Felsen."
+    },
+    {
+      "de": "Dämmerstern",
+      "en": "Dawnstar",
+      "where": "Nordküste, Mitte",
+      "x": 4,
+      "z": -31,
+      "what": "Hafen- und Bergbaustädtchen, in dem die Leute schlecht träumen."
+    },
+    {
+      "de": "Markarth",
+      "en": "Markarth",
+      "where": "ganz im Westen, in den Bergen des Reach",
+      "x": -42,
+      "z": -2,
+      "what": "In den Fels gehauene Zwergenstadt voller Wasserfälle und Intrigen."
+    },
+    {
+      "de": "Falkenring",
+      "en": "Falkreath",
+      "where": "Südwesten, im Nadelwald",
+      "x": -16,
+      "z": 20,
+      "what": "Düsteres Holzfällerdorf mit auffallend großem Friedhof."
+    },
+    {
+      "de": "Rifton",
+      "en": "Riften",
+      "where": "Südosten, im herbstlichen Wald am See",
+      "x": 37,
+      "z": 26,
+      "what": "Stadt der Diebesgilde, die unter den Holzstegen im Rattenweg sitzt."
+    },
+    {
+      "de": "Hoch-Hrothgar",
+      "en": "High Hrothgar",
+      "where": "am Hals der Welt, südöstlich von Weißlauf",
+      "x": 10,
+      "z": 9,
+      "what": "Kloster der Graubärte nach 7000 Stufen; darüber wartet der Gipfel Hals der Welt."
+    },
+    {
+      "de": "Schwarzweite",
+      "en": "Blackreach",
+      "where": "unterirdisch, unter dem Norden zwischen Weißlauf und Winterfeste",
+      "x": 12,
+      "z": -15,
+      "what": "Riesige Zwergenhöhle mit blau leuchtenden Pilzen und einer goldenen Kugel am Himmel.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Grob rechteckige Provinz, ringsum von Gebirgen begrenzt, nur im Norden liegt das Geistermeer mit zerklüfteter Eisküste. In der Mitte die offene Tundra um Weißlauf, südöstlich davon ragt der Hals der Welt als höchster Berg auf. Im Westen die steilen Felsschluchten des Reach, im Nordwesten die Küste mit Einsamkeit und Sümpfe um Morthal. Der Norden und Nordosten sind verschneit, südlich von Windhelm liegen dampfende Schwefelquellen. Im Süden dichter Nadelwald um Falkenring, im Südosten goldener Herbstwald um Rifton.",
+  "icons": [
+    "gehörnter Eisenhelm",
+    "schwarzer Drache Alduin",
+    "Drachenfeste über Weißlauf",
+    "Riesen mit Mammuts",
+    "Polarlicht über Schneebergen",
+    "Drachenschrei als Druckwelle",
+    "kühles Graublau"
+  ],
+  "facts": [
+    "Skyrim hatte sich bis Juni 2023 über 60 Millionen Mal verkauft.",
+    "Die Drachensprache wurde für das Spiel von Grund auf neu entworfen; Todd Howards Vorgabe war, dass sie kratzig aussehen soll.",
+    "Mods, auch die offiziellen Creations, deaktivieren in der Special Edition den Fortschritt bei Errungenschaften."
+  ],
+  "sources": [
+    "https://steamcommunity.com/stats/489830/achievements",
+    "https://steamdb.info/app/72850",
+    "https://screenrant.com/how-long-skyrim-anniversary-edition-takes-beat-complete/",
+    "https://gamerant.com/secrets-behind-making-skyrim-video-game/",
+    "https://www.windowscentral.com/gaming/the-elder-scrolls-v-skyrim-has-reached-over-60-million-copies-sold",
+    "https://www.thegamer.com/skyrim-making-of-crazy-details-did-not-know/",
+    "https://app.uesp.net/wiki/Skyrim:Achievements"
+  ]
+}

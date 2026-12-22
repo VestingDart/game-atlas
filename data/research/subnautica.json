@@ -1,0 +1,176 @@
+{
+  "id": "subnautica",
+  "title": "Subnautica",
+  "shortTitle": "Subnautica",
+  "steam": {
+    "appIds": [
+      264710
+    ],
+    "note": "264710 = Subnautica; Below Zero (848450) und Subnautica 2 (1962700) sind eigene Spiele",
+    "verified": true
+  },
+  "developer": "Unknown Worlds Entertainment",
+  "publisher": "Unknown Worlds Entertainment",
+  "released": "2018-01-23",
+  "releasedOnSteam": "2018-01-23",
+  "genreDe": "Unterwasser-Survival aus der Ego-Perspektive",
+  "settingDe": "Ozeanplanet 4546B, in und um einen Vulkankrater, nach dem Absturz der Aurora",
+  "hours": {
+    "main": 29.5,
+    "mainPlus": 42.5,
+    "all": 51.5,
+    "source": "DekuDeals (HowLongToBeat-Werte)"
+  },
+  "worldKm2": {
+    "value": 4,
+    "note": "Krater von etwa 2 x 2 km laut Community; keine offizielle Angabe, Höhlen und Tiefe nicht eingerechnet",
+    "source": "https://steamcommunity.com/app/264710/discussions/0/1496741765139363275"
+  },
+  "metacritic": {
+    "score": 87,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Sichere Untiefen",
+      "en": "Safe Shallows",
+      "where": "Kratermitte, rund um Rettungskapsel 5",
+      "x": 0,
+      "z": 0,
+      "what": "Flaches helles Riff, in dem deine Kapsel treibt. Peeper fangen, Säure-Pilze sammeln, noch hat man keine Angst.",
+      "depth": 15
+    },
+    {
+      "de": "Tang-Wald",
+      "en": "Kelp Forest",
+      "where": "Ring um die Sicheren Untiefen",
+      "x": -6,
+      "z": 7,
+      "what": "Hohe Kelpstränge und die ersten Stalker, die dir deine Metallteile wegschleppen.",
+      "depth": 30
+    },
+    {
+      "de": "Gras-Ebenen",
+      "en": "Grassy Plateaus",
+      "where": "Weiter außen rund um die Untiefen",
+      "x": -12,
+      "z": -6,
+      "what": "Rotes Gras auf weiten Flächen, viele Wracks und Sandhaie im Boden.",
+      "depth": 80
+    },
+    {
+      "de": "Aurora",
+      "en": "Aurora",
+      "where": "Osten, in der Absturzzone",
+      "x": 23,
+      "z": -1,
+      "what": "Das brennende Wrack deines Raumschiffs. Nur mit Strahlenanzug, drumherum jagt der Reaper.",
+      "depth": 0
+    },
+    {
+      "de": "Pilz-Wald",
+      "en": "Mushroom Forest",
+      "where": "Nordwesten",
+      "x": -22,
+      "z": -14,
+      "what": "Turmhohe Pilze im blauen Wasser, idealer Ort für die erste große Basis.",
+      "depth": 150
+    },
+    {
+      "de": "Jellyshroom Caves",
+      "en": "Jellyshroom Caves",
+      "where": "Höhlen unter den Gras-Ebenen, nahe der Mitte",
+      "x": -8,
+      "z": -10,
+      "what": "Lila leuchtende Höhle voller Quallenpilze und Krabbenschlangen, dazwischen eine verlassene Degasi-Basis.",
+      "depth": 250,
+      "deVerified": false
+    },
+    {
+      "de": "Schwimmende Insel",
+      "en": "Floating Island",
+      "where": "Südwesten",
+      "x": -18,
+      "z": 26,
+      "what": "Eine Insel auf riesigen Blasen, mit Gemüsebeeten und den ersten Spuren der Degasi-Crew.",
+      "depth": 0
+    },
+    {
+      "de": "Mountain Island",
+      "en": "Mountain Island",
+      "where": "Norden, etwa 1 km nordwestlich der Aurora",
+      "x": 8,
+      "z": -26,
+      "what": "Die große Insel mit Berg und Alienbauten; hier oben wird die Geschichte plötzlich ernst.",
+      "depth": 0,
+      "deVerified": false
+    },
+    {
+      "de": "Quarantine Enforcement Platform",
+      "en": "Quarantine Enforcement Platform",
+      "where": "Auf der Nordinsel",
+      "x": 10,
+      "z": -28,
+      "what": "Das außerirdische Geschütz, das jedes Schiff vom Himmel holt, solange du infiziert bist.",
+      "depth": 0,
+      "deVerified": false
+    },
+    {
+      "de": "Blut-Tang",
+      "en": "Blood Kelp Zone",
+      "where": "Gräben im Norden und Westen",
+      "x": -14,
+      "z": -24,
+      "what": "Schwarzes Wasser, bleiche Ranken mit roten Kapseln und der Eingang nach noch weiter unten.",
+      "depth": 400,
+      "deVerified": false
+    },
+    {
+      "de": "Verlorener Fluss",
+      "en": "Lost River",
+      "where": "Höhlensystem tief unter dem Krater",
+      "x": -12,
+      "z": 16,
+      "what": "Ein grüner Laugenfluss unter Wasser mit gewaltigen Leviathan-Skeletten.",
+      "depth": 800
+    },
+    {
+      "de": "Lavaseen",
+      "en": "Lava Lakes",
+      "where": "Tiefster Punkt, unter dem Zentrum",
+      "x": 2,
+      "z": -6,
+      "what": "Glühende Lava, der Meeresdrache und die Anlage, in der sich alles entscheidet.",
+      "depth": 1350
+    }
+  ],
+  "geography": "Ein rund 2 x 2 km großer, versunkener Vulkankrater in einem endlosen Ozean; außerhalb fällt der Rand senkrecht in die Leere ab. In der Mitte liegen die flachen Untiefen (bis etwa 20 m), darum Tang-Wälder und Gras-Ebenen. Im Osten liegt das Wrack der Aurora, im Norden die bergige Insel, im Südwesten die kleine schwimmende Insel. Nach Westen und Nordwesten folgen Pilzwald und tiefe Gräben, darunter ziehen sich Verlorener Fluss und Lavazonen.",
+  "icons": [
+    "gestrandete Aurora mit Rauchsäule",
+    "orange Rettungskapsel",
+    "Seemotte und Cyclops",
+    "Reaper-Leviathan",
+    "Peeper mit großen Augen",
+    "türkises Flachwasser gegen schwarze Tiefe",
+    "außerirdisches Geschütz mit grünem Licht"
+  ],
+  "facts": [
+    "Der Verzicht auf Schusswaffen war eine bewusste Entscheidung der Entwickler, die kein gewaltförderndes Spiel machen wollten.",
+    "Unknown Worlds wechselte für Subnautica von der eigenen Spark-Engine aus Natural Selection 2 zu Unity.",
+    "Der Nachfolger Subnautica: Below Zero (Steam 848450) erschien am 14. Mai 2021 und spielt in der Polarregion desselben Planeten.",
+    "Subnautica 2 (Steam 1962700) ist seit dem 14. Mai 2026 im Early Access; die volle Version wird frühestens in zwei bis drei Jahren erwartet."
+  ],
+  "sources": [
+    "https://subnautica.fandom.com/de/wiki/Biome",
+    "https://subnautica.fandom.com/wiki/Crater_Map",
+    "https://wiki.subnautica.com/sn/Mountain_Island",
+    "https://www.pcgamer.com/subnautica-map/",
+    "https://subnauticainteractivemap.com/coordinates/",
+    "https://www.dekudeals.com/items/subnautica",
+    "https://en.wikipedia.org/wiki/Subnautica",
+    "https://store.steampowered.com/app/1962700/Subnautica_2/",
+    "https://www.gematsu.com/2026/04/subnautica-2-launches-in-early-access-on-may-14"
+  ]
+}

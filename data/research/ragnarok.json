@@ -1,0 +1,159 @@
+{
+  "id": "ragnarok",
+  "title": "God of War Ragnarök",
+  "shortTitle": "Ragnarök",
+  "steam": {
+    "appIds": [
+      2322010
+    ],
+    "note": "PC-Version von Santa Monica Studio und Jetpack Interactive",
+    "verified": true
+  },
+  "developer": "Santa Monica Studio",
+  "publisher": "PlayStation Studios",
+  "released": "2022-11-09",
+  "releasedOnSteam": "2024-09-19",
+  "genreDe": "Action-Adventure",
+  "settingDe": "Alle neun Reiche der nordischen Mythologie kurz vor Ragnarök",
+  "hours": {
+    "main": 22,
+    "mainPlus": 32,
+    "all": null,
+    "source": "HowLongToBeat laut GamesHub und Sportskeeda"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 90,
+    "platform": "PC"
+  },
+  "steamAchievements": 48,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Sindris Haus",
+      "en": "Sindri's House",
+      "where": "im Weltenbaum, zwischen den Reichen",
+      "x": 0,
+      "z": 0,
+      "what": "Die Zentrale: Hütte im Weltenbaum, wo man schmiedet, isst und streitet.",
+      "map": "Zwischen den Reichen"
+    },
+    {
+      "de": "See der Neun",
+      "en": "Lake of Nine",
+      "where": "Zentrum von Midgard",
+      "x": 0,
+      "z": 0,
+      "what": "Jetzt zugefroren; man fährt mit dem Wolfsschlitten über das Eis.",
+      "map": "Midgard"
+    },
+    {
+      "de": "Nidavellir",
+      "en": "Nidavellir",
+      "where": "Svartalfheim, Stadt der Zwerge",
+      "x": 8,
+      "z": -10,
+      "what": "Zwergenstadt voller Räder, Dampf und Misstrauen gegen Götter.",
+      "map": "Svartalfheim"
+    },
+    {
+      "de": "Südliche Wildnis",
+      "en": "Southern Wilds",
+      "where": "Süden von Vanaheim, mit Freyrs Lager",
+      "x": -5,
+      "z": 25,
+      "what": "Dschungel mit Freyrs Widerstandslager, riesigen Pflanzen und Tag-Nacht-Wechsel.",
+      "map": "Vanaheim"
+    },
+    {
+      "de": "Der Krater",
+      "en": "The Crater",
+      "where": "großes optionales Gebiet in Vanaheim",
+      "x": 15,
+      "z": 5,
+      "what": "Riesiger Meteorkrater mit Sümpfen, Drachenjagden und versteckten Kämpfen.",
+      "map": "Vanaheim"
+    },
+    {
+      "de": "Asgard",
+      "en": "Asgard",
+      "where": "Reich der Asen, hinter dem großen Wall",
+      "x": 0,
+      "z": 0,
+      "what": "Odins Halle und das Dorf hinter der gewaltigen Mauer, die am Ende fällt.",
+      "map": "Asgard"
+    },
+    {
+      "de": "Alfheim",
+      "en": "Alfheim",
+      "where": "Elfenreich mit Wüste und Tempel",
+      "x": 0,
+      "z": 0,
+      "what": "Offene Wüste unter Regenbogenlicht, mit Riesenquallen namens Hafgufa zum Befreien.",
+      "map": "Alfheim"
+    },
+    {
+      "de": "Helheim",
+      "en": "Helheim",
+      "where": "Totenreich",
+      "x": 0,
+      "z": 0,
+      "what": "Eiswelt, in der der gefesselte Riesenwolf Garm wartet.",
+      "map": "Helheim"
+    },
+    {
+      "de": "Niflheim",
+      "en": "Niflheim",
+      "where": "Nebelreich",
+      "x": 0,
+      "z": 0,
+      "what": "Frostiges Nebelreich; nach dem Abspann geht es dort mit Arenaprüfungen weiter.",
+      "map": "Niflheim"
+    },
+    {
+      "de": "Muspelheim",
+      "en": "Muspelheim",
+      "where": "Feuerreich",
+      "x": 0,
+      "z": 0,
+      "what": "Lavawelt mit Arenakämpfen und dem Riesen Surtr.",
+      "map": "Muspelheim"
+    },
+    {
+      "de": "Jötunheim",
+      "en": "Jötunheim",
+      "where": "Reich der Riesen",
+      "x": 0,
+      "z": 0,
+      "what": "Stilles Riesenland, das Atreus auf eigene Faust erkundet und wo Angrboda wohnt.",
+      "map": "Jötunheim"
+    }
+  ],
+  "geography": "Neun getrennte Reiche, verbunden durch den Weltenbaum. Midgard ist tief verschneit mit dem zugefrorenen See der Neun in der Mitte. Svartalfheim besteht aus roten Felsen, Wasserwegen und Zwergenanlagen rund um Nidavellir. Vanaheim ist dichter grüner Dschungel mit Flüssen und einem großen Krater. Alfheim ist Wüste mit leuchtenden Ruinen, Asgard Ackerland hinter einem riesigen Wall, Helheim und Niflheim sind Eis, Muspelheim ist Lava.",
+  "icons": [
+    "Leviathan-Axt und Chaosklingen",
+    "Draupnir-Speer",
+    "Wolfsschlitten auf Eis",
+    "Thor mit Mjölnir",
+    "Weltenbaum mit warm leuchtender Hütte",
+    "Asgards Wall",
+    "Fimbulwinter-Blau"
+  ],
+  "facts": [
+    "Die PC-Portierung entstand zusammen mit Jetpack Interactive und erschien fast zwei Jahre nach der Konsolenfassung.",
+    "Sony meldete bis November 2023 über 15 Millionen verkaufte Exemplare."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/2322010",
+    "https://legacy.prod.metacritic.com/game/pc/god-of-war-ragnarok",
+    "https://www.gameshub.com/news/news/god-of-war-ragnarok-game-how-long-to-beat-33287/",
+    "https://www.exophase.com/game/god-of-war-ragnarok-steam/prices/",
+    "https://www.videogameschronicle.com/news/god-of-war-ragnarok-has-officially-been-confirmed-for-pc/",
+    "https://www.gameswelt.de/god-of-war-ragnaroek/komplettloesung/komplettloesung-guide-walkthrough-mit-allen-nornentruhen-odins-raben-artefakten-und-raetseln-317196",
+    "https://www.gamepro.de/artikel/god-of-war-ragnaroek-9-beste-nebenquests,3386670.html"
+  ]
+}

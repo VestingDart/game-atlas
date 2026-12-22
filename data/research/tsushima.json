@@ -1,0 +1,171 @@
+{
+  "id": "tsushima",
+  "title": "Ghost of Tsushima Director's Cut",
+  "shortTitle": "Ghost of Tsushima",
+  "steam": {
+    "appIds": [
+      2215430
+    ],
+    "note": "Director's Cut inkl. Iki-Erweiterung und Legends-Modus",
+    "verified": true
+  },
+  "developer": "Sucker Punch Productions (PC: Nixxes)",
+  "publisher": "PlayStation Publishing",
+  "released": "2020-07-17",
+  "releasedOnSteam": "2024-05-16",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "Insel Tsushima, erste Mongoleninvasion 1274; Iki als Erweiterung",
+  "hours": {
+    "main": 25,
+    "mainPlus": null,
+    "all": 62,
+    "source": "HowLongToBeat (laut TechRadar, Hauptspiel)"
+  },
+  "worldKm2": {
+    "value": 28,
+    "note": "Fan-Messung der spielbaren Karte ohne Iki, andere Angaben bis ca. 49 km²; die echte Insel hat rund 700 km²",
+    "source": "https://twinfinite.net/features/how-big-ghost-of-tsushimas-map-is-measured/"
+  },
+  "metacritic": {
+    "score": 89,
+    "platform": "PC"
+  },
+  "steamAchievements": 77,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Komoda Beach",
+      "en": "Komoda Beach",
+      "where": "Westküste von Izuhara, im Süden",
+      "x": -18,
+      "z": 30,
+      "what": "Hier scheitern die Samurai im Prolog an der Mongolenflotte. Der Strand, an dem alles beginnt.",
+      "deVerified": false,
+      "map": "Tsushima",
+      "lat": 34.266,
+      "lon": 129.211
+    },
+    {
+      "de": "Burg Kaneda",
+      "en": "Castle Kaneda",
+      "where": "Izuhara, Küstenfestung weiter nördlich im Südteil",
+      "x": 2,
+      "z": 18,
+      "what": "Hauptquartier von Khotun Khan am Ende des ersten Akts; die Rückeroberung öffnet den Weg nach Toyotama.",
+      "map": "Tsushima",
+      "lat": 34.297,
+      "lon": 129.277
+    },
+    {
+      "de": "Goldener Tempel",
+      "en": "Golden Temple",
+      "where": "Izuhara, in Ariake",
+      "x": -6,
+      "z": 27,
+      "what": "Zuflucht der Mönche mit leuchtend gelben Ginkgobäumen.",
+      "map": "Tsushima",
+      "lat": 34.245,
+      "lon": 129.265
+    },
+    {
+      "de": "Schmiede von Komatsu",
+      "en": "Komatsu Forge",
+      "where": "Izuhara",
+      "x": 6,
+      "z": 31,
+      "what": "Yuna und ihr Bruder Taka arbeiten hier; hier gibt man die gesammelten Banner beim Händler ab.",
+      "map": "Tsushima",
+      "lat": 34.225,
+      "lon": 129.29
+    },
+    {
+      "de": "Hiyoshi-Heilbad",
+      "en": "Hiyoshi Springs",
+      "where": "Izuhara, nahe einer Flussmündung an der Küste",
+      "x": 10,
+      "z": 36,
+      "what": "Heiße Quellen und Gasthaus; ruhiger Ort zwischen zwei Kämpfen.",
+      "map": "Tsushima",
+      "lat": 34.205,
+      "lon": 129.3
+    },
+    {
+      "de": "Omi",
+      "en": "Omi Village",
+      "where": "Toyotama, Mitte der Insel",
+      "x": 0,
+      "z": 2,
+      "what": "Dorf mit See im mittleren Inselteil, in dessen Nähe das Anwesen des Sakai-Clans liegt.",
+      "map": "Tsushima",
+      "lat": 34.4,
+      "lon": 129.31
+    },
+    {
+      "de": "Burg Shimura",
+      "en": "Castle Shimura",
+      "where": "Toyotama, Mitte der Insel",
+      "x": 4,
+      "z": -6,
+      "what": "Die Burg von Jins Onkel und Schauplatz der großen Belagerung im zweiten Akt.",
+      "map": "Tsushima",
+      "lat": 34.43,
+      "lon": 129.33
+    },
+    {
+      "de": "Jogaku-Tempel",
+      "en": "Jogaku Temple",
+      "where": "Kamiagata, verschneiter Norden",
+      "x": -4,
+      "z": -28,
+      "what": "Tempel im Schnee mit gefrorenem Wasserfall; im dritten Akt ein Zufluchtsort.",
+      "map": "Tsushima",
+      "lat": 34.56,
+      "lon": 129.35
+    },
+    {
+      "de": "Izumi",
+      "en": "Izumi",
+      "where": "Kamiagata, Norden",
+      "x": 10,
+      "z": -38,
+      "what": "Stadt im Norden, die die Mongolen im dritten Akt besetzen.",
+      "map": "Tsushima",
+      "lat": 34.66,
+      "lon": 129.47
+    },
+    {
+      "de": "Fort Sakai",
+      "en": "Fort Sakai",
+      "where": "Iki, Südwesten",
+      "x": -20,
+      "z": 25,
+      "what": "Ruine der Festung, an der Jins Vater starb; auf Iki holt Jin die Vergangenheit ein.",
+      "map": "Iki",
+      "lat": 33.74,
+      "lon": 129.68
+    }
+  ],
+  "geography": "Lange, schmale Insel von Südwest nach Nordost, im Spiel drei Regionen: Izuhara im Süden mit herbstlichen Wäldern, Bambus, Reisfeldern und Stränden, Toyotama in der Mitte mit Sümpfen, Feldern und zerklüfteter Bucht, Kamiagata im Norden gebirgig und verschneit. Rundum Steilküste und Meer, in der Mitte teilt eine stark eingeschnittene Bucht die Insel. Iki ist eine kleinere, separate Insel südöstlich mit Klippen, Wiesen und Höhlen.",
+  "icons": [
+    "Weiße Pampasgrasfelder im Wind",
+    "Roter Ahorn und gelber Ginkgo",
+    "Torii und Inari-Fuchsschreine",
+    "Mongolenschiffe und brennende Lager",
+    "Samurairüstung und die Geistmaske",
+    "Goldene Vögel und Füchse als Wegweiser"
+  ],
+  "facts": [
+    "Nach einem Taifun 2020 halfen auch Fans des Spiels, das Torii des echten Watatsumi-Schreins per Crowdfunding zu ersetzen; es kam mehr als das Fünffache des Ziels zusammen.",
+    "Die PC-Fassung war das erste PlayStation-Spiel, das PlayStation-Trophäen auf den PC brachte.",
+    "Die echte Insel ist mit rund 700 Quadratkilometern ein Vielfaches größer als die Spielkarte."
+  ],
+  "sources": [
+    "https://blog.playstation.com/2024/03/06/ghost-of-tsushima-directors-cut-is-coming-to-pc-on-may-16/",
+    "https://legacy.prod.metacritic.com/game/pc/ghost-of-tsushima-directors-cut",
+    "https://www.playstationtrophies.org/game/ghost-of-tsushima-directors-cut/trophies/",
+    "https://techradar.com/gaming/playstation/ghost-of-yotei-will-likely-take-just-as-long-to-beat-as-ghost-of-tsushima-as-the-games-creative-director-says-both-games-are-similar-in-terms-of-the-time-commitment",
+    "https://www.giga.de/galerie/ghost-of-tsushima-alle-80-sashimono-banner-fundorte-fuer-mehr-sattel/",
+    "https://www.gamesradar.com/uk/ghost-of-tsushima-players-help-raise-dollar260000-to-restore-the-islands-real-life-shrine",
+    "https://malaysia.news.yahoo.com/ghost-tsushima-brings-playstation-trophies-171408022.html"
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "hfw",
+  "title": "Horizon Forbidden West Complete Edition",
+  "shortTitle": "Forbidden West",
+  "steam": {
+    "appIds": [
+      2420110
+    ],
+    "note": "Complete Edition inkl. Burning Shores",
+    "verified": true
+  },
+  "developer": "Guerrilla (PC: Nixxes)",
+  "publisher": "PlayStation Publishing",
+  "released": "2022-02-18",
+  "releasedOnSteam": "2024-03-21",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Von Utah über Nevada bis San Francisco, Burning Shores in Los Angeles",
+  "hours": {
+    "main": 29,
+    "mainPlus": 61,
+    "all": 89,
+    "source": "HowLongToBeat-Werte nach Sportskeeda"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belegte Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 89,
+    "platform": "PC"
+  },
+  "steamAchievements": 80,
+  "players": "solo",
+  "places": [
+    {
+      "de": "The Daunt",
+      "en": "The Daunt",
+      "where": "Osten, Startregion",
+      "x": 40,
+      "z": 8,
+      "what": "Grenztal der Carja, Tor in den Westen.",
+      "deVerified": false,
+      "map": "Verbotener Westen",
+      "lat": 37.298,
+      "lon": -113.026
+    },
+    {
+      "de": "Plainsong",
+      "en": "Plainsong",
+      "where": "östliche Mitte",
+      "x": 18,
+      "z": 0,
+      "what": "Hauptsiedlung der Utaru zwischen Feldern und alten Antennenschüsseln.",
+      "deVerified": false,
+      "map": "Verbotener Westen"
+    },
+    {
+      "de": "The Base",
+      "en": "The Base",
+      "where": "Mitte-Ost, in den Bergen",
+      "x": 20,
+      "z": -10,
+      "what": "Aloys Stützpunkt in einer alten Anlage, wo sich das Team versammelt.",
+      "deVerified": false,
+      "map": "Verbotener Westen"
+    },
+    {
+      "de": "Memorial Grove",
+      "en": "Memorial Grove",
+      "where": "Nordwesten der Mitte",
+      "x": -12,
+      "z": -24,
+      "what": "Heiliger Hain der Tenakth und Sitz von Häuptling Hekarro.",
+      "deVerified": false,
+      "map": "Verbotener Westen"
+    },
+    {
+      "de": "Las Vegas",
+      "en": "Las Vegas",
+      "where": "Südosten, Wüste",
+      "x": 22,
+      "z": 30,
+      "what": "Versunkene Casinostadt, deren Lichter man wieder einschaltet.",
+      "deVerified": false,
+      "map": "Verbotener Westen",
+      "lat": 36.11,
+      "lon": -115.17
+    },
+    {
+      "de": "Golden Gate Bridge",
+      "en": "Golden Gate Bridge",
+      "where": "äußerster Westen, San Francisco",
+      "x": -44,
+      "z": -8,
+      "what": "Die überwucherte Brücke an der Bucht.",
+      "deVerified": false,
+      "map": "Verbotener Westen",
+      "lat": 37.82,
+      "lon": -122.48
+    },
+    {
+      "de": "Palace of Fine Arts",
+      "en": "Palace of Fine Arts",
+      "where": "San Francisco",
+      "x": -42,
+      "z": -4,
+      "what": "Die alte Kuppel am Wasser, Vorbild für den Unterwassertempel im Spiel.",
+      "deVerified": false,
+      "map": "Verbotener Westen",
+      "lat": 37.803,
+      "lon": -122.448
+    },
+    {
+      "de": "Legacy's Landfall",
+      "en": "Legacy's Landfall",
+      "where": "San Francisco",
+      "x": -38,
+      "z": 0,
+      "what": "Siedlung der Quen am Meer rund um das alte Denkmal.",
+      "deVerified": false,
+      "map": "Verbotener Westen",
+      "lat": 37.788,
+      "lon": -122.407
+    },
+    {
+      "de": "Hollywood",
+      "en": "Hollywood",
+      "where": "Norden von Burning Shores",
+      "x": -6,
+      "z": -20,
+      "what": "Zerbrochene Filmstadt zwischen Lavaströmen und Inseln.",
+      "deVerified": false,
+      "map": "Burning Shores",
+      "lat": 34.1,
+      "lon": -118.33
+    }
+  ],
+  "geography": "Von Ost nach West: enges Grenztal, dann Grasland und Berge, im Norden Schnee, im Südosten Wüste mit Las Vegas, im Süden und Westen Dschungel, am Westrand die Pazifikküste mit San Francisco. Burning Shores ist eine separate Karte: Los Angeles als zerrissener Archipel mit Vulkanismus. lat/lon bezeichnen reale Vorbilder, x/z sind Schätzungen.",
+  "icons": [
+    "Überwucherte Golden Gate Bridge",
+    "Leuchtende Kuppel und Casinos von Las Vegas",
+    "Sonnenschwinge als Reittier",
+    "Riesenschlange Slitherfang",
+    "Unterwasserwelten",
+    "Tenakth-Körperbemalung"
+  ],
+  "facts": [
+    "Die Kuppel des Palace of Fine Arts in San Francisco stand Pate für den Unterwassertempel.",
+    "Die PC-Fassung erschien mehr als zwei Jahre nach dem PlayStation-Original und bringt die Erweiterung Burning Shores direkt mit."
+  ],
+  "sources": [
+    "https://steamdb.info/app/2420110",
+    "https://blog.playstation.com/2024/03/21/horizon-forbidden-west-complete-edition-lands-on-pc-today/",
+    "https://legacy.prod.metacritic.com/game/pc/horizon-forbidden-west-complete-edition/details",
+    "https://steamcommunity.com/stats/2420110/achievements",
+    "https://www.sportskeeda.com/esports/how-long-horizon-forbidden-west-take-beat",
+    "https://gamerant.com/horizon-forbidden-west-real-world-inspirations-tribute/"
+  ]
+}

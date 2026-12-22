@@ -1,0 +1,166 @@
+{
+  "id": "acshadows",
+  "title": "Assassin's Creed Shadows",
+  "shortTitle": "Shadows",
+  "steam": {
+    "appIds": [
+      3159330
+    ],
+    "note": "3159330 = Assassin's Creed Shadows",
+    "verified": true
+  },
+  "developer": "Ubisoft Quebec",
+  "publisher": "Ubisoft",
+  "released": "2025-03-20",
+  "releasedOnSteam": "2025-03-20",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Japan, Region Kansai, ab 1579, Sengoku-Zeit",
+  "hours": {
+    "main": 36,
+    "mainPlus": 65,
+    "all": 100,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 80,
+    "note": "Ubisoft nannte etwa 80 km²; andere Schätzungen bis 125 km²",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 79,
+    "platform": "PC"
+  },
+  "steamAchievements": 54,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Azuchi-Burg",
+      "en": "Azuchi Castle",
+      "where": "Omi, am Ostufer des Biwa-Sees",
+      "x": 18,
+      "z": -12,
+      "lat": 35.156,
+      "lon": 136.141,
+      "what": "Nobunagas Prunkburg, groß und vergoldet über dem See."
+    },
+    {
+      "de": "Biwa-See",
+      "en": "Lake Biwa",
+      "where": "Omi, Nordosten",
+      "x": 14,
+      "z": -18,
+      "lat": 35.33,
+      "lon": 136.17,
+      "what": "Riesiger See, der die Karte im Nordosten prägt."
+    },
+    {
+      "de": "Kyoto",
+      "en": "Kyoto",
+      "where": "Yamashiro, Mitte",
+      "x": 2,
+      "z": -6,
+      "lat": 35.0116,
+      "lon": 135.7681,
+      "what": "Kaiserstadt mit Raster-Straßen, Tempeln und Märkten."
+    },
+    {
+      "de": "Osaka",
+      "en": "Osaka",
+      "where": "Settsu, an der Bucht",
+      "x": -16,
+      "z": 10,
+      "lat": 34.687,
+      "lon": 135.526,
+      "what": "Hafen- und Tempelfestungsstadt am Wasser."
+    },
+    {
+      "de": "Sakai",
+      "en": "Sakai",
+      "where": "Südlich von Osaka",
+      "x": -18,
+      "z": 16,
+      "lat": 34.573,
+      "lon": 135.483,
+      "what": "Reiche Händlerstadt mit portugiesischen Schiffen."
+    },
+    {
+      "de": "Iga",
+      "en": "Iga",
+      "where": "Gebirgige Provinz im Südosten",
+      "x": 18,
+      "z": 14,
+      "lat": 34.766,
+      "lon": 136.13,
+      "what": "Naoes Heimat in engen, bewaldeten Tälern."
+    },
+    {
+      "de": "Yoshino",
+      "en": "Yoshino",
+      "where": "Yamato, Süden",
+      "x": 4,
+      "z": 30,
+      "lat": 34.368,
+      "lon": 135.858,
+      "what": "Berghänge voller Kirschblüten.",
+      "deVerified": false
+    },
+    {
+      "de": "Himeji-Burg",
+      "en": "Himeji Castle",
+      "where": "Harima, ganz im Westen",
+      "x": -44,
+      "z": 6,
+      "lat": 34.8394,
+      "lon": 134.6939,
+      "what": "Weiße Burg hoch über der Ebene.",
+      "deVerified": false
+    },
+    {
+      "de": "Takeda-Burg",
+      "en": "Takeda Castle",
+      "where": "Norden von Harima, Bergland",
+      "x": -32,
+      "z": -18,
+      "lat": 35.3,
+      "lon": 134.829,
+      "what": "Bergfestung, die morgens aus dem Wolkenmeer ragt.",
+      "deVerified": false
+    },
+    {
+      "de": "Obama",
+      "en": "Obama",
+      "where": "Wakasa, an der Nordküste",
+      "x": 2,
+      "z": -36,
+      "lat": 35.496,
+      "lon": 135.746,
+      "what": "Fischerhafen am Japanischen Meer.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Kansai mit neun Provinzen: Wakasa im Norden an der Küste des Japanischen Meers, Omi im Nordosten rund um den Biwa-See, Yamashiro mit Kyoto in der Mitte, Tamba als Bergland im Nordwesten, Harima ganz im Westen, Settsu und Izumi mit Osaka und Sakai an der Bucht im Südwesten, Yamato hügelig südlich der Mitte, Iga klein und gebirgig im Südosten, Kii mit dichten Bergwäldern im Süden.",
+  "icons": [
+    "Kirschblüten und rotes Herbstlaub",
+    "Rote Torii",
+    "Azuchi-Burg",
+    "Samurai-Rüstung mit Keule (Yasuke)",
+    "Shinobi mit Kettensichel (Naoe)",
+    "Wechselnde Jahreszeiten",
+    "Reisfelder und Nebel"
+  ],
+  "facts": [
+    "Die Welt wechselt durch die Jahreszeiten; im Winter frieren Teiche zu, in denen man sich sonst versteckt.",
+    "Das Spiel wurde 2022 unter dem Arbeitstitel Codename Red angekündigt.",
+    "Yasuke beruht auf einem historischen afrikanischen Gefolgsmann Oda Nobunagas.",
+    "Es war seit Odyssey 2018 das erste Spiel der Reihe, das sofort zum Release auf Steam erschien."
+  ],
+  "sources": [
+    "https://steamdb.info/app/3159330",
+    "https://techpowerup.com/333185/ubisoft-previews-assassins-creed-shadows-steam-achievements-available-on-launch-day",
+    "https://www.pcgamesn.com/assassins-creed-shadows/map",
+    "https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-shadows-map-size-regions",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Shadows",
+    "https://delayedrespawnse.com/blog/how-long-does-it-take-to-beat-every-assassins-creed-game/",
+    "https://alviran.net/blog/assassins-creed-games-ranked-2026/"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "arcraiders",
+  "title": "ARC Raiders",
+  "shortTitle": "ARC Raiders",
+  "steam": {
+    "appIds": [
+      1808500
+    ],
+    "note": "1808500 = ARC Raiders; App ID nicht per Suche geprüft",
+    "verified": false
+  },
+  "developer": "Embark Studios",
+  "publisher": "Embark Studios",
+  "released": "2025-10-30",
+  "releasedOnSteam": "2025-10-30",
+  "genreDe": "Extraction-Shooter aus der Schulterperspektive",
+  "settingDe": "Verwüstete Zukunft im Rust Belt in Italien; die Menschen leben in der Untergrundstadt Speranza",
+  "hours": {
+    "main": null,
+    "mainPlus": null,
+    "all": null,
+    "source": null
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine geprüfte Angabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": null,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "online",
+  "places": [
+    {
+      "de": "Dam Battlegrounds",
+      "en": "Dam Battlegrounds",
+      "where": "Karte um den Staudamm",
+      "x": 0,
+      "z": 0,
+      "what": "Überfluteter Sumpf rund um den großen Damm, die erste Karte für die meisten.",
+      "map": "Dam Battlegrounds",
+      "deVerified": false
+    },
+    {
+      "de": "Buried City",
+      "en": "Buried City",
+      "where": "Im Sand versunkene Stadt",
+      "x": 0,
+      "z": 0,
+      "what": "Altstadt, die halb im Sand steckt; Dächer, Gassen und Scharfschützen.",
+      "map": "Buried City",
+      "deVerified": false
+    },
+    {
+      "de": "Spaceport",
+      "en": "Spaceport",
+      "where": "Acerra-Raumhafen",
+      "x": 0,
+      "z": 0,
+      "what": "Startrampen und Hallen mit weiten Sichtlinien und gutem Loot.",
+      "map": "Spaceport",
+      "deVerified": false
+    },
+    {
+      "de": "Blue Gate",
+      "en": "Blue Gate",
+      "where": "Bergregion",
+      "x": 0,
+      "z": 0,
+      "what": "Bergland mit Tunneln und offenem Gelände, ideal für lange Gefechte.",
+      "map": "Blue Gate",
+      "deVerified": false
+    },
+    {
+      "de": "Stella Montis",
+      "en": "Stella Montis",
+      "where": "Anlage in den Bergen",
+      "x": 0,
+      "z": 0,
+      "what": "Enge Innenräume einer alten Forschungsanlage, seit kurz nach dem Start dabei.",
+      "map": "Stella Montis",
+      "deVerified": false
+    },
+    {
+      "de": "Riven Tides",
+      "en": "Riven Tides",
+      "where": "Küstenkarte, seit dem 28. April 2026",
+      "x": 0,
+      "z": 0,
+      "what": "Verlassenes Resort Panorama Azzurro samt Werft am Meer, mit dem fliegenden ARC Turbine am Himmel.",
+      "map": "Riven Tides",
+      "deVerified": false
+    },
+    {
+      "de": "Speranza",
+      "en": "Speranza",
+      "where": "Untergrundstadt, Menübereich",
+      "x": 0,
+      "z": 0,
+      "what": "Deine Heimat unter der Erde mit Händlern und Werkstatt, zwischen zwei Raids.",
+      "map": "Speranza",
+      "deVerified": false
+    }
+  ],
+  "geography": "Mehrere getrennte Karten im italienischen Rust Belt: ein Sumpfgebiet mit großem Staudamm, eine im Sand begrabene Stadt, ein Raumhafen mit Startrampen, ein Gebirgsgebiet, eine Anlage im Berg und eine Küste. Die genaue Anordnung zueinander und innerhalb der Karten ist nicht geprüft.",
+  "icons": [
+    "ARC-Maschinen: Wasp, Hornet, Bastion, Leaper, Queen",
+    "retrofuturistische 70er-Optik",
+    "Streifen in Türkis, Grün, Gelb und Rot",
+    "Rettungsaufzüge",
+    "Hahn Scrappy",
+    "rostige Raketentürme"
+  ],
+  "facts": [
+    "Embark Studios sitzt in Stockholm und hat auch The Finals entwickelt.",
+    "Das Spiel war ursprünglich als reines Koop-Spiel gegen Maschinen geplant und wurde später zum Extraction-Shooter umgebaut.",
+    "Am 28. April 2026 kam mit dem Update Riven Tides eine neue Küstenkarte dazu."
+  ],
+  "sources": [
+    "https://store.epicgames.com/news/arc-raiders-everything-you-need-to-know-about-the-riven-tides-update",
+    "https://www.vice.com/en/article/arc-raiders-riven-tides-update-adds-new-map-extends-expedition-window-to-13-days/"
+  ]
+}

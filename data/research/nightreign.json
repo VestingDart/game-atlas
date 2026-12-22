@@ -1,0 +1,136 @@
+{
+  "id": "nightreign",
+  "title": "Elden Ring Nightreign",
+  "shortTitle": "Nightreign",
+  "steam": {
+    "appIds": [
+      2622380
+    ],
+    "note": "App-ID aus Vorwissen, in keinem Suchtreffer gesehen",
+    "verified": false
+  },
+  "developer": "FromSoftware",
+  "publisher": "Bandai Namco Entertainment (Japan: FromSoftware)",
+  "released": "2025-05-30",
+  "releasedOnSteam": "2025-05-30",
+  "genreDe": "Koop-Action-Rollenspiel mit Roguelike-Runden",
+  "settingDe": "Limveld, eine sich verändernde Version Limgraves; Basis ist die Tafelrunde",
+  "hours": {
+    "main": 27,
+    "mainPlus": null,
+    "all": 60,
+    "source": "Schätzungen aus Guides (Deltia's Gaming, GamesRadar)"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belegte Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 78,
+    "platform": "Wertung zum Start, Plattform nicht eindeutig"
+  },
+  "steamAchievements": null,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Roundtable Hold",
+      "en": "Roundtable Hold",
+      "where": "eigener Ort außerhalb von Limveld",
+      "x": 0,
+      "z": 0,
+      "what": "Basis zwischen den Expeditionen: Charakter wählen, Relikte ausrüsten.",
+      "deVerified": false,
+      "map": "Tafelrunde"
+    },
+    {
+      "de": "Castle",
+      "en": "Castle",
+      "where": "Mitte von Limveld",
+      "x": 0,
+      "z": 0,
+      "what": "Die große Burg im Zentrum, lohnendes Ziel am zweiten Tag.",
+      "deVerified": false,
+      "map": "Limveld"
+    },
+    {
+      "de": "Mountaintop",
+      "en": "The Mountaintop",
+      "where": "Nordwesten",
+      "x": -24,
+      "z": -28,
+      "what": "Verschneiter Berg, der bei einer Erdverschiebung Teile der Karte ersetzt.",
+      "deVerified": false,
+      "map": "Limveld"
+    },
+    {
+      "de": "Crater",
+      "en": "The Crater",
+      "where": "Norden",
+      "x": -2,
+      "z": -28,
+      "what": "Riesiger Vulkankrater mit Lava, Ereignis der wandernden Erde.",
+      "deVerified": false,
+      "map": "Limveld"
+    },
+    {
+      "de": "Rotted Woods",
+      "en": "The Rotted Woods",
+      "where": "Südosten",
+      "x": 22,
+      "z": 18,
+      "what": "Von Scharlachfäule befallener Wald, eine der vier Erdverschiebungen.",
+      "deVerified": false,
+      "map": "Limveld"
+    },
+    {
+      "de": "Noklateo, the Shrouded City",
+      "en": "Noklateo, the Shrouded City",
+      "where": "Südwesten",
+      "x": -22,
+      "z": 22,
+      "what": "Verhüllte Stadt, die als Erdverschiebung auftaucht.",
+      "deVerified": false,
+      "map": "Limveld"
+    },
+    {
+      "de": "Church",
+      "en": "Church",
+      "where": "über die Karte verteilt, hier Süden",
+      "x": 4,
+      "z": 26,
+      "what": "Kirchen geben zusätzliche Fläschchen-Ladungen; die erste Anlaufstelle jeder Runde.",
+      "deVerified": false,
+      "map": "Limveld"
+    },
+    {
+      "de": "Fort",
+      "en": "Fort",
+      "where": "über die Karte verteilt, hier Osten",
+      "x": 28,
+      "z": -6,
+      "what": "Befestigtes Gebäude mit kleinem Boss und Beute.",
+      "deVerified": false,
+      "map": "Limveld"
+    }
+  ],
+  "geography": "Eine einzige, rundliche Insel nach dem Vorbild von Limgrave: Klippenküsten, grüne Wiesen, Ruinen und Wälder, eine große Burg in der Mitte. Kirchen, Festungen und Lager wechseln die Plätze. Erdverschiebungen ersetzen ganze Sektoren durch Berg, Krater, Fäulewald oder die verhüllte Stadt. Ein violetter Ring mit Regen zieht sich zusammen. Positionen sind grobe Schätzungen.",
+  "icons": [
+    "Die Nachtflut: violette Flammenwand mit Regen",
+    "Geisteradler, der Spieler trägt",
+    "Burg in der Inselmitte",
+    "Acht Nachtfürsten",
+    "Dreier-Trupp aus Nachtfahrern"
+  ],
+  "facts": [
+    "Limveld ist eine veränderliche Neufassung des Startgebiets Limgrave aus Elden Ring.",
+    "Mit einer Wertung von 78 zum Start war es das am niedrigsten bewertete große FromSoftware-Spiel seit Jahren."
+  ],
+  "sources": [
+    "https://www.gamesradar.com/games/action-rpg/elden-ring-nightreign-metacritic-score-sets-it-as-the-lowest-scored-fromsoftware-game-in-25-years-tying-a-ps2-platformer-nobody-remembers-but-thats-before-the-multiplayer-buff-sets-in",
+    "https://opencritic.com/news/12149/elden-ring-nightreign-reveals-its-release-date",
+    "https://www.gamestar.de/artikel/elden-ring-nightreign-im-test,3433762.html",
+    "https://itemlevel.net/elden-ring-nightreign-complete-limveld-map-guide/",
+    "https://www.gamesradar.com/games/action-rpg/elden-ring-nightreign-length-how-long-time-to-beat"
+  ]
+}

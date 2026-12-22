@@ -1,0 +1,159 @@
+{
+  "id": "sonsoftheforest",
+  "title": "Sons of the Forest",
+  "shortTitle": "Sons of the Forest",
+  "steam": {
+    "appIds": [
+      1326470
+    ],
+    "note": "1326470 = einzige Ausgabe; Vorgänger The Forest ist ein eigenes Spiel",
+    "verified": true
+  },
+  "developer": "Endnight Games",
+  "publisher": "Newnight",
+  "released": "2024-02-22",
+  "releasedOnSteam": "2023-02-23",
+  "genreDe": "Survival-Horror in offener Welt",
+  "settingDe": "Abgelegene Insel, auf der nach einem vermissten Milliardär und seiner Familie gesucht wird",
+  "hours": {
+    "main": 12,
+    "mainPlus": 20,
+    "all": null,
+    "source": "Steam-Forum mit Verweis auf HowLongToBeat, Näherungswerte"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 86,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Schneeberg",
+      "en": "Snow Mountain",
+      "where": "Inselmitte",
+      "x": 0,
+      "z": 0,
+      "what": "Der verschneite Berg in der Mitte; ohne Winterkleidung und Kletteraxt quält man sich drumherum.",
+      "deVerified": false
+    },
+    {
+      "de": "Großer See",
+      "en": "Large Lake",
+      "where": "Östliche Inselhälfte",
+      "x": 20,
+      "z": 6,
+      "what": "Der größte See der Insel; an seinem Ostufer liegt ein wichtiger Bunker.",
+      "deVerified": false
+    },
+    {
+      "de": "Golfplatz",
+      "en": "Golf Course",
+      "where": "Nordosten",
+      "x": 25,
+      "z": -25,
+      "what": "Ein gepflegter Golfplatz des Milliardärs mitten in der Wildnis, mit Golfwagen.",
+      "deVerified": false
+    },
+    {
+      "de": "Wartungsbunker C",
+      "en": "Maintenance Bunker C",
+      "where": "Nordosten, am Golfplatz",
+      "x": 28,
+      "z": -27,
+      "what": "Unter dem Golfplatz vergraben, mit der Schaufel freizulegen; drinnen liegt der Revolver.",
+      "deVerified": false
+    },
+    {
+      "de": "Wartungsbunker A",
+      "en": "Maintenance Bunker A",
+      "where": "Nordwesten, nahe Fluss und Weststrand",
+      "x": -28,
+      "z": -22,
+      "what": "Ausgrabungsstelle mit Feuerwehraxt und Wartungskarte.",
+      "deVerified": false
+    },
+    {
+      "de": "Wartungsbunker B",
+      "en": "Maintenance Bunker B",
+      "where": "Südwesten",
+      "x": -24,
+      "z": 24,
+      "what": "Geflutete Anlage nahe einem Wanderweg, in der der Compoundbogen wartet.",
+      "deVerified": false
+    },
+    {
+      "de": "Gastronomiebunker",
+      "en": "Food and Dining Bunker",
+      "where": "Nordwesten, hinter einer Höhlenluke",
+      "x": -20,
+      "z": -30,
+      "what": "Verlassene Küchen und Speisesäle; hier findet man Armbrust und VIP-Karte.",
+      "deVerified": false
+    },
+    {
+      "de": "Unterhaltungsbunker",
+      "en": "Entertainment Bunker",
+      "where": "Westen, in einer Höhle unweit der Küste",
+      "x": -34,
+      "z": -6,
+      "what": "Durch einen eingestürzten Versorgungsgang in einer Höhle zu erreichen, zwischen Schneebergen und Meer.",
+      "deVerified": false
+    },
+    {
+      "de": "Wohnbunker",
+      "en": "Residential Bunker",
+      "where": "Osten, Ostufer des großen Sees",
+      "x": 26,
+      "z": 4,
+      "what": "Wohnanlage unter der Erde mit Katana und Golfputter; braucht die Gästekarte.",
+      "deVerified": false
+    },
+    {
+      "de": "Luxusbunker",
+      "en": "Luxury Bunker",
+      "where": "Ostküste, nördlich am Strand",
+      "x": 40,
+      "z": -6,
+      "what": "Der edle Bunker am Strand, der erst nach dem Wohnbunker aufgeht und die Geschichte zu Ende bringt.",
+      "deVerified": false
+    },
+    {
+      "de": "Eislager",
+      "en": "Ice Camp",
+      "where": "Südwestliche Berge",
+      "x": -12,
+      "z": 12,
+      "what": "Lager im Schnee mit dem einzigen 3D-Drucker unter freiem Himmel.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Eine große, ringsum vom Meer umgebene Insel mit Stränden und Felsküsten. In der Mitte erhebt sich ein hohes schneebedecktes Bergmassiv, das Ost und West trennt. Darum liegen dichte Nadel- und Mischwälder mit Flüssen und Höhleneingängen. Im Osten liegt der größte See, im Nordosten der Golfplatz, im Westen und Nordwesten liegen Flüsse, Strände und Bunker.",
+  "icons": [
+    "Kelvin, der taubstumme Begleiter mit Notizblock",
+    "Virginia mit drei Armen und drei Beinen",
+    "Kannibalen und Mutanten",
+    "Schneegipfel",
+    "Golfwagen",
+    "Bunkerluken",
+    "Jahreszeiten: grüner Wald und Winterweiß"
+  ],
+  "facts": [
+    "Das Spiel erschien am 23. Februar 2023 im Early Access und erreichte ein Jahr später, im Februar 2024, Version 1.0.",
+    "Du wirst an einem von drei festgelegten Startpunkten abgesetzt, welcher es wird, ist Zufall.",
+    "Auf der Insel stehen 3D-Drucker, fast alle davon in Bunkern."
+  ],
+  "sources": [
+    "https://sonsoftheforest.fandom.com/wiki/Locations",
+    "https://www.4netplayers.com/en/blog/sons-of-the-forest/bunker-order-loot-keycards/",
+    "https://guided.news/en/special/sons-of-the-forest-map-complete-full/",
+    "https://steamdb.info/app/1326470/graphs",
+    "https://legacy.prod.metacritic.com/game/pc/sons-of-the-forest",
+    "https://techraptor.net/gaming/guides/sons-of-forest-map-and-locations-guide"
+  ]
+}

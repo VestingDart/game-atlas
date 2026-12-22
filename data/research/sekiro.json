@@ -1,0 +1,138 @@
+{
+  "id": "sekiro",
+  "title": "Sekiro: Shadows Die Twice",
+  "shortTitle": "Sekiro",
+  "steam": {
+    "appIds": [
+      814380
+    ],
+    "note": null,
+    "verified": true
+  },
+  "developer": "FromSoftware",
+  "publisher": "Activision (Japan: FromSoftware)",
+  "released": "2019-03-22",
+  "releasedOnSteam": "2019-03-22",
+  "genreDe": "Action-Adventure",
+  "settingDe": "Die fiktive Provinz Ashina am Ende der Sengoku-Zeit",
+  "hours": {
+    "main": 29,
+    "mainPlus": 40,
+    "all": 71,
+    "source": "HowLongToBeat-Spiegelseite, nicht direkt geprüft"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belegte Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 88,
+    "platform": "PC"
+  },
+  "steamAchievements": 34,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Maroder Tempel",
+      "en": "Dilapidated Temple",
+      "where": "zentraler Stützpunkt, unterhalb der Burg",
+      "x": -8,
+      "z": 18,
+      "what": "Die Basis mit dem Bildhauer und Emma; hier übt man an Hanbei, der nicht sterben kann."
+    },
+    {
+      "de": "Ashina-Umland",
+      "en": "Ashina Outskirts",
+      "where": "Süden, Zugang zur Burg",
+      "x": -2,
+      "z": 28,
+      "what": "Schluchten und Wehrmauern; hier wartet Gyoubu zu Pferd."
+    },
+    {
+      "de": "Hirata-Anwesen",
+      "en": "Hirata Estate",
+      "where": "nur als Erinnerung, abseits im Südwesten",
+      "x": -34,
+      "z": 34,
+      "what": "Brennendes Anwesen aus der Nacht vor drei Jahren, mit Lady Butterfly am Ende."
+    },
+    {
+      "de": "Ashina-Burg",
+      "en": "Ashina Castle",
+      "where": "Mitte",
+      "x": 0,
+      "z": 0,
+      "what": "Mehrstöckige Burg mit Dächern zum Klettern; oben kämpft man gegen Genichiro."
+    },
+    {
+      "de": "Ashina-Talsperre",
+      "en": "Ashina Reservoir",
+      "where": "Beginn des Spiels, bei der Burg",
+      "x": 10,
+      "z": 10,
+      "what": "Schilffeld und Wasserbecken, wo die Geschichte anfängt und endet."
+    },
+    {
+      "de": "Senpo-Tempel",
+      "en": "Senpou Temple, Mt. Kongo",
+      "where": "Berg im Osten",
+      "x": 32,
+      "z": -8,
+      "what": "Bergtempel mit Mönchen, Affenrätsel und dem Göttlichen Kind."
+    },
+    {
+      "de": "Versunkenes Tal",
+      "en": "Sunken Valley",
+      "where": "hinter der Burg im Westen",
+      "x": -28,
+      "z": -14,
+      "what": "Steilwände, Schützen und die Riesenschlange."
+    },
+    {
+      "de": "Tiefen von Ashina",
+      "en": "Ashina Depths",
+      "where": "unter dem Tal",
+      "x": -36,
+      "z": -26,
+      "what": "Giftsumpf und Nebelwald am tiefsten Punkt."
+    },
+    {
+      "de": "Dorf Mibu",
+      "en": "Mibu Village",
+      "where": "in den Tiefen, Nordwesten",
+      "x": -24,
+      "z": -36,
+      "what": "Verfluchtes Dorf an einer Wassermühle, dessen Bewohner nicht mehr ganz leben."
+    },
+    {
+      "de": "Palast der Urquelle",
+      "en": "Fountainhead Palace",
+      "where": "Göttliches Reich, hoch im Norden",
+      "x": 4,
+      "z": -42,
+      "what": "Traumhafter Palast auf dem Wasser mit Kirschbäumen und dem Göttlichen Drachen."
+    }
+  ],
+  "geography": "Gebirgige Provinz um eine zentrale Burg auf einem Felsen. Südlich die Außenbezirke mit Schluchten und Mauern, östlich der hohe Kongo-Berg mit Tempeln, westlich und nördlich ein tief eingeschnittenes Tal, das in Sümpfe und das Dorf Mibu abfällt. Ganz oben bzw. jenseits liegt der Palast an der Urquelle mit Seen. Positionen sind Schätzungen.",
+  "icons": [
+    "Shinobi-Armprothese mit Greifhaken",
+    "Pagodenburg im Herbst- und Schneelicht",
+    "Riesige weiße Schlange",
+    "Göttlicher Drache mit Sturmschwert",
+    "Schilffeld im Mondlicht",
+    "Buddha-Figuren als Rastpunkte"
+  ],
+  "facts": [
+    "Sekiro war anfangs als Teil der Tenchu-Reihe im Gespräch.",
+    "Ashina ist der Name eines echten japanischen Clans, Isshin Ashina dagegen ist erfunden."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice",
+    "https://www.tweaktown.com/news/62982/sekiro-shadows-die-twice-started-tenchu-game/index.html",
+    "https://steamcommunity.com/app/814380/discussions/0/2965020518362382936/",
+    "https://www.gamerguides.com/sekiro-shadows-die-twice/steam-achievements/overview",
+    "https://howlongto.gametimes.workers.dev/games/sekiro-shadows-die-twice/",
+    "https://www.pcgames.de/Sekiro-Shadows-Die-Twice-Spiel-61746/Tipps/komplettloesung-walkthrough-1278027/3/"
+  ]
+}

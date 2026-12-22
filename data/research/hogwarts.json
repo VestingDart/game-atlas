@@ -1,0 +1,147 @@
+{
+  "id": "hogwarts",
+  "title": "Hogwarts Legacy",
+  "shortTitle": "Hogwarts Legacy",
+  "steam": {
+    "appIds": [
+      990080
+    ],
+    "note": "eine ID für alle Editionen",
+    "verified": true
+  },
+  "developer": "Avalanche Software",
+  "publisher": "Warner Bros. Games (Portkey Games)",
+  "released": "2023-02-10",
+  "releasedOnSteam": "2023-02-10",
+  "genreDe": "Open-World-Rollenspiel",
+  "settingDe": "Schottisches Hochland um Hogwarts, Ende des 19. Jahrhunderts",
+  "hours": {
+    "main": 25,
+    "mainPlus": null,
+    "all": null,
+    "source": "HowLongToBeat laut Sekundärquellen (nur Hauptgeschichte)"
+  },
+  "worldKm2": {
+    "value": 7.65,
+    "note": "Fan-Messung von PowerPyx, ohne Innenräume",
+    "source": "https://www.powerpyx.com/hogwarts-legacy-full-world-map-revealed/"
+  },
+  "metacritic": {
+    "score": 84,
+    "platform": "Plattform in der Quelle nicht genannt"
+  },
+  "steamAchievements": 45,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Schloss Hogwarts",
+      "en": "Hogwarts Castle",
+      "where": "etwa Kartenmitte, am Schwarzen See",
+      "x": 0,
+      "z": -2,
+      "what": "Große Halle, wandernde Treppen und Geheimgänge; man verläuft sich freiwillig."
+    },
+    {
+      "de": "Raum der Wünsche",
+      "en": "Room of Requirement",
+      "where": "im Schloss",
+      "x": 1,
+      "z": -4,
+      "what": "Dein eigener Raum zum Einrichten, Brauen und mit den Vivarien für deine Tierwesen."
+    },
+    {
+      "de": "Hogsmeade",
+      "en": "Hogsmeade",
+      "where": "nördlich vom Schloss",
+      "x": -3,
+      "z": -12,
+      "what": "Verschneit-schiefes Dorf mit Ollivanders, den Drei Besen und deinem eigenen Laden."
+    },
+    {
+      "de": "Verbotener Wald",
+      "en": "Forbidden Forest",
+      "where": "nördlich und östlich vom Schloss",
+      "x": 10,
+      "z": -16,
+      "what": "Dunkler Wald mit Acromantulas, Thestralen, Hippogreifen und Zentauren."
+    },
+    {
+      "de": "Feldcroft",
+      "en": "Feldcroft",
+      "where": "südlich vom Schloss",
+      "x": -4,
+      "z": 18,
+      "what": "Sebastians Heimatdorf zwischen Feldern und Burgruine, um das sich die dunkle Nebengeschichte dreht."
+    },
+    {
+      "de": "North Ford Bog",
+      "en": "North Ford Bog",
+      "where": "ganz im Norden der Karte",
+      "x": -2,
+      "z": -38,
+      "what": "Nebliges Moor am Nordrand mit Ruinen und Lagern von Wilderern.",
+      "deVerified": false
+    },
+    {
+      "de": "Poidsear Coast",
+      "en": "Poidsear Coast",
+      "where": "Südwesten, an der Küste",
+      "x": -30,
+      "z": 28,
+      "what": "Zerklüftete Küste mit kleinen Fischerweilern, am schönsten vom Besen aus.",
+      "deVerified": false
+    },
+    {
+      "de": "Marunweem Lake",
+      "en": "Marunweem Lake",
+      "where": "Süden der Karte",
+      "x": -6,
+      "z": 34,
+      "what": "Weiter See im Südteil mit Dörfern am Ufer.",
+      "deVerified": false
+    },
+    {
+      "de": "Manor Cape",
+      "en": "Manor Cape",
+      "where": "Süden, Landzunge an der Küste",
+      "x": 6,
+      "z": 40,
+      "what": "Abgelegenes Kap mit zähen Gegnern für später im Spiel.",
+      "deVerified": false
+    },
+    {
+      "de": "Clagmar Coast",
+      "en": "Clagmar Coast",
+      "where": "äußerster Süden",
+      "x": -8,
+      "z": 46,
+      "what": "Raue Südküste mit Klippen und hochstufigen Feinden.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Hochland, in eine größere Nordhälfte und eine schmalere Südhälfte geteilt. Das Schloss steht auf Felsen am Schwarzen See, Hogsmeade liegt nördlich davon, der Verbotene Wald schließt sich an. Berge und enge Täler trennen die Regionen, ganz im Norden liegt Moorland. Südlich folgen offene Täler mit Weilern, Seen und schließlich eine felsige Meeresküste.",
+  "icons": [
+    "Silhouette von Schloss Hogwarts mit vielen Türmen",
+    "Besenflug über den Schwarzen See",
+    "Hippogreif",
+    "Zauberstabblitze in Rot, Gelb, Violett",
+    "Merlin-Steinkreise",
+    "warmes Kerzenlicht und Herbstfarben"
+  ],
+  "facts": [
+    "Bis Ende 2025 wurden mehr als 40 Millionen Exemplare verkauft.",
+    "In den ersten zwei Wochen verkaufte sich das Spiel über 12 Millionen Mal und setzte 850 Millionen Dollar um.",
+    "Es ist das erste Spiel von Avalanche Software ohne Verbindung zu Disney seit der Übernahme durch Warner Bros. im Jahr 2017.",
+    "Nur rund ein Viertel der Steam-Spieler hatte laut einer Auswertung die Errungenschaft für das Ende der Geschichte."
+  ],
+  "sources": [
+    "https://steamcommunity.com/stats/990080/achievements",
+    "https://www.gematsu.com/2025/12/hogwarts-legacy-sales-top-40-million",
+    "https://www.gamespress.com/HOGWARTS-LEGACY-IS-BIGGEST-GLOBAL-LAUNCH-EVER-FOR-WARNER-BROS-GAMES",
+    "https://www.powerpyx.com/hogwarts-legacy-full-world-map-revealed/",
+    "https://www.theloadout.com/hogwarts-legacy/map",
+    "https://www.denofgeek.com/games/hogwarts-legacy-stats-reveal-surprising-story-completion-rate/",
+    "https://screenrant.com/hogwarts-legacy-how-long-to-beat/",
+    "https://www.gamepro.de/artikel/hogwarts-legacy-karte,3389710.html"
+  ]
+}

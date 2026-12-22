@@ -1,0 +1,145 @@
+{
+  "id": "jedisurvivor",
+  "title": "Star Wars Jedi: Survivor",
+  "shortTitle": "Jedi: Survivor",
+  "steam": {
+    "appIds": [
+      1774580
+    ],
+    "note": "eine ID",
+    "verified": true
+  },
+  "developer": "Respawn Entertainment",
+  "publisher": "Electronic Arts",
+  "released": "2023-04-28",
+  "releasedOnSteam": "2023-04-28",
+  "genreDe": "Action-Adventure",
+  "settingDe": "Fünf Jahre nach Fallen Order, Außenrand der Galaxis",
+  "hours": {
+    "main": 18,
+    "mainPlus": null,
+    "all": 45,
+    "source": "Hauptgeschichte: HowLongToBeat laut Sportskeeda; Komplettierung: VideoGamer (40 bis 50)"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 81,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Außenposten",
+      "en": "Rambler’s Reach",
+      "where": "Zentrum des erkundbaren Gebiets",
+      "x": 0,
+      "z": 10,
+      "what": "Staubiges Westernstädtchen, das als Basis dient und nach und nach Bewohner bekommt.",
+      "map": "Koboh"
+    },
+    {
+      "de": "Pyloon’s Saloon",
+      "en": "Pyloon’s Saloon",
+      "where": "im Außenposten",
+      "x": 1,
+      "z": 11,
+      "what": "Greez’ Kneipe mit Dachgarten, Aquarium und Musik; darunter liegt ein Schmugglertunnel.",
+      "map": "Koboh"
+    },
+    {
+      "de": "Derelict Dam",
+      "en": "Derelict Dam",
+      "where": "nordöstlich des Außenpostens",
+      "x": 20,
+      "z": -10,
+      "what": "Alter Staudamm, an dem sich Banditen und Droiden eingenistet haben.",
+      "map": "Koboh",
+      "deVerified": false
+    },
+    {
+      "de": "Forest Array",
+      "en": "Forest Array",
+      "where": "Nordwesten",
+      "x": -22,
+      "z": -18,
+      "what": "Waldgebiet mit einer Anlage der Hohen Republik auf der Suche nach dem Weg durch den Abgrund.",
+      "map": "Koboh",
+      "deVerified": false
+    },
+    {
+      "de": "Coruscant",
+      "en": "Coruscant",
+      "where": "Startgebiet",
+      "x": 0,
+      "z": 0,
+      "what": "Neonregen, Dächer und Imperiale: Der Auftakt endet in einer Flucht quer durch die Unterstadt.",
+      "map": "Coruscant",
+      "deVerified": false
+    },
+    {
+      "de": "Jedha",
+      "en": "Jedha",
+      "where": "Wüste von Jedha",
+      "x": 0,
+      "z": 0,
+      "what": "Wüstenmond mit Sandstürmen, Jedi-Ruinen und dem Versteck, in dem Cere arbeitet.",
+      "map": "Jedha",
+      "deVerified": false
+    },
+    {
+      "de": "Zerstörter Mond",
+      "en": "Shattered Moon",
+      "where": "Trümmermond im Orbit von Koboh",
+      "x": 0,
+      "z": 0,
+      "what": "Zerbrochener Mond mit einer Fabrik und viel Kletterei bei wenig Schwerkraft.",
+      "map": "Zerstörter Mond"
+    },
+    {
+      "de": "Basis des ISB",
+      "en": "ISB Base",
+      "where": "Asteroid Nova Garon",
+      "x": 0,
+      "z": 0,
+      "what": "Imperiale Geheimdienststation in einem Asteroiden voller Kristalle.",
+      "map": "Nova Garon",
+      "deVerified": false
+    },
+    {
+      "de": "Tanalorr",
+      "en": "Tanalorr",
+      "where": "hinter der Anomalie des Abgrunds",
+      "x": 0,
+      "z": 0,
+      "what": "Die verborgene Welt, um die sich alles dreht: ruhig, grün und das Ziel der Reise.",
+      "map": "Tanalorr"
+    }
+  ],
+  "geography": "Mehrere getrennte Welten. Koboh ist die große Hauptkarte: rötlich-braune Canyons, Wiesen und Wälder, der Außenposten in der Mitte, Sümpfe und verfallene Anlagen der Hohen Republik ringsum, darüber am Himmel der zerstörte Mond. Jedha ist Sandwüste mit Felsentürmen. Coruscant ist eine endlose Stadt. Nova Garon ist ein kristalliner Asteroid, Tanalorr eine grüne Insel im Nebel.",
+  "icons": [
+    "Lichtschwert mit Parierstange",
+    "BD-1",
+    "Reittiere wie Nekko und fliegender Relter",
+    "Saloon mit Neonschild",
+    "zerbrochener Mond am Himmel",
+    "Prüfkammern der Jedi in Weiß und Gold"
+  ],
+  "facts": [
+    "Die PC-Fassung startete mit so großen Leistungsproblemen, dass der Nutzerwert auf Metacritic zeitweise bei 1,4 lag.",
+    "Von den zwölf Fischen für das Aquarium im Saloon findet man zehn auf Koboh und zwei auf dem Wüstenplaneten Jedha."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/1774580",
+    "https://primagames.com/news/star-wars-jedi-survivor-metacritic-score-revealed",
+    "https://www.sportskeeda.com/esports/how-many-hours-is-jedi-survivor",
+    "https://www.videogamer.com/?p=318750",
+    "https://tech4gamers.com/star-wars-jedi-survivor-another-review-bomb",
+    "https://www.theloadout.com/star-wars-jedi-survivor/planets",
+    "https://www.gameswelt.de/star-wars-jedi-survivor/komplettloesung/komplettloesung-guide-fuer-alle-hauptmissionen-loesungen-fuer-alle-jedi-kammern-orte-aller-machtrisse-legendaere-gegner-fische-320070"
+  ]
+}

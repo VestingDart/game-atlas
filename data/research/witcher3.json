@@ -1,0 +1,153 @@
+{
+  "id": "witcher3",
+  "title": "The Witcher 3: Wild Hunt",
+  "shortTitle": "The Witcher 3",
+  "steam": {
+    "appIds": [
+      292030
+    ],
+    "note": "Grundspiel; die Erweiterungen Hearts of Stone und Blood and Wine sind DLCs",
+    "verified": true
+  },
+  "developer": "CD Projekt Red",
+  "publisher": "CD Projekt",
+  "released": "2015-05-19",
+  "releasedOnSteam": "2015-05-19",
+  "genreDe": "Open-World-Rollenspiel",
+  "settingDe": "Die Nördlichen Königreiche während des Krieges gegen Nilfgaard",
+  "hours": {
+    "main": 52,
+    "mainPlus": null,
+    "all": null,
+    "source": "HowLongToBeat laut Sekundärquellen (nur Hauptgeschichte belegt)"
+  },
+  "worldKm2": {
+    "value": 142,
+    "note": "alle Gebiete inklusive Toussaint und Meer; Fan- und Folienangaben schwanken (139 bis 142)",
+    "source": "https://screenrant.com/witcher-3-map-size-comparison-skyrim-gta-botw/"
+  },
+  "metacritic": {
+    "score": 92,
+    "platform": "PC"
+  },
+  "steamAchievements": 78,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Weißgarten",
+      "en": "White Orchard",
+      "where": "Dorf und Wirtshaus in der Mitte des Startgebiets",
+      "x": 0,
+      "z": 5,
+      "what": "Das Startgebiet: blühende Obstgärten, ein Greif und die erste Runde Gwint.",
+      "map": "Weißgarten"
+    },
+    {
+      "de": "Novigrad",
+      "en": "Novigrad",
+      "where": "Norden der Festlandkarte, an der Mündung des Pontar ins Meer",
+      "x": -8,
+      "z": -34,
+      "what": "Größte Stadt im Spiel: Hafen, Gassen, Hexenjäger und Rittersporns Freunde.",
+      "map": "Velen & Novigrad"
+    },
+    {
+      "de": "Oxenfurt",
+      "en": "Oxenfurt",
+      "where": "südöstlich von Novigrad, auf einer Insel im Pontar",
+      "x": 6,
+      "z": -10,
+      "what": "Universitätsstadt mit roten Dächern, Schauplatz von Hearts of Stone.",
+      "map": "Velen & Novigrad"
+    },
+    {
+      "de": "Krähenfels",
+      "en": "Crow's Perch",
+      "where": "Mittelteil von Velen, auf einer Insel im Wasser",
+      "x": 12,
+      "z": 4,
+      "what": "Holzfestung des Blutigen Barons, dessen Familiengeschichte keiner vergisst.",
+      "map": "Velen & Novigrad"
+    },
+    {
+      "de": "Buckelsumpf",
+      "en": "Crookback Bog",
+      "where": "Süden von Velen",
+      "x": 2,
+      "z": 24,
+      "what": "Moor der drei Muhmen: Pfefferkuchenspur, Waisenkinder und sehr ungute Abmachungen.",
+      "map": "Velen & Novigrad"
+    },
+    {
+      "de": "Kaer Trolde",
+      "en": "Kaer Trolde",
+      "where": "Ard Skellig, nördlich der Inselmitte",
+      "x": -5,
+      "z": -8,
+      "what": "Festung des Clans an Craite hoch über dem Fjord, erreichbar über eine Steinbrücke.",
+      "map": "Skellige"
+    },
+    {
+      "de": "Ard Skellig",
+      "en": "Ard Skellig",
+      "where": "große Hauptinsel in der Mitte des Archipels",
+      "x": 0,
+      "z": 4,
+      "what": "Fjorde, Kiefern, Schnee und Langboote; dazu Fragezeichen auf See, die ihren Ruf weghaben.",
+      "map": "Skellige"
+    },
+    {
+      "de": "Kaer Morhen",
+      "en": "Kaer Morhen",
+      "where": "Bergfestung in einem Tal in Kaedwen, eigene Karte",
+      "x": 5,
+      "z": -12,
+      "what": "Die halb verfallene Hexerschule, in der die große Schlacht gegen die Wilde Jagd stattfindet.",
+      "map": "Kaer Morhen"
+    },
+    {
+      "de": "Beauclair",
+      "en": "Beauclair",
+      "where": "Zentrum von Toussaint",
+      "x": 0,
+      "z": -2,
+      "what": "Märchenhauptstadt mit hellem Herzogspalast, der über bunten Dächern thront.",
+      "map": "Toussaint"
+    },
+    {
+      "de": "Corvo Bianco",
+      "en": "Corvo Bianco",
+      "where": "südwestlich von Beauclair",
+      "x": -10,
+      "z": 10,
+      "what": "Geralts eigenes Weingut, das man ausbauen und einrichten kann.",
+      "map": "Toussaint"
+    }
+  ],
+  "geography": "Mehrere getrennte Karten. Velen und Novigrad: flaches, sumpfiges Kriegsland, im Norden der breite Pontar mit Novigrad an der Westküste und Oxenfurt flussaufwärts, im Süden Moor und dichter Wald. Skellige: Inselgruppe im Meer mit der bergigen Hauptinsel Ard Skellig, steilen Fjorden und kleineren Inseln rundherum. Weißgarten: kleines hügeliges Tal mit Dorf, Fluss und Obstgärten. Kaer Morhen: enges Gebirgstal mit See. Toussaint: sonnige Weinberge und Hügel um Beauclair, von hohen Bergen eingefasst.",
+  "icons": [
+    "Wolfsmedaillon",
+    "zwei Schwerter auf dem Rücken",
+    "Pferd Plötze",
+    "Greif",
+    "Gehängtenbaum im Sumpf",
+    "Langboote vor Fjorden",
+    "orange Abendsonne mit windgepeitschten Bäumen"
+  ],
+  "facts": [
+    "CD Projekt meldete mehr als 60 Millionen verkaufte Exemplare des Spiels.",
+    "In den ersten sechs Wochen nach Erscheinen wurden bereits sechs Millionen Kopien verkauft.",
+    "Die 78 Steam-Errungenschaften verteilen sich auf 52 im Grundspiel und je 13 in den beiden Erweiterungen."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/292030/The_Witcher_3/",
+    "https://www.exophase.com/steam/game/id/292030",
+    "https://gamescrobbler.com/fr/games/the-witcher-3-wild-hunt",
+    "https://screenrant.com/witcher-3-how-long-beat-all-dlc/",
+    "https://screenrant.com/witcher-3-map-size-comparison-skyrim-gta-botw/",
+    "https://www.windowscentral.com/gaming/the-witcher-3-wild-hunt-60-million-copies-sold",
+    "https://www.pcgamer.com/au/the-witcher-3-wild-hunt-sold-six-million-copies-in-six-weeks",
+    "https://www.gamepro.de/artikel/the-witcher-3-buckelsumpf,3388297.html",
+    "https://www.pcgames.de/The-Witcher-3-Spiel-38488/Specials/Reisefuehrer-mit-PC-Screenshots-1158727/"
+  ]
+}

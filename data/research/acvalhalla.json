@@ -1,0 +1,177 @@
+{
+  "id": "acvalhalla",
+  "title": "Assassin's Creed Valhalla",
+  "shortTitle": "Valhalla",
+  "steam": {
+    "appIds": [
+      2208920
+    ],
+    "note": "2208920 = Assassin's Creed Valhalla (Steam seit Dezember 2022)",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2020-11-10",
+  "releasedOnSteam": "2022-12-06",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Norwegen und England, ab 873 n. Chr.",
+  "hours": {
+    "main": 61,
+    "mainPlus": 100,
+    "all": 153,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 142,
+    "note": "inklusive Meer; England Landfläche etwa 94 km² (Fan-Messung)",
+    "source": "https://www.gamespace.com/all-articles/news/ac-odyssey-size-comparison/"
+  },
+  "metacritic": {
+    "score": 82,
+    "platform": "PC"
+  },
+  "steamAchievements": 92,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Ravensthorpe",
+      "en": "Ravensthorpe",
+      "where": "Mitte Englands, am Fluss in Mercien",
+      "x": -2,
+      "z": 2,
+      "lat": 52.37,
+      "lon": -1.05,
+      "what": "Deine Siedlung mit Langhaus, die mit jedem Raubzug wächst.",
+      "map": "England",
+      "deVerified": false
+    },
+    {
+      "de": "Lunden",
+      "en": "Lunden",
+      "where": "Südosten, an der Themse",
+      "x": 18,
+      "z": 22,
+      "lat": 51.507,
+      "lon": -0.128,
+      "what": "London zwischen römischen Ruinen und Holzbauten.",
+      "map": "England",
+      "deVerified": false
+    },
+    {
+      "de": "Jorvik",
+      "en": "Jorvik",
+      "where": "Norden",
+      "x": 4,
+      "z": -22,
+      "lat": 53.959,
+      "lon": -1.082,
+      "what": "York als enge Wikingerstadt mit römischen Mauern.",
+      "map": "England"
+    },
+    {
+      "de": "Wincestre",
+      "en": "Wincestre",
+      "where": "Süden, in Wessex",
+      "x": -4,
+      "z": 30,
+      "lat": 51.063,
+      "lon": -1.308,
+      "what": "Hauptstadt von König Alfred.",
+      "map": "England",
+      "deVerified": false
+    },
+    {
+      "de": "Stonehenge",
+      "en": "Stonehenge",
+      "where": "Südwesten, in der Salisbury-Ebene",
+      "x": -12,
+      "z": 30,
+      "lat": 51.1789,
+      "lon": -1.8262,
+      "what": "Der Steinkreis mitten im Grünen.",
+      "map": "England"
+    },
+    {
+      "de": "Hadrianswall",
+      "en": "Hadrian's Wall",
+      "where": "Ganz im Norden",
+      "x": -4,
+      "z": -42,
+      "lat": 55.01,
+      "lon": -2.33,
+      "what": "Römische Grenzmauer quer durch Northumbrien.",
+      "map": "England"
+    },
+    {
+      "de": "Canterbury",
+      "en": "Canterbury",
+      "where": "Ganz im Südosten",
+      "x": 30,
+      "z": 28,
+      "lat": 51.28,
+      "lon": 1.079,
+      "what": "Bischofsstadt in Kent.",
+      "map": "England",
+      "deVerified": false
+    },
+    {
+      "de": "Rygjafylke",
+      "en": "Rygjafylke",
+      "where": "Südwestnorwegen",
+      "x": -5,
+      "z": 8,
+      "lat": 59.1,
+      "lon": 5.9,
+      "what": "Verschneite Heimat mit Fjorden und Nordlicht.",
+      "map": "Norwegen",
+      "deVerified": false
+    },
+    {
+      "de": "Fornburg",
+      "en": "Fornburg",
+      "where": "In Rygjafylke am Fjord",
+      "x": -2,
+      "z": 12,
+      "lat": 59.0,
+      "lon": 6.1,
+      "what": "Eivors erstes Dorf am Wasser.",
+      "map": "Norwegen",
+      "deVerified": false
+    },
+    {
+      "de": "Asgard",
+      "en": "Asgard",
+      "where": "Mythische Welt, eigene Karte",
+      "x": 0,
+      "z": 0,
+      "lat": null,
+      "lon": null,
+      "what": "Götterwelt mit Regenbogenbrücke, in der Eivor als Havi auftritt.",
+      "map": "Asgard"
+    }
+  ],
+  "geography": "England von Wessex im Süden bis Northumbrien im Norden mit Hadrianswall. Mercien füllt die Mitte mit Flüssen, Wäldern und Feldern, East Anglia im Osten ist flach und sumpfig, die Themse trennt im Südosten Kent und Wessex. Im Westen Bergland an der Grenze zu Wales. Norwegen ist eine eigene Karte mit tiefen Fjorden, Schneebergen und wenig flachem Land.",
+  "icons": [
+    "Drachenboot mit Raubzughorn",
+    "Rabe Synin",
+    "Langhaus",
+    "Nordlicht über Fjorden",
+    "Stonehenge",
+    "Beidhändige Äxte",
+    "Flyting-Wortgefechte"
+  ],
+  "facts": [
+    "Auf Steam erschien das Spiel erst zwei Jahre nach Release, die Errungenschaften folgten 2024.",
+    "Flyting, ein gereimtes Beleidigungsduell, ist ein eigenes Minispiel.",
+    "Laut Ubisoft war der Verkaufsstart der bis dahin beste der Reihe."
+  ],
+  "sources": [
+    "https://steamdb.info/app/2208920",
+    "https://pcgamer.com/games/assassins-creed/ubisofts-grudging-return-to-steam-continues-as-assassins-creed-valhalla-finally-gets-achievements-2-years-after-launch",
+    "https://www.exophase.com/game/assassin-s-creed-valhalla-steam/achievements/zh-CN/",
+    "https://www.gamespace.com/all-articles/news/ac-odyssey-size-comparison/",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Valhalla",
+    "https://delayedrespawnse.com/blog/how-long-does-it-take-to-beat-every-assassins-creed-game/",
+    "https://alviran.net/blog/assassins-creed-games-ranked-2026/"
+  ]
+}

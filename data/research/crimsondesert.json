@@ -1,0 +1,149 @@
+{
+  "id": "crimsondesert",
+  "title": "Crimson Desert",
+  "shortTitle": "Crimson Desert",
+  "steam": {
+    "appIds": [
+      3321460
+    ],
+    "note": null,
+    "verified": true
+  },
+  "developer": "Pearl Abyss",
+  "publisher": "Pearl Abyss",
+  "released": "2026-03-19",
+  "releasedOnSteam": "2026-03-19",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "Der Kontinent Pywel; Söldner Kliff und die Graumähnen",
+  "hours": {
+    "main": 60,
+    "mainPlus": null,
+    "all": 150,
+    "source": "Schätzungen aus Guides (60-80 h Story, 150+ h komplett)"
+  },
+  "worldKm2": {
+    "value": 90,
+    "note": "Fan-Schätzung (ca. 9,5 x 9,5 km); Angaben von 80 bis 110 km², offiziell nichts",
+    "source": "https://thegameswiki.com/crimson-desert/wiki/world-map"
+  },
+  "metacritic": {
+    "score": 78,
+    "platform": "PC"
+  },
+  "steamAchievements": 34,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Hernand",
+      "en": "Hernand",
+      "where": "Westen/Südwesten, Startregion",
+      "x": -24,
+      "z": 10,
+      "what": "Grüne Bergregion mit Flüssen, in der Kliffs Geschichte beginnt.",
+      "deVerified": false
+    },
+    {
+      "de": "Hernand Castle",
+      "en": "Hernand Castle",
+      "where": "in Hernand",
+      "x": -22,
+      "z": 6,
+      "what": "Burg der Region, die man nicht einfach betreten darf.",
+      "deVerified": false
+    },
+    {
+      "de": "Howling Hill",
+      "en": "Howling Hill",
+      "where": "Hügel über Hernand",
+      "x": -28,
+      "z": 14,
+      "what": "Lager der Graumähnen, das man nach und nach ausbaut.",
+      "deVerified": false
+    },
+    {
+      "de": "Calphade",
+      "en": "Calphade",
+      "where": "Teil von Hernand",
+      "x": -34,
+      "z": 0,
+      "what": "Gegend in Hernand mit eigenem Schnellreisepunkt und Holzfällerlager.",
+      "deVerified": false
+    },
+    {
+      "de": "Pailune",
+      "en": "Pailune",
+      "where": "Norden",
+      "x": -6,
+      "z": -36,
+      "what": "Verschneites Hochland, die Heimat der Graumähnen.",
+      "deVerified": false
+    },
+    {
+      "de": "Demeniss",
+      "en": "Demeniss",
+      "where": "Zentrum",
+      "x": 2,
+      "z": -4,
+      "what": "Politisches und militärisches Zentrum mit Überresten alter Zivilisationen.",
+      "deVerified": false
+    },
+    {
+      "de": "Delesyia",
+      "en": "Delesyia",
+      "where": "Osten",
+      "x": 30,
+      "z": -2,
+      "what": "Reiche, technisch fortgeschrittene Region, in der Maschinen herumlaufen.",
+      "deVerified": false
+    },
+    {
+      "de": "Crimson Desert",
+      "en": "Crimson Desert",
+      "where": "Süden",
+      "x": 4,
+      "z": 32,
+      "what": "Rote Sandweite mit Ruinen, in der kein Gesetz gilt.",
+      "deVerified": false
+    },
+    {
+      "de": "Varnia",
+      "en": "Varnia",
+      "where": "in der Wüste",
+      "x": -8,
+      "z": 36,
+      "what": "Siedlung in der Wüstenregion.",
+      "deVerified": false
+    },
+    {
+      "de": "Abyss",
+      "en": "The Abyss",
+      "where": "Himmel über Pywel",
+      "x": 16,
+      "z": -18,
+      "what": "Schwebende Inseln über dem Kontinent mit Rätseln und Schnellreisetoren.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Ein zusammenhängender Kontinent: im Norden das verschneite Gebirgsland Pailune, in der Mitte Demeniss mit Städten und Tempeln, Hernand mit Bergen, Flüssen und Wiesen im Westen (Startgebiet), Delesyia als wohlhabende Küstenregion im Osten, im Süden die rote Wüste. Darüber schweben die Inseln des Abyss. Nord und Süd sind belegt, West/Ost sind geschätzt.",
+  "icons": [
+    "Schwebende Inseln im Himmel",
+    "Kliff mit Schwert und Greifkraft",
+    "Reittiere bis hin zum Drachen",
+    "Rote Dünen mit Ruinen",
+    "Maschinenwesen in Delesyia",
+    "Burgen im grünen Bergland"
+  ],
+  "facts": [
+    "Das Spiel war zuerst als Vorgeschichte zu Black Desert Online gedacht.",
+    "Pearl Abyss baute die eigene BlackSpace-Engine parallel zum Spiel.",
+    "Nach einem Metacritic-Schnitt von 78 brach der Aktienkurs um rund 30 Prozent ein, das Spiel verkaufte sich trotzdem millionenfach."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/3321460",
+    "https://www.gamesradar.com/games/rpg/crimson-deserts-metacritic-score-sinks-pearl-abyss-share-prices-by-30-percent-over-the-cardinal-sin-of-being-perfectly-fine/",
+    "https://wccftech.com/pearl-abyss-blames-pre-launch-builds-crimson-desert-77-metacritic-6-million-sales/",
+    "https://store.epicgames.com/achievements/crimson-desert-6d6135",
+    "https://consolepulse.com/multiplatform/crimson-desert/guides/crimson-desert-locations-guide",
+    "https://store.epicgames.com/news/crimson-desert-interview-will-powers-transcend-genre-boundaries"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "acbrotherhood",
+  "title": "Assassin's Creed Brotherhood",
+  "shortTitle": "Brotherhood",
+  "steam": {
+    "appIds": [
+      48190
+    ],
+    "note": "48190 = Assassin's Creed Brotherhood",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2010-11-16",
+  "releasedOnSteam": "2011-03-22",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "Rom unter den Borgia, 1499–1507",
+  "hours": {
+    "main": 15,
+    "mainPlus": null,
+    "all": 42,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 1.41,
+    "note": "Stadtgebiet Rom, Fan-Messung",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 88,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Kolosseum",
+      "en": "Colosseum",
+      "where": "Südöstlich der Mitte",
+      "x": 12,
+      "z": 12,
+      "lat": 41.8902,
+      "lon": 12.4922,
+      "what": "Ruine mit Hauptquartier der Borgia-Verbündeten und guter Aussicht."
+    },
+    {
+      "de": "Pantheon",
+      "en": "Pantheon",
+      "where": "Zentrum",
+      "x": -4,
+      "z": -2,
+      "lat": 41.8986,
+      "lon": 12.4769,
+      "what": "Der Kuppelbau mit dem Loch im Dach, mitten im engen Centro."
+    },
+    {
+      "de": "Engelsburg",
+      "en": "Castel Sant'Angelo",
+      "where": "Am Tiber, nordwestlich der Mitte",
+      "x": -20,
+      "z": -9,
+      "lat": 41.9031,
+      "lon": 12.4663,
+      "what": "Cesares Festung. Hier befreit man Caterina Sforza."
+    },
+    {
+      "de": "Vatikan",
+      "en": "Vatican",
+      "where": "Nordwesten, westlich des Tiber",
+      "x": -32,
+      "z": -10,
+      "lat": 41.9022,
+      "lon": 12.4539,
+      "what": "Sitz von Papst Alexander VI., die Baustelle des neuen Petersdoms inklusive."
+    },
+    {
+      "de": "Tiberinsel",
+      "en": "Tiber Island",
+      "where": "Insel im Tiber, südlich der Mitte",
+      "x": -8,
+      "z": 8,
+      "lat": 41.8904,
+      "lon": 12.4776,
+      "what": "Versteck der Bruderschaft, von dem aus man Rekruten auf Aufträge schickt."
+    },
+    {
+      "de": "Trajansmarkt",
+      "en": "Trajan's Market",
+      "where": "Nördlich des Forum Romanum",
+      "x": 5,
+      "z": 4,
+      "lat": 41.8955,
+      "lon": 12.4862,
+      "what": "Antike Markthallen zwischen den Kaiserforen.",
+      "deVerified": false
+    },
+    {
+      "de": "Circus Maximus",
+      "en": "Circus Maximus",
+      "where": "Südlich der Mitte",
+      "x": 2,
+      "z": 17,
+      "lat": 41.8861,
+      "lon": 12.4853,
+      "what": "Die alte Rennbahn, weite offene Wiese zum Galoppieren."
+    },
+    {
+      "de": "Caracalla-Thermen",
+      "en": "Baths of Caracalla",
+      "where": "Süden",
+      "x": 8,
+      "z": 28,
+      "lat": 41.879,
+      "lon": 12.4924,
+      "what": "Gewaltige Ziegelruinen im grünen Teil der Stadt."
+    },
+    {
+      "de": "Monteriggioni",
+      "en": "Monteriggioni",
+      "where": "Toskana, eigene Karte am Spielanfang",
+      "x": 0,
+      "z": 0,
+      "lat": 43.39,
+      "lon": 11.2233,
+      "what": "Cesare beschießt die Villa mit Kanonen und vertreibt Ezio nach Rom."
+    }
+  ],
+  "geography": "Eine zusammenhängende Karte Roms mit viel Grün. Der Tiber fließt in Schleifen von Norden nach Süden durch den westlichen Teil. Westlich liegt der Vatikan, davor die Engelsburg. Das dicht bebaute Centro liegt in der Mitte, die antiken Ruinen um Forum, Kolosseum und Circus Maximus südöstlich davon. Osten und Süden sind ländliche Campagna mit Aquädukten und Hügeln.",
+  "icons": [
+    "Kolosseum",
+    "Engelsburg mit Engelsfigur",
+    "Aquädukte",
+    "Borgia-Türme, die man anzündet",
+    "Leonardos Panzer",
+    "Armbrust und Fallschirm",
+    "Ockerfarbene Ruinenlandschaft"
+  ],
+  "facts": [
+    "Mit Brotherhood bekam die Reihe erstmals einen Mehrspielermodus.",
+    "Man rekrutiert Bürger zu Assassinen, die man mitten im Kampf per Pfiff herbeirufen kann.",
+    "Cesare Borgia stirbt im Spiel 1507 in Viana in Spanien, wo der historische Borgia tatsächlich fiel."
+  ],
+  "sources": [
+    "https://steamdb.info/app/48190",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://gamerant.com/assassins-creed-games-how-long-beat-hltb-list/",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Brotherhood",
+    "https://www.retbit.com/2026/04/08/seven-of-the-best-assassins-creed-games-based-on-metacritic-scores/"
+  ]
+}

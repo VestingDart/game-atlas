@@ -1,0 +1,161 @@
+{
+  "id": "acodyssey",
+  "title": "Assassin's Creed Odyssey",
+  "shortTitle": "Odyssey",
+  "steam": {
+    "appIds": [
+      812140
+    ],
+    "note": "812140 = Assassin's Creed Odyssey",
+    "verified": true
+  },
+  "developer": "Ubisoft Quebec",
+  "publisher": "Ubisoft",
+  "released": "2018-10-05",
+  "releasedOnSteam": "2018-10-05",
+  "genreDe": "Open-World-Action-Rollenspiel",
+  "settingDe": "Griechenland im Peloponnesischen Krieg, 431 v. Chr.",
+  "hours": {
+    "main": 46,
+    "mainPlus": 86,
+    "all": 146,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 256,
+    "note": "Guinness-Angabe zur begehbaren Fläche inklusive Meer; Land etwa 130 km² (Fan-Messung)",
+    "source": "https://guinnessworldrecords.com/world-records/557771-largest-explorable-landmass-in-an-assassins-creed-videogame"
+  },
+  "metacritic": {
+    "score": 86,
+    "platform": "PC"
+  },
+  "steamAchievements": 93,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Kephallonia",
+      "en": "Kephallonia",
+      "where": "Westen, Insel im Ionischen Meer",
+      "x": -40,
+      "z": 0,
+      "lat": 38.25,
+      "lon": 20.6,
+      "what": "Startinsel mit der riesigen Zeusstatue und Markos' Schulden."
+    },
+    {
+      "de": "Athen",
+      "en": "Athens",
+      "where": "Mitte-Ost, in Attika",
+      "x": 12,
+      "z": 6,
+      "lat": 37.9715,
+      "lon": 23.7257,
+      "what": "Marmorstadt mit der Akropolis; hier triffst du Sokrates und Perikles."
+    },
+    {
+      "de": "Sparta",
+      "en": "Sparta",
+      "where": "Süden der Peloponnes",
+      "x": -6,
+      "z": 22,
+      "lat": 37.075,
+      "lon": 22.43,
+      "what": "Karge Kriegerstadt im Tal unter dem Taygetos."
+    },
+    {
+      "de": "Delphi",
+      "en": "Delphi",
+      "where": "Phokis, nördlich des Golfs",
+      "x": -6,
+      "z": -6,
+      "lat": 38.482,
+      "lon": 22.501,
+      "what": "Orakel des Apollon am Berghang, hier beginnt die Kultistenjagd."
+    },
+    {
+      "de": "Olympia",
+      "en": "Olympia",
+      "where": "Westliche Peloponnes",
+      "x": -20,
+      "z": 12,
+      "lat": 37.638,
+      "lon": 21.63,
+      "what": "Heiligtum mit der goldenen Zeusfigur und den Spielen."
+    },
+    {
+      "de": "Korinth",
+      "en": "Korinth",
+      "where": "Am Isthmus",
+      "x": -2,
+      "z": 6,
+      "lat": 37.906,
+      "lon": 22.879,
+      "what": "Reiche Stadt unter dem steilen Burgberg."
+    },
+    {
+      "de": "Mykonos",
+      "en": "Mykonos",
+      "where": "Kykladen, östlich",
+      "x": 30,
+      "z": 16,
+      "lat": 37.446,
+      "lon": 25.328,
+      "what": "Strandinsel mit Rebellinnen und Hetären."
+    },
+    {
+      "de": "Lesbos",
+      "en": "Lesbos",
+      "where": "Nordosten der Ägäis",
+      "x": 36,
+      "z": -12,
+      "lat": 39.2,
+      "lon": 26.3,
+      "what": "Grüne Insel mit versteinertem Wald, Jagdrevier der Medusa."
+    },
+    {
+      "de": "Messara",
+      "en": "Messara",
+      "where": "Kreta, ganz im Süden",
+      "x": 18,
+      "z": 42,
+      "lat": 35.05,
+      "lon": 24.81,
+      "what": "Kreta mit dem Palast von Knossos in der Nähe und dem Minotaurus-Mythos.",
+      "deVerified": false
+    },
+    {
+      "de": "Berg Taygetos",
+      "en": "Mount Taygetos",
+      "where": "Westlich von Sparta",
+      "x": -9,
+      "z": 23,
+      "lat": 36.955,
+      "lon": 22.35,
+      "what": "Von hier wird das Kind gestoßen, die Szene, die alles auslöst."
+    }
+  ],
+  "geography": "Griechenland als Inselwelt. Im Westen das Ionische Meer mit Kephallonia und Ithaka. Das Festland zieht sich von Makedonien im Norden über Phokis, Böotien und Attika nach Süden; der Golf von Korinth trennt es von der gebirgigen Peloponnes, die nur am Isthmus verbunden ist. Östlich die Ägäis mit Euböa, den Kykladen, Lesbos und Samos, ganz im Süden Kreta. Fast überall steile Küsten und Berge mit Olivenhainen.",
+  "icons": [
+    "Spartanerspeer und Spartaner-Tritt",
+    "Trireme Adrestia",
+    "Adler Ikaros",
+    "Riesige Götterstatuen",
+    "Weißer Marmor und blaues Meer",
+    "Medusa, Minotaurus, Sphinx",
+    "Helme mit Rosshaarbusch"
+  ],
+  "facts": [
+    "Guinness führt Odyssey als Spiel mit der größten begehbaren Fläche der Reihe.",
+    "Man wählt zu Beginn zwischen Alexios und Kassandra; im offiziellen Kanon gilt Kassandra als Hauptfigur.",
+    "Die versteckte Klinge kommt in der Haupthandlung nicht vor, weil das Spiel rund 400 Jahre vor Origins spielt."
+  ],
+  "sources": [
+    "https://steamdb.info/app/812140",
+    "https://guinnessworldrecords.com/world-records/557771-largest-explorable-landmass-in-an-assassins-creed-videogame",
+    "https://www.gamerguides.com/assassins-creed-odyssey/steam-achievements/overview",
+    "https://www.gameswelt.de/assassins-creed-odyssey/komplettloesung/komplettloesung-guide-fuer-alle-quests-kultisten-xenia-karten-atlantis-291262/5",
+    "https://gameinformer.com/2018/10/03/the-stories-behind-assassin-creed-odysseys-mythical-locations",
+    "https://delayedrespawnse.com/blog/how-long-does-it-take-to-beat-every-assassins-creed-game/"
+  ]
+}

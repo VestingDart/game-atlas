@@ -1,0 +1,154 @@
+{
+  "id": "godofwar",
+  "title": "God of War (2018)",
+  "shortTitle": "God of War",
+  "steam": {
+    "appIds": [
+      1593500
+    ],
+    "note": "PC-Version von 2022",
+    "verified": true
+  },
+  "developer": "Santa Monica Studio",
+  "publisher": "PlayStation Studios",
+  "released": "2018-04-20",
+  "releasedOnSteam": "2022-01-14",
+  "genreDe": "Action-Adventure",
+  "settingDe": "Nordische Mythologie, Midgard und angrenzende Reiche während des Fimbulwinters",
+  "hours": {
+    "main": 21,
+    "mainPlus": 33,
+    "all": 52,
+    "source": "HowLongToBeat laut Epicdope"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 93,
+    "platform": "PC"
+  },
+  "steamAchievements": 37,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Haus von Kratos",
+      "en": "Kratos’ House",
+      "where": "Wildwald, südlich des Sees",
+      "x": -10,
+      "z": 38,
+      "what": "Die Blockhütte im Wald, wo alles mit einem gefällten Baum und einem Fremden beginnt.",
+      "map": "Midgard",
+      "deVerified": false
+    },
+    {
+      "de": "Haus der Hexe",
+      "en": "Witch’s Cave",
+      "where": "südöstlich des Sees, im Wald",
+      "x": 20,
+      "z": 28,
+      "what": "Waldhaus unter dem Rücken einer Riesenschildkröte, voller Kräuter.",
+      "map": "Midgard",
+      "deVerified": false
+    },
+    {
+      "de": "See der Neun",
+      "en": "Lake of Nine",
+      "where": "Zentrum von Midgard",
+      "x": 0,
+      "z": 0,
+      "what": "Die Drehscheibe des Spiels: mit dem Boot herumfahren, während der Wasserspiegel nach und nach sinkt.",
+      "map": "Midgard"
+    },
+    {
+      "de": "Tyrs Tempel",
+      "en": "Tyr’s Temple",
+      "where": "Mitte des Sees der Neun",
+      "x": 0,
+      "z": 3,
+      "what": "Brückenrondell mit dem Weltentor, von dem aus man die Reiche bereist.",
+      "map": "Midgard",
+      "deVerified": false
+    },
+    {
+      "de": "Der Berg",
+      "en": "The Mountain",
+      "where": "nördlich des Sees",
+      "x": 0,
+      "z": -38,
+      "what": "Der höchste Gipfel Midgards, auf den die Asche der Mutter soll.",
+      "map": "Midgard"
+    },
+    {
+      "de": "Tempel des Lichts",
+      "en": "Temple of Light",
+      "where": "Mitte von Alfheim",
+      "x": 0,
+      "z": 0,
+      "what": "Leuchtender Turm im Krieg zwischen Licht- und Dunkelelfen; Kratos tritt mitten ins Licht.",
+      "map": "Alfheim",
+      "deVerified": false
+    },
+    {
+      "de": "Brücke der Verdammten",
+      "en": "Bridge of the Damned",
+      "where": "Helheim",
+      "x": 0,
+      "z": 0,
+      "what": "Eisige Totenwelt mit endlosem Zug verlorener Seelen und einem riesigen Vogel über dem Tor.",
+      "map": "Helheim",
+      "deVerified": false
+    },
+    {
+      "de": "Muspelheim",
+      "en": "Muspelheim",
+      "where": "eigenes Reich, Vulkan",
+      "x": 0,
+      "z": 0,
+      "what": "Lavareich mit den Prüfungen am Hang eines Vulkans.",
+      "map": "Muspelheim"
+    },
+    {
+      "de": "Niflheim",
+      "en": "Niflheim",
+      "where": "eigenes Reich, Nebelwelt",
+      "x": 0,
+      "z": 0,
+      "what": "Giftnebel-Labyrinth, aus dem man mit Beute raus sein will, bevor die Zeit abläuft.",
+      "map": "Niflheim"
+    },
+    {
+      "de": "Jötunheim",
+      "en": "Jötunheim",
+      "where": "eigenes Reich, Ziel der Reise",
+      "x": 0,
+      "z": 0,
+      "what": "Das Land der Riesen mit dem versteinerten Riesenfinger als Gipfel und dem Ende der Reise.",
+      "map": "Jötunheim"
+    }
+  ],
+  "geography": "Midgard ist um den großen, runden See der Neun gebaut, in dessen Mitte Tyrs Tempel auf Brücken steht und an dessen Rand sich die Weltenschlange windet. Ringsum steile Felsküsten mit Buchten, Ruinen und Zwergenschmieden. Im Süden dunkler, verschneiter Kiefernwald, im Norden erhebt sich der Berg weit über alles andere. Die anderen Reiche sind eigene, getrennte Karten und werden über das Weltentor erreicht.",
+  "icons": [
+    "Leviathan-Axt mit Frost",
+    "Weltenschlange im See",
+    "Kratos mit rotem Zeichen und Sohn mit Bogen",
+    "sprechender Kopf Mímir am Gürtel",
+    "rundes Weltentor mit Brücke",
+    "goldene Nornentruhen",
+    "kaltes Blau gegen Glutrot der Chaosklingen"
+  ],
+  "facts": [
+    "God of War umfasst nur sechs der neun nordischen Reiche als Reiseziele; Asgard, Vanaheim und Svartalfheim fehlen.",
+    "Die PC-Version erreichte zum Start in der Spitze über 73.000 gleichzeitige Spieler auf Steam."
+  ],
+  "sources": [
+    "https://steamcommunity.com/stats/1593500/achievements",
+    "https://legacy.prod.metacritic.com/game/pc/god-of-war",
+    "https://www.epicdope.com/how-long-is-god-of-war-2018-average-gameplay-time/",
+    "https://global.techradar.com/de-de/news/god-of-war-ragnarok-wird-uns-in-das-grosste-der-nordischen-reiche-fuhren",
+    "https://www.pcgames.de/God-of-War-2018-Spiel-57369/Tipps/Komplettloesung-PS4-Boss-Video-1254767/8/",
+    "https://vip-develop.gamepur.com/?p=281864"
+  ]
+}

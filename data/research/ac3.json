@@ -1,0 +1,177 @@
+{
+  "id": "ac3",
+  "title": "Assassin's Creed III",
+  "shortTitle": "AC III",
+  "steam": {
+    "appIds": [
+      911400,
+      208480
+    ],
+    "note": "911400 = Remastered (2019, Hauptversion), 208480 = Original 2012 (nicht mehr kaufbar)",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2012-10-30",
+  "releasedOnSteam": "2012-11-20",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "Nordostküste Amerikas, 1754–1783, Amerikanische Revolution",
+  "hours": {
+    "main": 16,
+    "mainPlus": 31,
+    "all": 55,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 2.34,
+    "note": "New York und Grenzland zusammen, Fan-Messung; ohne Boston und See",
+    "source": "https://www.videogamer.com/guides/assassins-creed-shadows-map-size"
+  },
+  "metacritic": {
+    "score": 84,
+    "platform": "Konsole (Leitplattform)"
+  },
+  "steamAchievements": 84,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Boston",
+      "en": "Boston",
+      "where": "Osten, an der Küste",
+      "x": 30,
+      "z": -12,
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "what": "Backsteinstadt mit Hafen, hier startet Haytham und später Connor.",
+      "map": "Ostküste"
+    },
+    {
+      "de": "Old State House",
+      "en": "Old State House",
+      "where": "Boston, Zentrum",
+      "x": 32,
+      "z": -11,
+      "lat": 42.3588,
+      "lon": -71.0575,
+      "what": "Davor passiert das Massaker von Boston.",
+      "map": "Ostküste",
+      "deVerified": false
+    },
+    {
+      "de": "New York",
+      "en": "New York",
+      "where": "Südwesten, an der Küste",
+      "x": -20,
+      "z": 22,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "what": "Große Teile sind abgebrannt, dazwischen Gerüste und Ruinen.",
+      "map": "Ostküste"
+    },
+    {
+      "de": "Grenzland",
+      "en": "Frontier",
+      "where": "Das Land zwischen den Städten",
+      "x": 2,
+      "z": -8,
+      "lat": 42.4,
+      "lon": -71.6,
+      "what": "Wälder, Felsen und Schnee. Man klettert durch Bäume und jagt für Felle.",
+      "map": "Ostküste",
+      "deVerified": false
+    },
+    {
+      "de": "Lexington",
+      "en": "Lexington",
+      "where": "Grenzland, nordwestlich von Boston",
+      "x": 22,
+      "z": -18,
+      "lat": 42.4473,
+      "lon": -71.2272,
+      "what": "Hier fallen die ersten Schüsse des Unabhängigkeitskriegs.",
+      "map": "Ostküste"
+    },
+    {
+      "de": "Concord",
+      "en": "Concord",
+      "where": "Grenzland, westlich von Lexington",
+      "x": 17,
+      "z": -19,
+      "lat": 42.4604,
+      "lon": -71.3489,
+      "what": "Die Brücke, an der die Miliz die Rotröcke aufhält.",
+      "map": "Ostküste"
+    },
+    {
+      "de": "Davenport-Anwesen",
+      "en": "Davenport Homestead",
+      "where": "Nördlich an der Küste, fiktiver Ort",
+      "x": 36,
+      "z": -26,
+      "lat": 42.66,
+      "lon": -70.62,
+      "what": "Connors Zuhause mit Achilles und der Aquila im Hafen; die Siedlung wächst mit jedem neuen Nachbarn.",
+      "map": "Ostküste",
+      "deVerified": false
+    },
+    {
+      "de": "Kanatahséton",
+      "en": "Kanatahséton",
+      "where": "Nordwesten, im Mohawk-Gebiet",
+      "x": -22,
+      "z": -30,
+      "lat": 43.0,
+      "lon": -74.4,
+      "what": "Connors Heimatdorf mit Langhäusern, wo alles mit dem Brand beginnt.",
+      "map": "Ostküste"
+    },
+    {
+      "de": "Valley Forge",
+      "en": "Valley Forge",
+      "where": "Weit im Südwesten",
+      "x": -38,
+      "z": 34,
+      "lat": 40.097,
+      "lon": -75.446,
+      "what": "Verschneites Winterlager von Washingtons Armee.",
+      "map": "Ostküste"
+    },
+    {
+      "de": "Bunker Hill",
+      "en": "Bunker Hill",
+      "where": "Gegenüber von Boston, nördlich des Hafens",
+      "x": 32,
+      "z": -15,
+      "lat": 42.3764,
+      "lon": -71.0608,
+      "what": "Schlachtfeld, über das man sich zu John Pitcairn durchschlägt.",
+      "map": "Ostküste"
+    }
+  ],
+  "geography": "Nordostküste mit dem Atlantik im Osten. Boston liegt auf einer Halbinsel im Nordosten, New York im Südwesten an der Mündung des Hudson. Dazwischen erstreckt sich das Grenzland mit dichten Wäldern, Felsklippen, Flüssen und Farmen; im Nordwesten steigt es zum Mohawk-Gebiet an. Das Davenport-Anwesen liegt an einer felsigen Bucht. Im Winter ist alles verschneit.",
+  "icons": [
+    "Verschneite Wälder und Baumklettern",
+    "Tomahawk",
+    "Rotröcke und Musketenlinien",
+    "Segelschiff Aquila",
+    "Holzhäuser und rote Backsteine",
+    "Bären und Elche",
+    "Blau-weiße Assassinenmontur"
+  ],
+  "facts": [
+    "Die Produktion begann Anfang 2010, und acht Studios waren beteiligt.",
+    "Seeschlachten waren in der Reihe neu und wurden so beliebt, dass Black Flag darauf aufbaute.",
+    "Die Hauptfigur Connor wurde von Noah Watts gesprochen, der von den Blackfeet abstammt.",
+    "Das Originalspiel wurde mit Erscheinen des Remasters 2019 aus dem Verkauf genommen."
+  ],
+  "sources": [
+    "https://steamdb.info/app/911400",
+    "https://steamdb.info/app/208480",
+    "https://news.ubisoft.com/en-us/article/348398/assassins-creed-iii-what-it-took-to-build-a-revolution",
+    "https://gamespot.com/articles/assassins-creed-3-removed-from-steam-uplay-followi/1100-6465971/",
+    "https://dekudeals.com/items/assassins-creed-3-remastered",
+    "https://www.videogamer.com/guides/assassins-creed-shadows-map-size",
+    "https://steamcommunity.com/stats/911400/achievements/",
+    "https://www.cbr.com/best-assassins-creed-games-ranked-by-metacritic/"
+  ]
+}

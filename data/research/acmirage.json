@@ -1,0 +1,152 @@
+{
+  "id": "acmirage",
+  "title": "Assassin's Creed Mirage",
+  "shortTitle": "Mirage",
+  "steam": {
+    "appIds": [
+      3035570
+    ],
+    "note": "3035570 = Assassin's Creed Mirage (auf Steam seit 17. Oktober 2024, ein Jahr nach Release)",
+    "verified": true
+  },
+  "developer": "Ubisoft Bordeaux",
+  "publisher": "Ubisoft",
+  "released": "2023-10-05",
+  "releasedOnSteam": "2024-10-17",
+  "genreDe": "Stealth-Action-Adventure",
+  "settingDe": "Bagdad, ab 861 n. Chr.",
+  "hours": {
+    "main": 16,
+    "mainPlus": 23,
+    "all": 31,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 2.4,
+    "note": "Bagdad, Fan-Messung, ohne Umland",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 76,
+    "platform": "allgemein (Leitplattform, nicht PC-spezifisch)"
+  },
+  "steamAchievements": 61,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Runde Stadt",
+      "en": "Round City",
+      "where": "Mitte Bagdads",
+      "x": 0,
+      "z": 0,
+      "lat": 33.35,
+      "lon": 44.36,
+      "what": "Kreisrunde Kalifenstadt mit Mauerringen und Palast, streng bewacht.",
+      "map": "Bagdad"
+    },
+    {
+      "de": "Karkh",
+      "en": "Karkh",
+      "where": "Südlich der Runden Stadt",
+      "x": 0,
+      "z": 24,
+      "lat": 33.33,
+      "lon": 44.365,
+      "what": "Geschäftiges Handelsviertel mit Basaren, dicht und laut.",
+      "map": "Bagdad"
+    },
+    {
+      "de": "Haus der Weisheit",
+      "en": "House of Wisdom",
+      "where": "Im Gelehrtenviertel",
+      "x": -24,
+      "z": 6,
+      "lat": 33.348,
+      "lon": 44.34,
+      "what": "Bibliothek und Forschungsort, voller Bücher und Astrolabien.",
+      "map": "Bagdad"
+    },
+    {
+      "de": "Harbiyah",
+      "en": "Harbiyah",
+      "where": "Norden der Stadt",
+      "x": 0,
+      "z": -28,
+      "lat": 33.375,
+      "lon": 44.355,
+      "what": "Militärviertel mit Werkstätten und Kasernen.",
+      "map": "Bagdad",
+      "deVerified": false
+    },
+    {
+      "de": "Abbasiyah",
+      "en": "Abbasiyah",
+      "where": "Westen der Stadt",
+      "x": -30,
+      "z": -6,
+      "lat": 33.355,
+      "lon": 44.325,
+      "what": "Gelehrtenbezirk mit Gärten.",
+      "map": "Bagdad",
+      "deVerified": false
+    },
+    {
+      "de": "Tigris",
+      "en": "Tigris",
+      "where": "Östlich der Runden Stadt",
+      "x": 28,
+      "z": 0,
+      "lat": 33.345,
+      "lon": 44.385,
+      "what": "Breiter Fluss mit Booten und Schiffsbrücken.",
+      "map": "Bagdad"
+    },
+    {
+      "de": "Anbar",
+      "en": "Anbar",
+      "where": "Westlich außerhalb, am Euphrat",
+      "x": -46,
+      "z": 4,
+      "lat": 33.37,
+      "lon": 43.72,
+      "what": "Startort: Hier lebt Basim als Straßendieb.",
+      "map": "Bagdad",
+      "deVerified": false
+    },
+    {
+      "de": "Alamut",
+      "en": "Alamut",
+      "where": "Persisches Elburs-Gebirge",
+      "x": 0,
+      "z": 0,
+      "lat": 36.444,
+      "lon": 50.586,
+      "what": "Die Assassinenfestung auf dem Felsen, noch im Bau, wo Basim ausgebildet wird.",
+      "map": "Alamut"
+    }
+  ],
+  "geography": "Bagdad liegt am Tigris, der östlich der Runden Stadt von Norden nach Süden fließt. Die kreisförmige Stadt bildet die Mitte, außen herum die Viertel: Karkh mit Märkten im Süden, Militärviertel im Norden, Gelehrtenbezirk im Westen, dazwischen Kanäle. Rundum flaches Land mit Palmenhainen, Sümpfen und Wüste. Alamut ist eine eigene Bergfestung in Nordpersien.",
+  "icons": [
+    "Kreisrunde Stadtmauer",
+    "Grüne Kuppel des Kalifenpalasts",
+    "Basare mit Stoffdächern",
+    "Adler Enkidu",
+    "Kamele und Palmen",
+    "Blauer Nachthimmel, ockerfarbene Mauern"
+  ],
+  "facts": [
+    "Von der historischen Runden Stadt sind keine sichtbaren Reste erhalten, das Studio rekonstruierte sie mit Historikern aus Quellen.",
+    "Eine Geschichtsdatenbank im Spiel erklärt Orte und Objekte mit Bildern aus Museumssammlungen.",
+    "Basim ist die Vorgeschichte der gleichnamigen Figur aus Valhalla."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/3035570/",
+    "https://steamdb.info/app/3035570/subs",
+    "https://news.ubisoft.com/en-us/article/3q7ANVXHm68MIG99qNrPCl",
+    "https://www.gamepro.de/artikel/assassins-creed-mirage-bagdad-aktivitaeten,3385326.html",
+    "https://steamcommunity.com/stats/3035570/achievements",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://delayedrespawnse.com/blog/how-long-does-it-take-to-beat-every-assassins-creed-game/",
+    "https://comicbook.com/gaming/news/assassins-creed-mirage-reviews-metacritic-score/"
+  ]
+}

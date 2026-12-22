@@ -1,0 +1,152 @@
+{
+  "id": "acunity",
+  "title": "Assassin's Creed Unity",
+  "shortTitle": "Unity",
+  "steam": {
+    "appIds": [
+      289650
+    ],
+    "note": "289650 = Assassin's Creed Unity",
+    "verified": true
+  },
+  "developer": "Ubisoft Montreal",
+  "publisher": "Ubisoft",
+  "released": "2014-11-11",
+  "releasedOnSteam": "2014-11-11",
+  "genreDe": "Open-World-Action-Adventure",
+  "settingDe": "Paris während der Französischen Revolution, ab 1789",
+  "hours": {
+    "main": 17,
+    "mainPlus": 35,
+    "all": 80,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 2.4,
+    "note": "Paris, Fan-Messung",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 72,
+    "platform": "allgemein (Leitplattform, nicht PC-spezifisch)"
+  },
+  "steamAchievements": 57,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Notre-Dame",
+      "en": "Notre-Dame",
+      "where": "Île de la Cité, Mitte",
+      "x": 0,
+      "z": 3,
+      "lat": 48.853,
+      "lon": 2.3499,
+      "what": "Die Kathedrale in Lebensgröße, innen wie außen begehbar."
+    },
+    {
+      "de": "Palais de Justice",
+      "en": "Palais de Justice",
+      "where": "Westen der Île de la Cité",
+      "x": -5,
+      "z": 0,
+      "lat": 48.8555,
+      "lon": 2.345,
+      "what": "Gerichtspalast, Gefängnis der Revolution nebenan.",
+      "deVerified": false
+    },
+    {
+      "de": "Louvre",
+      "en": "Louvre",
+      "where": "Rechtes Seineufer, westlich der Mitte",
+      "x": -15,
+      "z": -8,
+      "lat": 48.8606,
+      "lon": 2.3376,
+      "what": "Königspalast an der Seine."
+    },
+    {
+      "de": "Bastille",
+      "en": "Bastille",
+      "where": "Osten",
+      "x": 25,
+      "z": 6,
+      "lat": 48.8532,
+      "lon": 2.3692,
+      "what": "Arno sitzt hier ein und lernt Bellec kennen, bevor die Festung gestürmt wird."
+    },
+    {
+      "de": "Palais du Luxembourg",
+      "en": "Palais du Luxembourg",
+      "where": "Linkes Ufer, Südwesten",
+      "x": -14,
+      "z": 22,
+      "lat": 48.8489,
+      "lon": 2.3372,
+      "what": "Palast mit weiten Gärten.",
+      "deVerified": false
+    },
+    {
+      "de": "Les Invalides",
+      "en": "Les Invalides",
+      "where": "Linkes Ufer, ganz im Westen",
+      "x": -40,
+      "z": 8,
+      "lat": 48.8567,
+      "lon": 2.3126,
+      "what": "Goldene Kuppel und Arsenal."
+    },
+    {
+      "de": "Café Théâtre",
+      "en": "Café Théâtre",
+      "where": "Île Saint-Louis",
+      "x": 10,
+      "z": 8,
+      "lat": 48.8517,
+      "lon": 2.357,
+      "what": "Arnos Hauptquartier, das man renoviert und das Geld abwirft.",
+      "deVerified": false
+    },
+    {
+      "de": "Sainte-Chapelle",
+      "en": "Sainte-Chapelle",
+      "where": "Île de la Cité",
+      "x": -4,
+      "z": 1,
+      "lat": 48.8554,
+      "lon": 2.345,
+      "what": "Kapelle mit riesigen Buntglasfenstern."
+    },
+    {
+      "de": "Versailles",
+      "en": "Versailles",
+      "where": "Außerhalb, südwestlich, eigene Karte",
+      "x": 0,
+      "z": 0,
+      "lat": 48.8049,
+      "lon": 2.1204,
+      "what": "Arnos Kindheit und die Eröffnung der Generalstände."
+    }
+  ],
+  "geography": "Paris als dichte Stadt, die Seine fließt von Südosten durch die Mitte nach Westen. In der Mitte die Île de la Cité mit Notre-Dame, östlich daneben die Île Saint-Louis. Nördlich liegt das rechte Ufer mit Louvre, Marais und Bastille im Osten; im Süden das linke Ufer mit Universitätsviertel und Invalidendom. Die Stadt ist fast flach, Montagne Sainte-Geneviève erhebt sich leicht. Versailles ist eine eigene Karte.",
+  "icons": [
+    "Notre-Dame",
+    "Menschenmassen mit Trikoloren",
+    "Guillotine",
+    "Phantomklinge",
+    "Blauer Kapuzenmantel",
+    "Graue Schieferdächer und Schornsteine"
+  ],
+  "facts": [
+    "Die Entwicklerin Caroline Miousse arbeitete rund zwei Jahre hauptsächlich an Notre-Dame, ohne die Kirche vorher besucht zu haben.",
+    "Notre-Dame hat im Spiel den Vierungsturm, obwohl er zur Zeit der Handlung noch nicht in dieser Form stand.",
+    "Erstmals in der Reihe konnte man Missionen mit bis zu vier Spielern im Koop angehen."
+  ],
+  "sources": [
+    "https://steamdb.info/app/289650",
+    "https://www.destructoid.com/one-dev-spent-two-years-making-the-notre-dame-in-assassins-creed-unity/",
+    "https://www.gamestar.de/artikel/assassins-creed-unity-nachbau-von-notre-dame-dauerte-zwei-jahre,3079035.html",
+    "https://www.pcgamesn.com/assassin-s-creed-iv-black-flag/steam-achievements",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://gamerant.com/assassins-creed-games-how-long-beat-hltb-list/"
+  ]
+}

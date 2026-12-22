@@ -1,0 +1,237 @@
+import { ClampToEdgeWrapping, Color, DataTexture, DataUtils, HalfFloatType, LinearFilter, Mesh, PlaneGeometry, RedFormat, ShaderMaterial, Vector4 } from 'three';
+import type { AirUniforms } from './air';
+import { AIR_UNIFORMS, LIGHT, SHADOW_PARS } from './glsl';
+import type { Grid } from './terrain';
+
+/** What surrounds a world once you are inside it. */
+export type Surround = 'sea' | 'chart' | 'sand' | 'snow' | 'clouds' | 'void';
+const KIND: Record<Surround, number> = { chart: 0, sea: 1, sand: 2, snow: 3, clouds: 4, void: 5 };
+
+const FRAG = /* glsl */ `
+${AIR_UNIFORMS}
+${SHADOW_PARS}
+${LIGHT}
+uniform sampler2D uBathy;
+uniform vec4 uBathyRect;   // centre x, z, width, depth
+uniform sampler2D uDepth;
+uniform vec4 uDepthRect;   // centre x, z, size, on
+uniform vec3 uWater;
+uniform vec3 uWaterDeep;
+uniform vec3 uFoam;
+uniform vec3 uDomeTop;
+uniform vec3 uDomeBottom;
+uniform vec3 uLine;
+uniform vec3 uGrid;
+uniform vec3 uAbyss;
+uniform vec3 uShoal;
+uniform vec2 uCentre;
+uniform float uWorldMix;
+uniform float uReach;
+uniform float uKind;
+uniform float uDraw;
+uniform vec4 uLight0;      // hover: x, z, radius, strength
+varying vec3 vW;
+
+float isoline(float v, float width) {
+  float w = fwidth(v);
+  float d = abs(fract(v - 0.5) - 0.5) / max(w, 1e-5);
+  return (1.0 - smoothstep(width - 0.55, width + 0.55, d)) * (1.0 - smoothstep(0.3, 0.75, w));
+}
+
+vec3 chart(vec2 p, float dist) {
+  vec2 uv = (p - uBathyRect.xy) / uBathyRect.zw + 0.5;
+  float d = 96.0;
+  if (uv.x > 0.0 && uv.y > 0.0 && uv.x < 1.0 && uv.y < 1.0) d = texture2D(uBathy, uv).r;
+  float swell = texture2D(uNoise, p * 0.0042 + uTime * 0.0011).r - 0.5;
+  float fine = texture2D(uNoise, p * 0.019 - uTime * 0.0017).r - 0.5;
+  float dd = max(0.0, d + (swell * 15.0 + fine * 1.5) * smoothstep(0.0, 18.0, d));
+  // spacing grows with depth, as on a printed chart
+  float v = pow(dd, 0.62) * 0.92 - uTime * 0.012;
+  float fade = exp(-dd * 0.034);
+  float l = isoline(v, 0.62) * (0.07 + 0.62 * fade);
+  float bold = isoline(v * 0.2, 0.95) * (0.1 + 0.7 * fade);
+  vec3 c = mix(uAbyss, uShoal, exp(-dd * 0.075) * 0.9);
+  c += uShoal * 0.35 * fine * exp(-dd * 0.03);
+  float reveal = smoothstep(uDraw - 60.0, uDraw - 200.0, length(p));
+  float edge = smoothstep(uDraw, uDraw - 18.0, length(p)) * smoothstep(uDraw - 90.0, uDraw - 20.0, length(p));
+  c += uLine * (l + bold) * 0.62 * reveal + uLine * edge * (l + 0.2) * 1.2;
+  vec2 g = p / 100.0;
+  vec2 gw = fwidth(g);
+  vec2 gd = abs(fract(g - 0.5) - 0.5) / gw;
+  float gl = max(1.0 - smoothstep(0.2, 1.1, gd.x), 1.0 - smoothstep(0.2, 1.1, gd.y));
+  c += uGrid * gl * 0.5 * smoothstep(3.0, 12.0, dd) * reveal;
+  float hv = smoothstep(uLight0.z, 0.0, distance(p, uLight0.xy)) * uLight0.w;
+  c += uLine * hv * (0.035 + l * 0.5);
+  return c;
+}
+
+vec3 water(vec3 wp, vec3 v, float dist) {
+  vec2 p = wp.xz;
+  vec2 uv = (p - uDepthRect.xy) / uDepthRect.z + 0.5;
+  float h = -7.0;
+  if (uDepthRect.w > 0.5 && uv.x > 0.0 && uv.y > 0.0 && uv.x < 1.0 && uv.y < 1.0) {
+    float e = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
+    h = mix(-7.0, texture2D(uDepth, uv).r, smoothstep(0.0, 0.05, e));
+  }
+  float depth = max(0.0, -h);
+  float calm = smoothstep(240.0, 50.0, dist);
+  vec4 t0 = texture2D(uNoise, p * 0.0071 + uTime * vec2(0.0013, -0.0008));
+  vec4 t1 = texture2D(uNoise, p * 0.021 + uTime * vec2(0.0042, 0.0025));
+  vec4 t2 = texture2D(uNoise, p * 0.067 - uTime * vec2(0.0061, 0.0083));
+  vec4 t3 = texture2D(uNoise, p * 0.21 + uTime * vec2(0.013, -0.011));
+  vec2 g = (t1.gb - 0.5) * 0.3 + (t2.gb - 0.5) * 0.3 + (t3.gb - 0.5) * 0.26 * calm;
+  g *= mix(0.55, 1.0, smoothstep(0.0, 2.5, depth));
+  vec3 n = normalize(vec3(g.x, 1.0, g.y));
+  float fr = 0.025 + 0.975 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+  vec3 r = reflect(-v, n);
+  r.y = abs(r.y);
+  vec3 sky = mix(uDomeBottom, uDomeTop, smoothstep(0.0, 0.7, r.y));
+  float rs = max(dot(r, uSunDir), 0.0);
+  vec3 glint = uSunColor * (pow(rs, 520.0) * 7.0 + pow(rs, 36.0) * 0.22);
+  float sh = sunShadow(wp, vec3(0.0, 1.0, 0.0));
+  // colour: bright sandbanks, then a quick drop into the deep, patchy like real sea floor
+  float bank = exp(-max(0.0, depth + (t1.r - 0.5) * 1.6 * smoothstep(0.1, 1.2, depth)) * 0.72);
+  vec3 lit = uSkyColor * 0.7 + uSunColor * (0.14 + 0.4 * max(uSunDir.y, 0.0)) * mix(0.55, 1.0, sh);
+  vec3 body = mix(uWaterDeep * (0.8 + 0.5 * t0.r), uWater, bank);
+  body = mix(body, uWater * 1.5 + 0.05, smoothstep(0.55, 0.95, bank) * 0.55) * lit;
+  body += uWater * uSunColor * max(0.0, g.x + g.y) * 0.3 * sh;
+  vec3 c = mix(body, sky, clamp(fr, 0.0, 1.0) * 0.82) + glint * sh;
+  // surf: a few thin lines rolling towards the beach
+  float brk = t2.r * 0.6 + t3.r * 0.4;
+  float roll = fract(depth * 2.3 + uTime * 0.09 + t1.r * 1.4);
+  float line = smoothstep(0.0, 0.1, roll) * smoothstep(0.34, 0.1, roll);
+  float f = line * smoothstep(0.95, 0.2, depth) * smoothstep(0.4, 0.62, brk) * 0.8;
+  f = max(f, smoothstep(0.2, 0.07, depth + (brk - 0.5) * 0.22) * 0.75);
+  vec3 foam = uFoam * (uSkyColor * 0.75 + uSunColor * 0.5 * sh);
+  return mix(c, foam, clamp(f, 0.0, 0.85));
+}
+
+vec3 dust(vec3 wp, vec3 v, float dist, float snow) {
+  vec2 p = wp.xz;
+  vec2 big = texture2D(uNoise, p * 0.0035).gb - 0.5;
+  float n0 = texture2D(uNoise, p * 0.0035).r;
+  float rip = sin((p.x * 0.8 + p.y * 0.55 + n0 * 46.0) * mix(0.55, 0.22, snow));
+  vec2 g = big * 0.9 + vec2(0.8, 0.55) * cos((p.x * 0.8 + p.y * 0.55 + n0 * 46.0) * mix(0.55, 0.22, snow)) * 0.17;
+  g += (texture2D(uNoise, p * 0.045).gb - 0.5) * 0.4;
+  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+  vec3 a = mix(uWaterDeep, uWater, clamp(0.55 + (n0 - 0.5) * 1.1 + rip * 0.12, 0.0, 1.0));
+  // drifting veils close to the ground
+  float veil = smoothstep(0.5, 0.75, texture2D(uNoise, p * 0.012 + uTime * vec2(0.012, 0.007)).r + texture2D(uNoise, p * 0.04 + uTime * vec2(0.03, 0.017)).r - 0.42);
+  vec3 c = lightUp(a, n, 1.0, sunShadow(wp, n), 0.0);
+  return mix(c, uHaze, veil * 0.28);
+}
+
+vec3 cloudSea(vec3 wp, vec3 v, float dist) {
+  vec2 p = wp.xz;
+  vec2 q = p + (texture2D(uNoise, p * 0.004 + uTime * 0.0007).gb - 0.5) * 60.0;
+  float a = texture2D(uNoise, q * 0.0037 + uTime * vec2(0.0011, 0.0004)).r;
+  float b = texture2D(uNoise, q * 0.013 + uTime * vec2(0.0019, 0.0011)).r;
+  float c = texture2D(uNoise, q * 0.041 - uTime * 0.0021).r;
+  float h = a * 0.6 + b * 0.3 + c * 0.14;
+  vec2 g = (texture2D(uNoise, q * 0.0037 + uTime * vec2(0.0011, 0.0004)).gb - 0.5) * 1.5 + (texture2D(uNoise, q * 0.013 + uTime * vec2(0.0019, 0.0011)).gb - 0.5) * 1.1;
+  vec3 n = normalize(vec3(-g.x, 0.85, -g.y));
+  vec3 alb = mix(uWaterDeep, uWater, smoothstep(0.32, 0.66, h));
+  vec3 col = lightUp(alb, n, smoothstep(0.2, 0.62, h) * 0.6 + 0.4, 1.0, 0.6);
+  return col;
+}
+
+void main() {
+  vec3 dv = cameraPosition - vW;
+  float dist = length(dv);
+  vec3 v = dv / dist;
+  float r = length(vW.xz - uCentre);
+  float m = uWorldMix <= 0.0 ? 0.0 : uWorldMix >= 1.0 ? 1.0 : smoothstep(uReach, uReach * 0.72, r + (texture2D(uNoise, vW.xz * 0.02).r - 0.5) * 30.0);
+  vec3 c = vec3(0.0);
+  if (m < 1.0 || uKind < 0.5) {
+    c = chart(vW.xz, dist);
+    float far = smoothstep(500.0, 1500.0, dist);
+    c = mix(c, uAbyss * 0.35, far);
+  }
+  if (m > 0.0 && uKind > 0.5) {
+    vec3 w;
+    if (uKind < 1.5) w = water(vW, v, dist);
+    else if (uKind < 2.5) w = dust(vW, v, dist, 0.0);
+    else if (uKind < 3.5) w = dust(vW, v, dist, 1.0);
+    else if (uKind < 4.5) w = cloudSea(vW, v, dist);
+    else w = uHaze;
+    w = throughAir(w, vW);
+    float rim = (m > 0.0 && m < 1.0) ? smoothstep(0.0, 0.35, m) * smoothstep(1.0, 0.65, m) : 0.0;
+    c = mix(c, w, m) + uLine * rim * 0.55;
+  }
+  gl_FragColor = vec4(c, 1.0);
+}`;
+
+export class Sea {
+  readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>;
+  private blank: DataTexture;
+  private depth: DataTexture | null = null;
+
+  constructor(air: AirUniforms) {
+    this.blank = half(new Float32Array([96]), 1, 1);
+    const mat = new ShaderMaterial({
+      vertexShader: /* glsl */ `varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: FRAG,
+      uniforms: {
+        ...air,
+        uBathy: { value: this.blank },
+        uBathyRect: { value: new Vector4(0, 0, 1, 1) },
+        uDepth: { value: this.blank },
+        uDepthRect: { value: new Vector4(0, 0, 100, 0) },
+        uFoam: { value: new Color('#e8efec') },
+        uDomeTop: { value: new Color() },
+        uDomeBottom: { value: new Color() },
+        uLine: { value: new Color('#f2600c') },
+        uGrid: { value: new Color('#20333b') },
+        uAbyss: { value: new Color('#070b0d') },
+        uShoal: { value: new Color('#17323b') },
+        uCentre: { value: { x: 0, y: 0 } },
+        uWorldMix: { value: 0 },
+        uReach: { value: 0 },
+        uKind: { value: 1 },
+        uDraw: { value: 4000 },
+        uLight0: { value: new Vector4(0, 0, 90, 0) },
+      },
+    });
+    const g = new PlaneGeometry(6000, 6000, 1, 1);
+    g.rotateX(-Math.PI / 2);
+    this.mesh = new Mesh(g, mat);
+    this.mesh.name = 'sea';
+    this.mesh.frustumCulled = false;
+  }
+
+  /** Distance to the nearest coast for the depth lines of the chart. */
+  setBathymetry(d: Float32Array, w: number, h: number, rect: Vector4): void {
+    const u = this.mesh.material.uniforms;
+    const old = u.uBathy!.value as DataTexture;
+    u.uBathy!.value = half(d, w, h);
+    u.uBathyRect!.value = rect;
+    if (old !== this.blank) old.dispose();
+  }
+
+  /** Sea floor of the world that is currently open, drives surf and shallows. */
+  setWorld(kind: Surround, x: number, z: number, grid: Grid | null): void {
+    const u = this.mesh.material.uniforms;
+    u.uKind!.value = KIND[kind];
+    u.uCentre!.value = { x, y: z };
+    this.depth?.dispose();
+    this.depth = null;
+    if (grid && (kind === 'sea' || kind === 'chart')) {
+      // where a cut block ends, the sea is deep right away
+      const h = grid.cut ? grid.h.map((v, i) => (grid.s[i]! > 0 ? v : -7)) : grid.h;
+      this.depth = half(h, grid.g, grid.g);
+      u.uDepth!.value = this.depth;
+      (u.uDepthRect!.value as Vector4).set(x, z, 100, 1);
+    } else (u.uDepthRect!.value as Vector4).set(x, z, 100, 0);
+  }
+}
+
+function half(src: Float32Array, w: number, h: number): DataTexture {
+  const d = new Uint16Array(w * h);
+  for (let i = 0; i < d.length; i++) d[i] = DataUtils.toHalfFloat(src[i]!);
+  const t = new DataTexture(d, w, h, RedFormat, HalfFloatType);
+  t.magFilter = LinearFilter;
+  t.minFilter = LinearFilter;
+  t.wrapS = t.wrapT = ClampToEdgeWrapping;
+  t.needsUpdate = true;
+  return t;
+}

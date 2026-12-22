@@ -1,0 +1,157 @@
+{
+  "id": "terraria",
+  "title": "Terraria",
+  "shortTitle": "Terraria",
+  "steam": {
+    "appIds": [
+      105600
+    ],
+    "note": "105600 = Terraria; App ID nicht per Suche geprüft",
+    "verified": false
+  },
+  "developer": "Re-Logic",
+  "publisher": "Re-Logic",
+  "released": "2011-05-16",
+  "releasedOnSteam": "2011-05-16",
+  "genreDe": "2D-Sandbox mit Bauen, Erkunden und Bosskämpfen",
+  "settingDe": "Zufällig erzeugte Welt als Querschnitt vom Weltraum bis zur Unterwelt",
+  "hours": {
+    "main": null,
+    "mainPlus": null,
+    "all": null,
+    "source": null
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "2D-Welt ohne Fläche, zufällig erzeugt in mehreren Größen",
+    "source": null
+  },
+  "metacritic": {
+    "score": null,
+    "platform": "PC"
+  },
+  "steamAchievements": null,
+  "players": "solo+koop",
+  "places": [
+    {
+      "de": "Wald",
+      "en": "Forest",
+      "where": "Oberfläche, Weltmitte",
+      "x": 0,
+      "what": "Hier erscheinst du, fällst die ersten Bäume und baust vor der Nacht eine Kiste mit Tür.",
+      "y": 20
+    },
+    {
+      "de": "Schwebende Inseln",
+      "en": "Floating Islands",
+      "where": "Weltraum- und Himmelsschicht",
+      "x": 16,
+      "what": "Inseln hoch oben mit Truhen; man baut Seile oder Plattformen, bis man endlich ankommt.",
+      "deVerified": false,
+      "y": 42
+    },
+    {
+      "de": "Dschungel",
+      "en": "Jungle",
+      "where": "Eine Seite der Welt, Oberfläche bis Höhlen",
+      "x": -28,
+      "what": "Grün, dicht und tödlich, mit Bienenstöcken, dem Lihzahrd-Tempel und Plantera.",
+      "y": 8
+    },
+    {
+      "de": "Schnee",
+      "en": "Snow",
+      "where": "Gegenüber dem Dschungel",
+      "x": 26,
+      "what": "Eis, Frostzombies und darunter Eishöhlen.",
+      "deVerified": false,
+      "y": 18
+    },
+    {
+      "de": "Verderben",
+      "en": "Corruption",
+      "where": "Streifen an der Oberfläche mit Schächten",
+      "x": -14,
+      "what": "Lila Ödland mit tiefen Abgründen und Schattenkugeln, die man zerschlägt.",
+      "deVerified": false,
+      "y": 12
+    },
+    {
+      "de": "Purpur",
+      "en": "Crimson",
+      "where": "Alternative zum Verderben",
+      "x": 14,
+      "what": "Die fleischig rote Variante des Bösen; jede Welt bekommt beim Erzeugen eines von beiden.",
+      "deVerified": false,
+      "y": 12
+    },
+    {
+      "de": "Dungeon",
+      "en": "Dungeon",
+      "where": "Nahe einem Weltrand",
+      "x": 40,
+      "what": "Ziegelburg in die Tiefe, bewacht vom alten Mann, hinter dem Skeletron steckt.",
+      "deVerified": false,
+      "y": 0
+    },
+    {
+      "de": "Ozean",
+      "en": "Ocean",
+      "where": "Beide Weltränder",
+      "x": -46,
+      "what": "Strand und tiefes Wasser ganz außen, zum Angeln und später für Herzog Fischron.",
+      "deVerified": false,
+      "y": 18
+    },
+    {
+      "de": "Heiligtum",
+      "en": "Hallow",
+      "where": "Entsteht im Hardmode",
+      "x": 8,
+      "what": "Nach der Fleischwand breitet sich ein regenbogenbuntes Land mit Einhörnern aus.",
+      "deVerified": false,
+      "y": 16
+    },
+    {
+      "de": "Leuchtpilz-Biom",
+      "en": "Glowing Mushroom",
+      "where": "Höhlenschicht",
+      "x": -6,
+      "what": "Blau leuchtende Pilze tief im Fels.",
+      "deVerified": false,
+      "y": -22
+    },
+    {
+      "de": "Höhlen",
+      "en": "Cavern",
+      "where": "Unter dem Untergrund",
+      "x": 12,
+      "what": "Lava, Kristallherzen, Minenschienen und Gegner aus jeder Richtung.",
+      "deVerified": false,
+      "y": -20
+    },
+    {
+      "de": "Unterwelt",
+      "en": "The Underworld",
+      "where": "Ganz unten",
+      "x": 0,
+      "what": "Lavameer und Höllensteine; wirf die Voodoopuppe hinein, und die Fleischwand kommt.",
+      "deVerified": false,
+      "y": -44
+    }
+  ],
+  "geography": "Die Welt ist ein breiter Querschnitt. Oben liegt der Weltraum mit schwebenden Inseln, darunter die Oberfläche mit Wald in der Mitte, Dschungel und Schnee auf gegenüberliegenden Seiten, Streifen von Verderben oder Purpur dazwischen und Ozeanen an beiden Rändern. Der Dungeon liegt nahe einem Rand. Darunter folgen Untergrund aus Erde, die weite Höhlenschicht aus Stein und ganz unten die Unterwelt mit Lava.",
+  "icons": [
+    "Pixel-Querschnitt der Erdschichten",
+    "Auge von Cthulhu",
+    "grüner Schleim",
+    "selbstgebaute NPC-Häuser",
+    "Zenith-Schwert",
+    "Lava der Unterwelt"
+  ],
+  "facts": [
+    "Update 1.4.5 erschien am 27. Januar 2026, fast 15 Jahre nach der Erstveröffentlichung.",
+    "Jede Welt wird zufällig erzeugt, die Positionen der Biome ändern sich also von Welt zu Welt."
+  ],
+  "sources": []
+}

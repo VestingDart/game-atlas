@@ -1,0 +1,163 @@
+{
+  "id": "acrogue",
+  "title": "Assassin's Creed Rogue",
+  "shortTitle": "Rogue",
+  "steam": {
+    "appIds": [
+      311560
+    ],
+    "note": "311560 = Assassin's Creed Rogue",
+    "verified": true
+  },
+  "developer": "Ubisoft Sofia",
+  "publisher": "Ubisoft",
+  "released": "2014-11-11",
+  "releasedOnSteam": null,
+  "genreDe": "Open-World-Action-Adventure mit Seefahrt",
+  "settingDe": "Nordatlantik und Nordamerika, 1752–1761, Siebenjähriger Krieg",
+  "hours": {
+    "main": 11,
+    "mainPlus": 22,
+    "all": 38,
+    "source": "HowLongToBeat (über Zweitquellen, nicht direkt geprüft)"
+  },
+  "worldKm2": {
+    "value": 70,
+    "note": "Nordatlantik, Fan-Messung",
+    "source": "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared"
+  },
+  "metacritic": {
+    "score": 74,
+    "platform": "PC"
+  },
+  "steamAchievements": 46,
+  "players": "solo",
+  "places": [
+    {
+      "de": "New York",
+      "en": "New York",
+      "where": "Eigene Stadtkarte",
+      "x": -5,
+      "z": 0,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "what": "Shays Templer-Hauptstadt, vor dem großen Brand.",
+      "map": "New York"
+    },
+    {
+      "de": "Fort Arsenal",
+      "en": "Fort Arsenal",
+      "where": "New York, an der Südspitze",
+      "x": -8,
+      "z": 32,
+      "lat": 40.703,
+      "lon": -74.016,
+      "what": "Shays Stützpunkt, wo man Ausrüstung holt und die Stadt wiederaufbaut.",
+      "map": "New York",
+      "deVerified": false
+    },
+    {
+      "de": "Flusstal",
+      "en": "River Valley",
+      "where": "Entlang des Hudson",
+      "x": 0,
+      "z": 0,
+      "lat": 42.0,
+      "lon": -73.9,
+      "what": "Enge Wasserstraßen zwischen bewaldeten Bergen mit Forts am Ufer.",
+      "map": "Flusstal",
+      "deVerified": false
+    },
+    {
+      "de": "Albany",
+      "en": "Albany",
+      "where": "Flusstal, im Norden",
+      "x": 4,
+      "z": -38,
+      "lat": 42.6526,
+      "lon": -73.7562,
+      "what": "Kolonialstädtchen am Hudson.",
+      "map": "Flusstal"
+    },
+    {
+      "de": "Sleepy Hollow",
+      "en": "Sleepy Hollow",
+      "where": "Flusstal, im Süden",
+      "x": -2,
+      "z": 34,
+      "lat": 41.0857,
+      "lon": -73.8585,
+      "what": "Dorf am Flussufer mit Farmen und Wald.",
+      "map": "Flusstal"
+    },
+    {
+      "de": "Nordatlantik",
+      "en": "North Atlantic",
+      "where": "Große Seekarte im Norden",
+      "x": 0,
+      "z": 0,
+      "lat": 50.0,
+      "lon": -60.0,
+      "what": "Eisberge, Polarlicht und die Morrigan, die sich durch Packeis rammt.",
+      "map": "Nordatlantik"
+    },
+    {
+      "de": "Anticosti",
+      "en": "Anticosti",
+      "where": "Nordatlantik, im Sankt-Lorenz-Golf",
+      "x": -22,
+      "z": 6,
+      "lat": 49.5,
+      "lon": -63.0,
+      "what": "Große raue Insel mit Jagdgründen.",
+      "map": "Nordatlantik",
+      "deVerified": false
+    },
+    {
+      "de": "Lissabon",
+      "en": "Lisbon",
+      "where": "Portugal, eigene Karte",
+      "x": 0,
+      "z": 0,
+      "lat": 38.7223,
+      "lon": -9.1393,
+      "what": "Shay löst unabsichtlich das Erdbeben von 1755 aus. Die Stadt bricht unter ihm zusammen.",
+      "map": "Lissabon"
+    },
+    {
+      "de": "Davenport-Anwesen",
+      "en": "Davenport Homestead",
+      "where": "Küste von Massachusetts",
+      "x": 20,
+      "z": 30,
+      "lat": 42.66,
+      "lon": -70.62,
+      "what": "Sitz der Assassinen, bevor Shay mit ihnen bricht.",
+      "map": "Nordatlantik",
+      "deVerified": false
+    }
+  ],
+  "geography": "Drei Hauptgebiete. Der Nordatlantik ist eine weite Seekarte mit Eisschollen, Fjorden und felsigen Inseln, im Norden vereist, im Süden bewaldet. Das Flusstal folgt dem Hudson von Süden nach Norden zwischen dicht bewaldeten Höhen. New York liegt als Stadtkarte auf der Südspitze Manhattans, mit Wasser auf drei Seiten.",
+  "icons": [
+    "Eisberge und Polarlicht",
+    "Schiff Morrigan mit brennendem Öl",
+    "Luftgewehr mit Granaten",
+    "Templerkreuz in Rot",
+    "Pinguine und Narwale",
+    "Einstürzendes Lissabon"
+  ],
+  "facts": [
+    "Man spielt einen Assassinen, der zu den Templern überläuft und seine früheren Brüder jagt.",
+    "Rogue erschien am selben Tag wie Unity, zunächst nur für PS3 und Xbox 360.",
+    "Die Handlung führt direkt zum Anfang von Unity."
+  ],
+  "sources": [
+    "https://steamdb.info/app/311560",
+    "https://store.steampowered.com/app/311560/",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Rogue",
+    "https://www.pcgamesn.com/assassins-creed-rogue/steam-achievements",
+    "https://steamcommunity.com/stats/311560/achievements",
+    "https://dotesports.com/assassins-creed/news/assassins-creed-mirage-map-size-baghdad-and-other-ac-cities-compared",
+    "https://www.svg.com/458469/every-mainline-assassins-creed-game-ranked-by-metacritic-scores/"
+  ]
+}

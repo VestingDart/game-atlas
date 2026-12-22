@@ -1,0 +1,141 @@
+{
+  "id": "phantomblade",
+  "title": "Phantom Blade Zero",
+  "shortTitle": "Phantom Blade Zero",
+  "steam": {
+    "appIds": [
+      4115450
+    ],
+    "note": "erschienen am 29.10.2026 (Steam zeigt wegen Zeitzone den 28.10.)",
+    "verified": true
+  },
+  "developer": "S-GAME",
+  "publisher": "S-GAME",
+  "released": "2026-10-29",
+  "releasedOnSteam": "2026-10-29",
+  "genreDe": "Action-Rollenspiel (Kungfupunk)",
+  "settingDe": "Die Phantomwelt Wulin: Wuxia-China mit Steampunk und Horror",
+  "hours": {
+    "main": 25,
+    "mainPlus": null,
+    "all": 50,
+    "source": "Schätzungen aus Guides; HowLongToBeat nicht geprüft"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine offene Welt, verbundene Gebiete; keine Flächenangabe",
+    "source": null
+  },
+  "metacritic": {
+    "score": 88,
+    "platform": "PC"
+  },
+  "steamAchievements": 66,
+  "players": "solo",
+  "places": [
+    {
+      "de": "Weeping Creek Valley",
+      "en": "Weeping Creek Valley",
+      "where": "Anfang der Route",
+      "x": -32,
+      "z": 28,
+      "what": "Erstes Gebiet der Reise, nasses Tal mit Bambus.",
+      "deVerified": false
+    },
+    {
+      "de": "Crimson Manor",
+      "en": "Crimson Manor",
+      "where": "Nebengebiet im Weeping Creek Valley",
+      "x": -40,
+      "z": 18,
+      "what": "Optionales Anwesen abseits des Hauptwegs.",
+      "deVerified": false
+    },
+    {
+      "de": "Crimson Forest",
+      "en": "Crimson Forest",
+      "where": "nach dem Tal",
+      "x": -18,
+      "z": 16,
+      "what": "Zweites Gebiet der Geschichte, ein rot getönter Wald.",
+      "deVerified": false
+    },
+    {
+      "de": "Village of Lu",
+      "en": "Village of Lu",
+      "where": "im Mittelteil",
+      "x": -4,
+      "z": 8,
+      "what": "Dorf auf der Hauptroute mit Glocke als Rast- und Schnellreisepunkt.",
+      "deVerified": false
+    },
+    {
+      "de": "Pangzhen",
+      "en": "Pangzhen",
+      "where": "Mittelteil",
+      "x": 10,
+      "z": 0,
+      "what": "Größere Ortschaft, zu der auch das Mirage Estate gezählt wird.",
+      "deVerified": false
+    },
+    {
+      "de": "Mandate Encampment",
+      "en": "Mandate Encampment",
+      "where": "nach Pangzhen",
+      "x": 20,
+      "z": -10,
+      "what": "Lager auf dem Hauptweg der Geschichte.",
+      "deVerified": false
+    },
+    {
+      "de": "Meigu Lake",
+      "en": "Meigu Lake",
+      "where": "abseits der Hauptroute",
+      "x": 32,
+      "z": 6,
+      "what": "Optionaler See, wichtig für das beste Ende.",
+      "deVerified": false
+    },
+    {
+      "de": "Mountain of Imprisonment",
+      "en": "Mountain of Imprisonment",
+      "where": "abseits der Hauptroute",
+      "x": 18,
+      "z": -28,
+      "what": "Optionales Berggefängnis, ebenfalls nötig für das beste Ende.",
+      "deVerified": false
+    },
+    {
+      "de": "Mount Soulrend",
+      "en": "Mount Soulrend",
+      "where": "Ende der Route",
+      "x": 34,
+      "z": -38,
+      "what": "Letzter großer Berg der Geschichte.",
+      "deVerified": false
+    }
+  ],
+  "geography": "Keine durchgehende offene Welt, sondern acht verbundene Gebiete in Story-Reihenfolge, dazu Nebenorte. Für das Modell: vom regnerischen Bambustal über roten Wald, Dorf und Städtchen bis zu steilen Bergen am Ende; ein See und ein Gefängnisberg liegen abseits. Die x/z-Lagen sind eine schematische Anordnung nach Reihenfolge, keine belegte Kartengeografie.",
+  "icons": [
+    "Schwarz gekleideter Schwertkämpfer Soul",
+    "Verregneter Bambuswald",
+    "Kerzenbeleuchtete Boss-Arenen",
+    "Rote Fadenspur als Wegweiser",
+    "Bronzeglocken als Speicherpunkte",
+    "Löwentanz und Wuxia-Masken"
+  ],
+  "facts": [
+    "Regisseur Soulframe Liang baute den Vorläufer Rainblood 2008 als Student allein, mit dem RPG Maker.",
+    "Der Start wurde vom 9. September um 50 Tage auf den 29. Oktober 2026 verschoben.",
+    "Es gibt keine Minikarte: Ein roter Faden am Boden zeigt zur nächsten Glocke."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/",
+    "https://www.gematsu.com/2026/06/phantom-blade-zero-delayed-to-october-29",
+    "https://www.metacritic.com/game/phantom-blade-zero/",
+    "https://metabot.gg/en/phantom-blade-zero/guides/trophy-guide",
+    "https://beebom.com/how-long-to-beat-phantom-blade-zero/",
+    "https://bladezero.org/locations/",
+    "https://kr-asia.com/from-rainblood-to-phantom-blade-zero-the-origins-and-rise-of-s-game"
+  ]
+}

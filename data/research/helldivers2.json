@@ -1,0 +1,137 @@
+{
+  "id": "helldivers2",
+  "title": "Helldivers 2",
+  "shortTitle": "Helldivers 2",
+  "steam": {
+    "appIds": [
+      553850
+    ],
+    "note": "eine ID",
+    "verified": true
+  },
+  "developer": "Arrowhead Game Studios",
+  "publisher": "PlayStation Publishing",
+  "released": "2024-02-08",
+  "releasedOnSteam": "2024-02-08",
+  "genreDe": "Koop-Third-Person-Shooter",
+  "settingDe": "Zweiter Galaktischer Krieg im 22. Jahrhundert für die Super-Erde",
+  "hours": {
+    "main": null,
+    "mainPlus": null,
+    "all": null,
+    "source": "HowLongToBeat (kein Wert belegt, Endlosspiel)"
+  },
+  "worldKm2": {
+    "value": null,
+    "note": "keine belastbare Angabe gefunden",
+    "source": null
+  },
+  "metacritic": {
+    "score": 83,
+    "platform": "PC"
+  },
+  "steamAchievements": 38,
+  "players": "koop",
+  "places": [
+    {
+      "de": "Super-Erde",
+      "en": "Super Earth",
+      "where": "Mitte der Galaxiekarte",
+      "x": 0,
+      "z": 0,
+      "what": "Die Heimat der verwalteten Demokratie, die man inzwischen auch selbst verteidigen musste.",
+      "deVerified": false
+    },
+    {
+      "de": "Malevelon Creek",
+      "en": "Malevelon Creek",
+      "where": "Sektor Severin, Automaton-Front",
+      "x": -36,
+      "z": -6,
+      "what": "Nachtdschungel voller roter Laser, von Spielern Roboter-Vietnam genannt; gefallen, zurückerobert, mit Gedenktag."
+    },
+    {
+      "de": "Cyberstan",
+      "en": "Cyberstan",
+      "where": "tief im Automaton-Gebiet",
+      "x": -46,
+      "z": -14,
+      "what": "Heimat der Cyborgs; der große Angriff darauf ist im Februar 2026 gescheitert."
+    },
+    {
+      "de": "Emeria",
+      "en": "Emeria",
+      "where": "Automaton-Offensive auf Super-Erden-Raum",
+      "x": -16,
+      "z": 4,
+      "what": "Seit Dezember 2026 hart umkämpft: Die Cyborg-Legion will den Planeten, die Helldiver halten die Linie."
+    },
+    {
+      "de": "Vernen Wells",
+      "en": "Vernen Wells",
+      "where": "Raum der Super-Erde",
+      "x": -12,
+      "z": 14,
+      "what": "Megastadt-Planet, der beim Automaton-Angriff im Dezember 2026 in Flammen stand."
+    },
+    {
+      "de": "Hellmire",
+      "en": "Hellmire",
+      "where": "Terminiden-Front",
+      "x": 34,
+      "z": 10,
+      "what": "Glühender Planet mit Feuertornados und Käfern; jeder hat hier schon eigene Leute verbrannt."
+    },
+    {
+      "de": "Meridia",
+      "en": "Meridia",
+      "where": "südöstlich, ehemals im Terminiden-Gebiet",
+      "x": 24,
+      "z": 22,
+      "what": "Im Juni 2024 von Super-Erde in ein Schwarzes Loch verwandelt, das danach zu wandern begann."
+    },
+    {
+      "de": "Angel’s Venture",
+      "en": "Angel’s Venture",
+      "where": "auf der Bahn der Singularität",
+      "x": 17,
+      "z": 15,
+      "what": "Im Februar 2025 vom wandernden Schwarzen Loch zerrissen."
+    },
+    {
+      "de": "Seasse",
+      "en": "Seasse",
+      "where": "in der Leere der Illuminaten",
+      "x": 8,
+      "z": -40,
+      "what": "2026 als Quellwelt in der Leere der Illuminaten wiedergefunden und zum Angriffsziel erklärt."
+    }
+  ],
+  "geography": "Flache Galaxiescheibe mit der Super-Erde in der Mitte, die Planeten sind durch Versorgungsrouten verbunden und in Sektoren eingeteilt. Es gibt drei Feindfronten: Terminiden, Automatons und Illuminaten. Die Frontlinien ändern sich laufend; die x/z-Werte hier sind eine stilisierte Anordnung (Automatons links, Terminiden rechts, Illuminaten oben) und keine vermessene Karte. Meridia ist als Schwarzes Loch darzustellen.",
+  "icons": [
+    "Höllenkapsel im Sturzflug",
+    "Helm und flatternder Umhang",
+    "Bile Titan",
+    "Automaton-Läufer mit roten Augen",
+    "Illuminaten-Schiffe in Blauviolett",
+    "orbitale Bombardements",
+    "Schwarz-Gelb"
+  ],
+  "facts": [
+    "Bis Mai 2024 wurden über 12 Millionen Exemplare verkauft, damit war es Sonys bis dahin am schnellsten verkauftes Spiel.",
+    "Spieler schufen 2024 im Auftrag der Spielleitung ein Schwarzes Loch aus dem Planeten Meridia, das später andere Planeten verschlang.",
+    "Der Großangriff auf Cyberstan im Februar 2026 endete mit einer Niederlage der Spieler.",
+    "Am 8. Dezember 2026 brachte das Update Wings of Annihilation eine Automaton-Armada in den Raum der Super-Erde."
+  ],
+  "sources": [
+    "https://steamdb.info/app/553850/dlc",
+    "https://www.wikipedia.com/wiki/Helldivers_2",
+    "https://www.windowscentral.com/gaming/pc-gaming/helldivers-2-is-now-the-fastest-selling-playstation-studios-game-ever-with-over-12-million-copies-sold-across-playstation-5-and-windows-pc",
+    "https://pcgamer.com/games/third-person-shooter/a-black-hole-just-annihilated-a-beloved-helldivers-2-planet-and-now-its-on-a-direct-course-for-super-earth",
+    "https://www.gamesradar.com/games/third-person-shooter/helldivers-2-players-fail-the-games-biggest-battle-ever-as-the-cyborgs-repel-super-earths-attack-on-cyberstan-and-prepare-for-an-unjust-counter-offensive",
+    "https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/",
+    "https://store.steampowered.com/news/app/553850/view/708915602349098093",
+    "https://blog.playstation.com/2026/08/18/helldivers-2-a-deep-dive-into-the-illuminate-void/",
+    "https://dotesports.com/helldivers-2/news/helldivers-2-what-is-malevelon-creek-and-why-is-it-so-important"
+  ]
+}
