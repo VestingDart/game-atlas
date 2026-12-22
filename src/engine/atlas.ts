@@ -1045,7 +1045,7 @@ export class Atlas {
 /** Steeper from afar, flatter up close. */
 export function pitchFor(d: number): number {
   const t = Math.min(1, Math.max(0, (Math.log(d) - Math.log(110)) / (Math.log(850) - Math.log(110))));
-  return 34 + 34 * t;
+  return 34 + 30 * t;
 }
 
 /** Chamfer distance transform, good enough for soft depth lines. */

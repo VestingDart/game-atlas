@@ -71,7 +71,7 @@ export default {
   ],
   surround: 'sea',
   blocks: ['main', 'fuji'],
-  view: { dist: 123, yaw: -10, pitch: 30, x: 0, z: 3, y: 3 },
+  view: { dist: 90, yaw: 22, pitch: 16, x: 3, z: 6, y: 5 },
   terrain: { strata: ['#5a4a46', '#7a6258', '#96796a', '#42363a'], rim: '#4a3a2c' },
   reach: 72,
   sound: ['city', 'sea', 'birds', 'bells'],

@@ -72,7 +72,7 @@ export default {
     },
   ],
   surround: 'sea',
-  view: { dist: 119, yaw: 13, pitch: 31, x: 4.5, z: -0.5, y: 2 },
+  view: { dist: 78, yaw: -24, pitch: 20, x: 12, z: -4, y: 4 },
   geo: { lat: 34.98, lon: 135.62, km: 180 },
   terrain: { strata: ['#4a423c', '#655a4e', '#81725f', '#3a3432'], rim: '#4d4128' },
   sound: ['wind', 'birds', 'stream', 'bells'],
