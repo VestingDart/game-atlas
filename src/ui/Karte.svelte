@@ -145,10 +145,10 @@
 
   <footer class="aufbild">
     {#if titleOut && !(narrow && atlas.hovered)}
-      <div class="titel" data-sperr>
+      <div class="titel"><div data-sperr>
         <h1>Game Atlas</h1>
         <p>{WORLDS.length} Welten, {total >= 60 ? `${zahl(Math.round(total / 60))} Stunden` : `${zahl(PLACES)} Orte`}{narrow ? '' : `, Stand ${day}`}</p>
-      </div>
+      </div></div>
     {/if}
     <nav data-sperr aria-label="Bereiche">
       <button class="hinweis" onclick={() => atlas.go('index')}>{#if !narrow}<kbd>R</kbd>{/if}Register</button>
@@ -198,6 +198,7 @@
   @keyframes card { from { opacity: 0; transform: translateY(10px); } }
 
   footer { position: absolute; left: var(--rand); right: var(--rand); bottom: 16px; display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 30px; }
+  .titel > div { width: max-content; }
   .titel { flex: 0 0 100%; margin-bottom: 14px; animation: card .4s var(--zug) both; transition: opacity .2s; }
   h1 { font: 500 clamp(64px, min(9.2vw, 14.6vh), 176px)/.82 'Grenze Gotisch', serif; width: max-content; }
   .titel p { margin-top: 18px; font: 400 21px/1.3 var(--satz); width: max-content; }
