@@ -35,7 +35,7 @@ export default {
     'Gesetze wie Kinderarbeit oder Suppe mit Sägemehl wirken sich auf Hoffnung und Unzufriedenheit aus.',
     'Der Nachfolger Frostpunk 2 spielt ebenfalls in der vereisten Welt, mit Stadtvierteln und Fraktionen.',
   ],
-  hours: { main: null },
+  hours: { main: 11, all: 56 },
   compass: { tension: 0.65, story: 0.2 },
   company: 'solo',
   moods: [

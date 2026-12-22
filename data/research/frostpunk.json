@@ -7,7 +7,8 @@
       323190
     ],
     "note": "323190 = Frostpunk; Frostpunk 2 (1601580) ist ein eigenes Spiel",
-    "verified": true
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "11 bit studios",
   "publisher": "11 bit studios",
@@ -16,10 +17,10 @@
   "genreDe": "Aufbau- und Überlebensstrategie",
   "settingDe": "Alternatives 19. Jahrhundert, eine Eiszeit; die letzte Stadt liegt in einem Krater um einen Kohlegenerator",
   "hours": {
-    "main": null,
-    "mainPlus": null,
-    "all": null,
-    "source": null
+    "main": 11,
+    "mainPlus": 25,
+    "all": 56,
+    "source": "HowLongToBeat laut isthereanydeal.com"
   },
   "worldKm2": {
     "value": null,

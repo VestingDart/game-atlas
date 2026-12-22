@@ -7,7 +7,8 @@
       3035570
     ],
     "note": "3035570 = Assassin's Creed Mirage (auf Steam seit 17. Oktober 2024, ein Jahr nach Release)",
-    "verified": true
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "Ubisoft Bordeaux",
   "publisher": "Ubisoft",

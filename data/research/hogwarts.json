@@ -7,7 +7,8 @@
       990080
     ],
     "note": "eine ID für alle Editionen",
-    "verified": true
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "Avalanche Software",
   "publisher": "Warner Bros. Games (Portkey Games)",

@@ -47,6 +47,9 @@ export interface Launch {
   href: string | null;
 }
 
+/** where the browser keeps the library from a localconfig.vdf */
+const KEPT = 'game-atlas.bibliothek';
+
 /**
  * The one place that knows where the player is, what they own and what the 3D scene should do.
  * Components read its fields and call its methods; nothing else talks to the engine or to Steam.
@@ -120,6 +123,8 @@ class AtlasState {
     const face = async (family: string, file: string, d: FontFaceDescriptors) => {
       document.fonts.add(await new FontFace(family, `url(${new URL(`fonts/ui/${file}`, document.baseURI).href})`, d).load());
     };
+    // asked right away, so the chart rises with the player's own hours
+    const server = this.client.available();
     const only = q.get('only')?.split(',');
     const list = only ? WORLDS.filter((w) => only.includes(w.meta.id)) : WORLDS;
     await Promise.all([
@@ -139,6 +144,8 @@ class AtlasState {
       Object.assign(window, { atlasState: this, ready: true });
       return;
     }
+    const kept = this.kept();
+    if (kept) this.use(kept, 'file');
     if (location.hash.length > 1) this.route(true);
     else if (!this.calm) {
       // the chart opens at its compass rose, then the whole atlas rises out of the sea
@@ -147,7 +154,7 @@ class AtlasState {
       engine.rig.fly(this.landing(), { dur: 6.4 });
     }
     engine.start();
-    void this.connect();
+    void this.connect(server);
   }
 
   /**
@@ -226,6 +233,7 @@ class AtlasState {
     }
     this.view = view;
     this.push();
+    if (view === 'steam' && !this.server) void this.connect();
   }
 
   /** One step up: place, world, map. Panels close. */
@@ -362,11 +370,12 @@ class AtlasState {
   // --------------------------------------------------------------- Steam
 
   /** Looks for the local server and reads the library if there is one. */
-  async connect(): Promise<void> {
-    this.server = await this.client.available();
+  async connect(found = this.client.available()): Promise<void> {
+    this.server = await found;
     if (!this.server) return;
     this.status = await this.client.status().catch(() => null);
     await this.read(() => this.client.library(), true);
+    if (this.world) void this.loadDetail(this.world);
   }
 
   private async read(get: () => Promise<Library>, quiet = false): Promise<boolean> {
@@ -414,8 +423,10 @@ class AtlasState {
     try {
       if (file.size > 40e6) throw new Error('Diese Datei ist zu groß für eine localconfig.vdf.');
       const names = new Map(GAMES.flatMap((g) => g.appIds.map((a) => [a, g.title] as const)));
-      this.use(libraryFromVdf(await file.text(), names), 'file');
+      const lib = libraryFromVdf(await file.text(), names);
+      this.use(lib, 'file');
       this.history = [];
+      this.keep(lib);
       return true;
     } catch (e) {
       this.problem = e instanceof Error ? e.message : String(e);
@@ -430,10 +441,30 @@ class AtlasState {
   }
 
   forget(): void {
+    if (this.source === 'file') this.keep(null);
     this.source = 'none';
     this.library = null;
     this.history = [];
     this.paint();
+  }
+
+  /** What a file brought along stays in this browser, so nobody has to dig for it twice. */
+  private keep(lib: Library | null): void {
+    try {
+      if (lib) localStorage.setItem(KEPT, JSON.stringify(lib));
+      else localStorage.removeItem(KEPT);
+    } catch {
+      // private windows and some frames store nothing
+    }
+  }
+
+  private kept(): Library | null {
+    try {
+      const lib = JSON.parse(localStorage.getItem(KEPT) ?? 'null') as Library | null;
+      return lib?.games.every((g) => Number.isFinite(g.appId) && Number.isFinite(g.minutes) && typeof g.name === 'string') ? lib : null;
+    } catch {
+      return null;
+    }
   }
 
   private use(lib: Library, source: SourceKind): void {

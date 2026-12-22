@@ -6,8 +6,9 @@
     "appIds": [
       814380
     ],
-    "note": null,
-    "verified": true
+    "note": "",
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "FromSoftware",
   "publisher": "Activision (Japan: FromSoftware)",

@@ -4,7 +4,7 @@ export default {
   id: 'terraria',
   title: 'Terraria',
   short: 'Terraria',
-  appIds: [105600],
+  appIds: [105600, 1281930],
   studio: 'Re-Logic',
   publisher: 'Re-Logic',
   released: '2011-05-16',
@@ -39,7 +39,7 @@ export default {
     'Gebaut, gegraben und gekämpft wird allein oder gemeinsam mit anderen.',
   ],
   worldKm2: null,
-  hours: { main: null, all: null },
+  hours: { main: 52, all: 206 },
   compass: { tension: 0.1, story: -0.8 },
   company: 'solo+koop',
   moods: [

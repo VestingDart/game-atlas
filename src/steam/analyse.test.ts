@@ -20,8 +20,10 @@ const clean = (text: string): void => assert.doesNotMatch(text, /[!–—]|undef
 
 test('example covers every atlas game', () => {
   const ids = new Set(exampleLibrary(NOW).games.map((g) => g.appId));
-  for (const w of worlds) for (const id of w.appIds) assert.ok(ids.has(id), `${w.id} ${id}`);
-  const others = ids.size - new Set(worlds.flatMap((w) => w.appIds)).size;
+  // the main edition of each; nobody owns every remaster and VR version
+  for (const w of worlds) assert.ok(ids.has(w.appIds[0]!), w.id);
+  const known = new Set(worlds.flatMap((w) => w.appIds));
+  const others = [...ids].filter((id) => !known.has(id)).length;
   assert.ok(others >= 22);
   assert.equal(exampleLibrary(NOW).player!.name, 'Beispielspieler');
 });

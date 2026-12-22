@@ -197,7 +197,7 @@ function insightsFor(list: AtlasGame[], a: Omit<Analysis, 'insights'>, lib: Libr
     .sort((x, y) => y.p.minutes / y.w.hours!.main! - x.p.minutes / x.w.hours!.main!)[0];
   if (over) {
     const times = Math.floor(over.p.minutes / 60 / over.w.hours!.main!);
-    add('over', 76, `Für die Hauptstory von ${over.name} reichen rund ${zahl(over.w.hours!.main!)} Stunden. Bei dir sind es ${zahl(Math.round(over.p.minutes / 60))}, mehr als das ${TIMES[times] ?? `${zahl(times)}fache`}.`, over.w.id);
+    add('over', 76, `${over.name} ist in rund ${zahl(over.w.hours!.main!)} Stunden durchgespielt. Bei dir sind es ${zahl(Math.round(over.p.minutes / 60))}, mehr als das ${TIMES[times] ?? `${zahl(times)}fache`}.`, over.w.id);
   }
   const brief = [...played].reverse().find((r) => r.p.minutes <= 120);
   if (brief) add('brief', 50, `In ${brief.name} warst du bisher nur ${stunden(brief.p.minutes)} Die Karte dort ist noch fast weiß.`, brief.w.id);
@@ -209,7 +209,7 @@ function insightsFor(list: AtlasGame[], a: Omit<Analysis, 'insights'>, lib: Libr
   const ahead = rows.filter((r) => r.p.owned && !r.p.started && r.w.hours?.main);
   if (ahead.length >= 2) {
     const hours = Math.round(sum(ahead, (r) => r.w.hours!.main!));
-    add('ahead', 62, `${zahl(ahead.length)} Welten gehören dir und sind noch unberührt. Allein ihre Hauptstorys wären rund ${zahl(hours)} Stunden.`);
+    add('ahead', 62, `${zahl(ahead.length)} Welten gehören dir und sind noch unberührt. Sie alle einmal durchzuspielen, dauert rund ${zahl(hours)} Stunden.`);
   }
   const lastYear = a.lastYears.filter((y) => y.year < new Date(now * 1000).getFullYear() && y.ids.length >= 2).at(-1);
   if (lastYear) {
@@ -325,7 +325,7 @@ function character(world: AtlasGame): string {
   const mood = tension > 0.35 ? 'Fordernd' : tension < -0.35 ? 'Ruhig' : 'Ausgewogen';
   const form = story > 0.35 ? 'mit starker Geschichte' : story < -0.35 ? 'und du bist frei unterwegs' : 'zwischen Erzählung und Freiheit';
   const hours = world.hours?.main;
-  const time = hours ? ` Die Hauptstory dauert rund ${zahl(hours)} Stunden.` : ' Ein Ende ist hier nicht vorgesehen.';
+  const time = hours ? ` Durchgespielt ist es in rund ${zahl(hours)} Stunden.` : ' Ein Ende ist hier nicht vorgesehen.';
   const together = world.company === 'solo+koop' || world.company === 'koop' ? ' Geht auch zu mehreren.' : '';
   return `${mood} ${form}.${time}${together}`;
 }
@@ -352,7 +352,7 @@ function reason(world: AtlasGame, p: WorldPlay, now: number): string {
       ? `${time}, zuletzt ${since}.${installed}`
       : `${time}, ${since} nicht mehr.${installed}`;
   }
-  const hours = world.hours?.main ? ` Die Hauptstory dauert rund ${zahl(world.hours.main)} Stunden.` : '';
+  const hours = world.hours?.main ? ` Durchgespielt ist es in rund ${zahl(world.hours.main)} Stunden.` : '';
   if (p.installed) return `Schon installiert und noch nie gestartet.${hours}`;
   if (p.owned) return `Liegt in deiner Bibliothek und wartet auf den ersten Start.${hours}`;
   return `Fehlt noch in deiner Bibliothek.${hours}`;

@@ -17,7 +17,7 @@
 
   const times = $derived.by(() => {
     const rows: { label: string; hours: number; own?: boolean }[] = [];
-    if (m.hours?.main) rows.push({ label: 'Hauptstory', hours: m.hours.main });
+    if (m.hours?.main) rows.push({ label: 'Einmal durch', hours: m.hours.main });
     if (m.hours?.all) rows.push({ label: 'Alles gesehen', hours: m.hours.all });
     if (play && play.minutes >= 60) rows.push({ label: atlas.source === 'example' ? 'Beispielspieler' : 'Du', hours: play.minutes / 60, own: true });
     return rows;

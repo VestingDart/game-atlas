@@ -22,12 +22,12 @@
           <span>{hours ? (hours === 1 ? 'Stunde' : 'Stunden') : 'Minuten'} hier{#if play.last},<br />zuletzt {seit(play.last)}{/if}</span>
         </div>
       {:else}
-        <p class="nie">{play.started ? 'Gestartet, mehr weiß Steam nicht.' : 'Hier warst du noch nie.'}{#if !play.started && m.hours?.main}<span>Die Hauptstory dauert rund {stunden(m.hours.main * 60)}</span>{/if}</p>
+        <p class="nie">{play.started ? 'Gestartet, mehr weiß Steam nicht.' : 'Hier warst du noch nie.'}{#if !play.started && m.hours?.main}<span>Durchgespielt ist es in rund {zahl(m.hours.main)} Stunden</span>{/if}</p>
       {/if}
     {:else if m.hours?.main}
       <div class="std">
         <b>{zahl(m.hours.main)}</b>
-        <span>Stunden für die Hauptstory{#if m.hours.all},<br />{zahl(m.hours.all)}, wer alles sehen will{/if}</span>
+        <span>Stunden, einmal durch{#if m.hours.all},<br />{zahl(m.hours.all)}, wer alles sehen will{/if}</span>
       </div>
     {/if}
     {#if play?.achievements?.total}

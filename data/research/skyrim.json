@@ -5,10 +5,12 @@
   "steam": {
     "appIds": [
       489830,
-      72850
+      72850,
+      611670
     ],
-    "note": "489830 = Special Edition (Haupt-ID), 72850 = Original von 2011, laut SteamDB im Store nicht mehr gelistet",
-    "verified": true
+    "note": "489830 = Special Edition (Haupt-ID), 72850 = Original von 2011, laut SteamDB im Store nicht mehr gelistet; 611670 = Skyrim VR",
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "Bethesda Game Studios",
   "publisher": "Bethesda Softworks",

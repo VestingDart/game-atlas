@@ -28,7 +28,7 @@
     <dl>
       {#if play?.last}<div><dt>Zuletzt</dt><dd>{seit(play.last)}</dd></div>{/if}
       {#if play?.achievements && !compact}<div><dt>Errungenschaften</dt><dd>{play.achievements.done} von {play.achievements.total}</dd></div>{/if}
-      {#if meta.hours?.main && (!play || !play.minutes)}<div><dt>Hauptstory</dt><dd>rund {stunden(meta.hours.main * 60)}</dd></div>{/if}
+      {#if meta.hours?.main && (!play || !play.minutes)}<div><dt>Einmal durch</dt><dd>rund {stunden(meta.hours.main * 60)}</dd></div>{/if}
       <div><dt>Planquadrat</dt><dd>{placeField(id)}</dd></div>
     </dl>
   </div>

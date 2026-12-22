@@ -36,7 +36,7 @@ export default {
     'Das Stadion in den Ruinen entspricht dem Footballstadion von Denver.',
     'Song\'s Edge sollte laut den Lokalisierungsdateien ursprünglich Cold Neck heißen.',
   ],
-  hours: { main: null, all: null },
+  hours: { main: 22, all: 60 },
   compass: { tension: 0.35, story: 0.35 },
   company: 'solo',
   moods: [

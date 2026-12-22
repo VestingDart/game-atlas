@@ -59,10 +59,13 @@ export class SteamClient {
     return data as T;
   }
 
-  /** false on a page without the local server; decides within 1.5 seconds */
-  async available(): Promise<boolean> {
+  /**
+   * false on a page without the local server. The limit is generous on purpose: while the worlds are being built the page
+   * gets round to an answer late, however quickly it came.
+   */
+  async available(limit = 20_000): Promise<boolean> {
     const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 1500);
+    const timer = setTimeout(() => stop.abort(), limit);
     try {
       const status = await this.#call<Partial<Status>>('status', 'GET', undefined, stop.signal);
       return typeof status?.version === 'string' && !!status.steam;

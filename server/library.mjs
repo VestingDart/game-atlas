@@ -115,8 +115,8 @@ export function createLibrary({ env = process.env, store, cacheDir, researchDir,
       const meta = info.get(appId);
       const minutes = Math.max(here?.minutes ?? 0, there?.playtime_forever ?? 0);
       let name = meta?.name ?? disk?.name ?? there?.name;
-      // without appinfo keep played games anyway, rather than losing their time
-      if (!name && infoMissing && minutes) name = `Steam-Spiel ${appId}`;
+      // without appinfo keep played games anyway, rather than losing their time; the atlas knows its own worlds by their number
+      if (!name && minutes && (infoMissing || atlas.has(appId))) name = `Steam-Spiel ${appId}`;
       if (!name || !isGame(appId, name, meta?.type)) continue;
       const game = { appId, name, minutes, owned: owned ? !!there : true };
       const recent = Math.max(here?.minutes2w ?? 0, there?.playtime_2weeks ?? 0);
@@ -181,7 +181,8 @@ export function createLibrary({ env = process.env, store, cacheDir, researchDir,
           return result;
         })
         .catch((error) => {
-          if (started === generation && error instanceof Problem) problem = error.message;
+          // a computer without Steam is a state, not a problem: the page has its own words for it
+          if (started === generation && error instanceof Problem && error.message !== NOTHING) problem = error.message;
           throw error;
         })
         .finally(() => {

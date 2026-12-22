@@ -211,7 +211,7 @@
   label span { display: block; font: italic 500 18px var(--satz); color: var(--matt); }
   input { width: 100%; font: 600 20px var(--daten); min-height: 44px; border-bottom: 2px solid var(--knochen); }
   input::placeholder { color: rgba(230, 224, 211, .38); }
-  input:focus { border-bottom-color: var(--orange); }
+  input:focus { border-bottom: 4px solid var(--orange); padding-top: 2px; outline: none !important; }
   .voll { justify-self: start; background: var(--orange); color: var(--tinte); font: 800 23px var(--satz); padding: 0 24px; min-height: 52px; }
 
   .fehler { font: 600 18px/1.35 var(--daten); margin: 14px 0; padding: 12px 16px; background: var(--orange); color: var(--tinte); max-width: 36em; }

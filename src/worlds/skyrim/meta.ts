@@ -4,7 +4,7 @@ export default {
   id: 'skyrim',
   title: 'The Elder Scrolls V: Skyrim',
   short: 'Skyrim',
-  appIds: [489830, 72850],
+  appIds: [489830, 72850, 611670],
   studio: 'Bethesda Game Studios',
   publisher: 'Bethesda Softworks',
   released: '2011-11-11',

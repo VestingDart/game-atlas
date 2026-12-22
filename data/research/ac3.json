@@ -8,7 +8,8 @@
       208480
     ],
     "note": "911400 = Remastered (2019, Hauptversion), 208480 = Original 2012 (nicht mehr kaufbar)",
-    "verified": true
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "Ubisoft Montreal",
   "publisher": "Ubisoft",

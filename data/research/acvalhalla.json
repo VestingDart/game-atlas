@@ -7,7 +7,8 @@
       2208920
     ],
     "note": "2208920 = Assassin's Creed Valhalla (Steam seit Dezember 2022)",
-    "verified": true
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "Ubisoft Montreal",
   "publisher": "Ubisoft",

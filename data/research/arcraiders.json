@@ -6,8 +6,9 @@
     "appIds": [
       1808500
     ],
-    "note": "1808500 = ARC Raiders; App ID nicht per Suche geprüft",
-    "verified": false
+    "note": "1808500 = ARC Raiders",
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List"
   },
   "developer": "Embark Studios",
   "publisher": "Embark Studios",

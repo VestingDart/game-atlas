@@ -7,7 +7,7 @@ export default {
   id: 'darksouls',
   title: 'Dark Souls: Remastered',
   short: 'Dark Souls',
-  appIds: [570940],
+  appIds: [570940, 211420],
   studio: 'FromSoftware (Remaster mit QLOC)',
   publisher: 'Bandai Namco Entertainment',
   released: '2018-05-23',

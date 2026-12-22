@@ -4,10 +4,12 @@
   "shortTitle": "Dark Souls",
   "steam": {
     "appIds": [
-      570940
+      570940,
+      211420
     ],
-    "note": "Remastered; die Prepare to Die Edition ist nicht mehr im Verkauf",
-    "verified": true
+    "note": "Remastered; die Prepare to Die Edition ist nicht mehr im Verkauf; 211420 = Prepare to Die Edition von 2012, nicht mehr im Verkauf",
+    "verified": true,
+    "checked": "2026-12-22, öffentliche Listen jsnli/steamappidlist und dgibbs64/SteamCMD-AppID-List; dort nicht geführt: 211420"
   },
   "developer": "FromSoftware (Remaster mit QLOC)",
   "publisher": "Bandai Namco Entertainment (Japan: FromSoftware)",
