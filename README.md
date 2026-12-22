@@ -40,14 +40,14 @@ npm start
 2. **Mit eigenem Schlüssel.** Ein [Steam-Web-API-Schlüssel](https://steamcommunity.com/dev/apikey) zeigt auch Spiele, die nie auf diesem
    Rechner waren, und deine Errungenschaften. Er wird im Bereich „Steam“ eingetragen und bleibt in einer Datei auf deinem Rechner.
 3. **Mit einer Datei.** Ohne das Programm genügt es, die `localconfig.vdf` aus dem Steam-Ordner ins Fenster zu ziehen. Sie verlässt den
-   Browser nicht.
+   Browser nicht, und er merkt sich deine Stunden bis zum nächsten Mal.
 
 Zum Ausprobieren gibt es einen erfundenen Beispielspieler. Wie das Lesen im Einzelnen funktioniert, steht in [docs/steam.md](docs/steam.md).
 
 ## Was drin ist
 
 - **Karte.** Alle Welten auf einem gedruckten Blatt mit Suchgitter, Windrose und Seenamen.
-- **Welten.** Jede ist ein eigenes 3D-Modell mit acht bis zwölf Orten, zwei Stimmungen, Rundflug und Wissenswertem.
+- **Welten.** Jede ist ein eigenes 3D-Modell mit acht bis zwölf Orten, zwei Stimmungen, eigenem Klang, Rundflug und Wissenswertem.
 - **Register.** Alle Spiele und Orte alphabetisch, mit Verweis auf das Suchgitter.
 - **Auswertung.** Deine Stunden als Bergtafel, Bohrkern und Logbuch, dazu die Welten im Größenvergleich.
 - **Was spiele ich heute?** Eine Windrose zwischen ruhig und brutal, Freiheit und Geschichte. Du drehst, der Atlas schlägt vor.
@@ -59,7 +59,8 @@ Zum Ausprobieren gibt es einen erfundenen Beispielspieler. Wie das Lesen im Einz
 | `/` | Suche über Spiele und Orte |
 | `R` `A` `K` `S` | Register, Auswertung, Kompass, Steam |
 | `Q` `E` | voriger und nächster Ort in einer Welt |
-| `F` `I` | Rundflug, Wissenswertes |
+| `M` `F` `I` | andere Stimmung, Rundflug, Wissenswertes |
+| `T` | Ton ein und aus |
 | `Esc` | einen Schritt zurück |
 
 ## Aufbau
@@ -74,6 +75,11 @@ Zum Ausprobieren gibt es einen erfundenen Beispielspieler. Wie das Lesen im Einz
 | `docs` | Gestaltung, Bildregie, Anleitung zum Bauen neuer Welten |
 
 Eine neue Welt bauen: [docs/welten-bauen.md](docs/welten-bauen.md).
+
+`npm run build` schreibt alles nach `dist`. Der Ordner läuft auf jedem einfachen Webspeicher, dann ohne den kleinen Server und mit der Datei als Weg zu den
+Spielzeiten. Bis die Karte steht, lädt der Atlas knapp 5 MB, jede Welt beim ersten Besuch 1 bis 3 MB. Die Landschaften liegen dafür als Text in
+`worlds/*.json`, weil manche Speicher unbekannte Binärdateien nicht ausliefern. Die Dateinamen bleiben von Mal zu Mal gleich, so ändert sich bei einer
+neuen Fassung nur, was wirklich neu ist.
 
 ```bash
 npm run dev

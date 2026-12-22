@@ -116,8 +116,9 @@ Typ `WorldMeta` in `src/engine/world.ts`. Hinweise:
 - `view`: Eröffnungsbild. dist 95 bis 135, pitch 14 bis 32. Flach = Panorama mit Himmel, steil = Kartenblick.
 - `terrain.strata`: vier Gesteinsfarben für Schnittkanten, `rim` die Erdkante oben, `bottom` Tiefe (Standard 9).
 - `compass`: `tension` −1 (zum Runterkommen) … 1 (Puls 180), `story` −1 (frei losziehen) … 1 (Geschichte erleben).
-- `sound`: Stichworte aus: wind, sea, birds, rain, fire, machine, cave, city, night, insects, stream, bells, space, desert,
-  blizzard, forge, underwater, battle, choir.
+- `sound`: Schichten des Klangs aus: wind, sea, birds, rain, storm, fire, machine, cave, city, night, insects, stream, bells, space,
+  desert, blizzard, forge, underwater, battle, choir, firework, ship. Alles wird beim Abspielen berechnet (`src/engine/sound.ts`), es gibt keine
+  Aufnahmen. Aus der Stimmung leitet sich ab, was nachts verstummt oder dazukommt; wo das nicht reicht, bekommt sie ihr eigenes `sound`.
 
 ### Ton der Texte
 
@@ -163,8 +164,19 @@ Achtung: Steht etwas auf Gelände mit Stufen, die Höhe an der Stelle abfragen, 
 **Budget** nah: höchstens etwa 1,3 Mio. Dreiecke (das Foto-Werkzeug nennt die Zahl), etwa 150 einzelne Meshes. Viele
 kleine Teile in einem Kit sammeln, das ist ein einziges Mesh.
 
+## Eigene Interpretation, keine Kopie
+
+Jede Welt ist ein selbst entworfenes Diorama zum Thema des Spiels, wie ein Kartenmaler es für einen Atlas malen würde. Tatsachen sind: wie die
+Gegenden heißen, wo sie ungefähr liegen, was für Landschaften es sind. Alles Sichtbare ist selbst entworfen: Silhouetten, Grundrisse, Bauwerke, Wesen,
+Farben. Die Quellen dafür sind dieselben wie bei den Spielen, also echte Architektur, echte Landschaften, Sagen und Malerei. Keine Figuren, keine
+Logos, keine Spieldateien, keine Texte aus dem Spiel, kein Bauwerk Stein für Stein. Wer das Spiel kennt, soll es am Thema erkennen, nicht an einer
+Nachbildung. Fakten kommen aus `data/research/<id>.json`, Unsicheres bleibt weg.
+
 ## Fertig ist eine Welt, wenn
 
+- ein Spieler sie ohne Titel erkennt: am Umriss, an den Farbzonen, am Helden im Bild,
+- das Eröffnungsbild Tiefe und Licht hat und kein flacher Teppich mit Klötzchen ist (große Formen und Silhouetten zuerst),
+- sich etwas bewegt,
 - Eröffnungsbild, Rückseite, Draufsicht, beide Stimmungen und `--far` gut aussehen,
 - jeder Ort mit seiner Kameraeinstellung etwas Erkennbares zeigt und nichts schwebt oder im Berg steckt,
 - das Foto-Werkzeug keine MELDUNGEN ausgibt,

@@ -1,36 +1,22 @@
 # Bau der Oberfläche
 
-Die Gestaltung ist entschieden, hier steht, wie sie in die echte Anwendung kommt. Erst `docs/gestaltung.md` lesen (Idee, Farben, Schrift, Verbote),
-dann das hier. Svelte 5 mit Runen, TypeScript streng, kein weiteres Paket.
-
-## Was entschieden ist
-
-Drei Entwürfe liegen in `/tmp/claude-0/s/524587853089/scratchpad/entwurf/{a,b,c}/` als HTML mit Bildern in `png/`. Es gilt:
-
-- **B „Kartenmenü“ ist das Grundgerüst**: Karte mit Kompassleiste, Peilklammern und Steckbrief, Spielblatt mit Ankunft, Ruhe und Ort, Register, Handy. Die
-  Tasten sind zugleich die Knöpfe.
-- **C „Schautafel“ ist die Auswertung**: orange Wandtafel, gestochene Berge mit hängenden Flüssen, Bohrkern, Weltgrößen, Logbuch. Aus C kommt auch
-  die kleine Gitterkarte im Register, auf der die Welten an ihrer echten Stelle liegen.
-- **A liefert die Legende** auf der Karte: „Je tiefer die See, desto länger warst du dort“, mit kleinen Inseln für nie, 10, 50 und über 150 Stunden.
-
-Die Entwürfe sind der Maßstab für Proportion, Dichte, Schriftgrößen und Ton. Sie waren aber Bilder: feste Zahlen, ein Fenster, sechs Spiele. In der
-Anwendung muss alles mit echten Daten, 41 Welten, langen und kurzen Namen, mit und ohne Steam und in jeder Fenstergröße stimmen. Wo der Entwurf
-schummelt (Maßstab „5 km“ auf der Übersicht, feste Pixelorte), wird es richtig gemacht oder weggelassen.
+Wie die Oberfläche gebaut ist und woran sie sich hält. Die Idee dahinter, Farben, Schriften und Verbote stehen in `docs/gestaltung.md`. Svelte 5 mit
+Runen, TypeScript streng, kein weiteres Paket.
 
 ## Wo was liegt
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html`, `src/main.ts` | Leinwand, Ladebild, Einstieg. Fertig. |
+| `index.html`, `src/main.ts` | Leinwand, Ladebild, Einstieg. |
 | `src/ui/state.svelte.ts` | **Der Zustand** (`atlas`): wo man ist, Steam, Reisen, Adressen. Nur hier wird mit Engine und Steam gesprochen. |
+| `src/ui/ui.svelte.ts` | Was nur die Oberfläche angeht: offene Schubladen und ob wenig Platz ist (`narrow` hochkant, `flat` Handy quer, `compact` eins von beiden). |
+| `src/ui/ton.svelte.ts`, `Ton.svelte` | Klang ein und aus. Von sich aus ist der Atlas stumm; die Wahl bleibt im Browser. |
 | `src/ui/app.css` | Farben, Schriften, Taste (`kbd`), `.hinweis`, `.aufbild` (Schrift auf dem Bild), `--rand`, `--zug`. |
 | `src/ui/Titel.svelte` | Titelzug eines Spiels: `<Titel id size max? align? compact? />`, lädt seine Schrift selbst. |
 | `src/ui/App.svelte` | Welche Ansicht gerade steht. |
 | `src/lettering/titel.ts` | Titelzüge aller 41 Spiele, von dort auch `loadTitel(id)` für SVG. |
 | `src/worlds/index.ts` | `WORLDS`, `worldById`; `layout.ts`: `SPOTS`, `SEAS`, `SHEET`, `feld()` |
 | `src/steam/format.ts` | `stunden`, `seit`, `datum`, `zahl`, `dauerInWorten`, `groesse`. Immer diese benutzen. |
-
-Der Zustand gehört allen: fehlt etwas, klein und gezielt ergänzen (Edit, nie die Datei neu schreiben), im Bericht nennen.
 
 ## Der Zustand `atlas`
 
@@ -59,6 +45,14 @@ Abbau `off()`. Feste DOM-Knoten, nur `transform` und `opacity`.
 Die Übersicht ist ein gedrucktes Blatt: Rahmen mit Gitterbuchstaben, Gewässernamen, Windrose und der große Titel „Game Atlas“ sind schon in 3D gedruckt. Die
 Oberfläche wiederholt davon nichts. Welten ohne Spielzeit sind orange Strichzeichnungen, sobald Steam-Daten da sind.
 
+## Der Auftakt
+
+`landing()` in `state.svelte.ts` bestimmt den ersten Ausschnitt: ein breites Fenster zeigt das ganze Blatt, ein schmales die Ecke mit dem Titel, ein
+Handy die See um die Windrose. Beim Öffnen steht die Kamera dicht über der Rose, dann heben sich die Inseln aus dem Papier (`playIntro()`). Wer währenddessen
+eine Welt anklickt, wartet nicht: der Rest läuft dann fünfmal so schnell ab. Mit einer Adresse wie `#skyrim-weisslauf` geht es ohne Auftakt direkt dorthin.
+
+Die Legende unten rechts („Je tiefer die See, desto länger warst du dort“) erscheint erst mit Spieldaten. Bis dahin steht dort, wie man segelt.
+
 ## Regeln
 
 1. **Drei Datenlagen** überall: ohne Steam (alles funktioniert, nichts wirkt kaputt, nirgends „0 Stunden“), mit Beispieldaten (`source === 'example'`, dann
@@ -72,16 +66,14 @@ Oberfläche wiederholt davon nichts. Welten ohne Spielzeit sind orange Strichzei
 5. **Durchlässig**: Behälter über der Szene haben `pointer-events: none`, nur Bedienelemente fangen Zeiger. Sonst lässt sich die Karte nicht ziehen.
 6. **Bewegung** nach `docs/gestaltung.md`: 180 bis 500 ms mit `var(--zug)`, nie federn, unter `prefers-reduced-motion` nur Blenden. Zustände wechseln nicht
    hart: was geht, geht kurz (150 ms), was kommt, nimmt sich Zeit und kommt gestaffelt.
-7. **Größen**: 1440×900, 1280×720, 2560×1440, 1024×768, 390×844 hochkant und 844×390 quer. Unter 760 px Breite eigenes Layout, kein geschrumpftes.
+7. **Größen**: 1440×900, 1280×720, 2560×1440, 1024×768, 390×844 hochkant und 844×390 quer, dazu halbe Fenster (720 und 900 px breit, 620 px hoch). Unter
+   760 px Breite eigenes Layout, kein geschrumpftes.
 8. Keine Netzadressen außer den Links aus `launch()`. Keine `alert`, `confirm`, `window.open`. `localStorage` nur in `try/catch`. Eigene Dateien relativ (`./…`).
 9. Sauberer Code: kleine Komponenten, sprechende Namen, wenige Kommentare (englisch, nur wo es nötig ist), keine toten Zeilen. `npm run check` ohne Fehler.
 
 ## Prüfen
 
 `npm run ui -- <was>` fotografiert die echte Anwendung nach `tools/out/ui-….png` (Beispiele im Kopf von `tools/ui.mjs`): `karte --hover=skyrim --beispiel`,
-`skyrim --beispiel`, `skyrim --ankunft`, `skyrim/0`, `register --beispiel`, `auswertung --beispiel --voll`, `kompass`, `steam`, dazu `--w= --h= --touch` und `--tu="…"` für
-eigenes JavaScript davor (`atlasState` ist der Zustand). `--only=skyrim,witcher3,hzd` lädt weniger Welten und ist viel schneller. Es fotografiert immer nur einer, bei
-Andrang kurz warten. **Jedes Bild mit Read ansehen**, neben den Entwurf halten und so lange nachbessern, bis es mindestens so gut ist. Danach die Übergänge:
-mehrere Bilder kurz hintereinander über `--tu` und `--warte`.
-
-Kein git, keine weiteren Agents, kein `npm install`, keine fremden Prozesse beenden. An Engine und Welten nichts ändern, Wünsche in den Bericht.
+`skyrim --beispiel`, `skyrim --ankunft`, `skyrim/0`, `register --beispiel`, `auswertung --beispiel --voll`, `kompass`, `steam`, dazu `--w= --h= --touch` und
+`--tu="…"` für eigenes JavaScript davor (`atlasState` ist der Zustand). `--only=skyrim,witcher3,hzd` lädt weniger Welten und ist viel schneller. Für Übergänge
+mehrere Bilder kurz hintereinander über `--tu` und `--warte`. Es fotografiert immer nur ein Aufruf, weitere warten.

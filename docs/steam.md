@@ -10,7 +10,11 @@ Die Datentypen stehen in `src/steam/types.ts` und sind der Vertrag zwischen Serv
    installierte Spiele, Genres, Fortschritt lesen.
 2. **Web-API** (freiwillig): mit eigenem API-Schlüssel und SteamID, Profil-Link oder Kurzname. Ergänzt Spiele, die nie auf diesem Rechner
    waren, Errungenschaften mit Seltenheit und Profilbild.
-3. **Datei** `localconfig.vdf` in das Fenster ziehen. Bleibt im Browser.
+3. **Datei** `localconfig.vdf` in das Fenster ziehen. Sie verlässt den Browser nicht. Was daraus gelesen wurde, merkt er sich (`localStorage`), bis man
+   auf „Trennen“ drückt.
+
+Mehrere Fassungen eines Spiels zählen zu einer Welt (`appIds` in `src/worlds/<id>/meta.ts`): Skyrim, die Special Edition und VR zum Beispiel, oder Terraria und
+tModLoader. Die erste Nummer ist die Hauptfassung. Kennt Steams Namensdatei ein Spiel des Atlas nicht, zählt es trotzdem.
 
 ## Schnittstelle
 
