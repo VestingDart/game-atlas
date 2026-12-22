@@ -168,7 +168,7 @@
 <style>
   .kompass { position: fixed; inset: 0; pointer-events: none; }
   /* the night closes in from both sides, the harbour stays in the middle */
-  .kompass::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 9, 11, .95) 0%, rgba(7, 9, 11, .86) 32%, rgba(7, 9, 11, 0) 52%, rgba(7, 9, 11, 0) 60%, rgba(7, 9, 11, .82) 76%, rgba(7, 9, 11, .94) 100%); }
+  .kompass::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 9, 11, .95) 0%, rgba(7, 9, 11, .86) 32%, rgba(7, 9, 11, 0) 50%, rgba(7, 9, 11, 0) 56%, rgba(7, 9, 11, .93) 66%, rgba(7, 9, 11, .97) 100%); }
 
   .oben { position: absolute; left: var(--rand); top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; z-index: 1; }
   .oben button { pointer-events: auto; }

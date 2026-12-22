@@ -3,7 +3,7 @@ import type { WorldMeta } from '../../engine/world';
 export default {
   id: 'ac2',
   title: 'Assassin\'s Creed II',
-  short: 'AC II',
+  short: 'Assassin’s Creed II',
   appIds: [33230],
   studio: 'Ubisoft Montreal',
   publisher: 'Ubisoft',
