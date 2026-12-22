@@ -14,7 +14,8 @@ und Kartenmaler, auf keinen Fall wie automatisch zusammengewürfelt. Qualität g
    `bake/lib/sculpt.ts` (Geländeformen).
 4. `data/research/<id>.json` lesen.
 5. **Eine Welt nach der anderen** ganz fertig bauen: Relief → Vorschau ansehen → verbessern → backen → `meta.ts` → `scene.ts` → fotografieren →
-   ansehen → verbessern. Mindestens drei echte Verbesserungsrunden am Eröffnungsbild, jeden Ort einmal aus der Nähe.
+   ansehen → verbessern. Mindestens drei echte Verbesserungsrunden am Eröffnungsbild. Danach `npm run shot -- <id> --orte`: alle Orte, zweite
+   Stimmung und Rückseite auf einem nummerierten Bogen. Jede Ansicht muss gut sein: Kamera nicht im Berg oder in einer Baumkrone, Ort in der Bildmitte.
 
 ## Worauf ich beim Abnehmen achte
 
@@ -39,6 +40,8 @@ und Kartenmaler, auf keinen Fall wie automatisch zusammengewürfelt. Qualität g
   Silhouetten, Grundrisse, Bauwerke, Wesen, Farben. Schöpfe dafür aus denselben Quellen wie die Spiele, also aus echter Architektur, echten Landschaften, Sagen und
   Malerei (Burgen der Sengoku-Zeit, Karstberge, gotische Kathedralen, Krabben und Tiefseefische). Keine Figuren, keine Logos, keine Spieldateien, keine Texte
   aus dem Spiel, kein Bauwerk Stein für Stein.
+- **Das Thema bleibt dabei erkennbar.** Der Held aus `docs/regie.md` ist Pflicht, als dein eigenes Modell. Steht dort ein Sandwurm, baust du deinen eigenen Sandwurm und
+  keinen Rochen; steht dort eine Burg, wird es deine Burg. Wer das Spiel kennt, soll es am Thema erkennen, nicht an einer Nachbildung.
 - **Namen sind Tatsachen.** Die Orte heißen in `meta.ts` so wie im Spiel (`name` deutsch, `orig` original), damit der Spieler findet, was er sucht. Keine erfundenen
   Ortsnamen und keine Sätze über den Atlas selbst in den Texten.
 - Jeder Ort bekommt `kind` für sein Kartenzeichen: `stadt dorf feste berg tempel ruine hafen hoehle natur werk kampf wrack`.

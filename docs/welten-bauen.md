@@ -39,6 +39,7 @@ npm run bake -- <id>               # richtig backen -> public/worlds/<id>/ (5 bi
 npm run shot -- <id>               # Eröffnungsbild -> tools/out/shot-<id>.png
 npm run shot -- <id> --sheet       # Eröffnung, Rückseite, von oben, Nahaufnahme auf einem Blatt
 npm run shot -- <id> --place=3     # Nahaufnahme des vierten Orts
+npm run shot -- <id> --orte        # alle Orte, zweite Stimmung und Rückseite, nummeriert auf einem Bogen (-orte.jpg)
 npm run shot -- <id> --mood=1      # zweite Stimmung
 npm run shot -- <id> --far         # so sieht die Welt auf der Übersichtskarte aus
 npm run shot -- <id> --view=dist:60,yaw:20,pitch:25,x:-5,z:12
@@ -110,7 +111,8 @@ Typ `WorldMeta` in `src/engine/world.ts`. Hinweise:
 - Wer beim Ansehen nichts im Bild hat: `view.dist`, `yaw` und `pitch` des Orts anpassen. Verdeckt ein Berg den Blick, dreht die
   Kamera von selbst ein Stück, besser ist aber eine Einstellung, bei der sie das nicht muss.
 - `surround`: 'sea', 'sand', 'snow', 'clouds' (Wolkenmeer), 'void' (Weltall mit Sternen), 'chart' (bleibt Seekarte).
-  `water.shallow/deep` sind dabei die helle und dunkle Farbe dieser Fläche.
+  `water.shallow/deep` sind dabei die helle und dunkle Farbe dieser Fläche. Seen und Flüsse in der Welt bekommen dann ihre eigene Farbe über
+  `water.lake: ['#4f9a94', '#1d4a52']` (hell, tief), sonst sehen sie aus wie Sand, Schnee oder Wolke.
 - `view`: Eröffnungsbild. dist 95 bis 135, pitch 14 bis 32. Flach = Panorama mit Himmel, steil = Kartenblick.
 - `terrain.strata`: vier Gesteinsfarben für Schnittkanten, `rim` die Erdkante oben, `bottom` Tiefe (Standard 9).
 - `compass`: `tension` −1 (zum Runterkommen) … 1 (Puls 180), `story` −1 (frei losziehen) … 1 (Geschichte erleben).
