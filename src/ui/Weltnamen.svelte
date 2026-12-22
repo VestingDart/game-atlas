@@ -23,7 +23,7 @@
     w: number;
     h: number;
     depthW: number;
-    /** smallest size at which a second line of a title is still 13 px */
+    /** smallest size at which a second line of a title is still 11.5 px */
     floor: number;
     shown: boolean;
     frame: IslandFrame;
@@ -38,7 +38,7 @@
       w: 160,
       h: 34,
       depthW: 90,
-      floor: (two ? 13 / 0.56 : 15) / (t?.scale ?? 1),
+      floor: (two ? 11.5 / 0.56 : 15) / (t?.scale ?? 1),
       shown: false,
       frame: { x0: 0, y0: 0, x1: 0, y1: 0, name: { x: 0, y: 0, ok: false }, scale: 1 },
     };

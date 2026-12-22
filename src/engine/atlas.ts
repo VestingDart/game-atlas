@@ -93,7 +93,7 @@ export class World {
   known = 1;
   knownNow = 1;
   /** how steeply the charted sea floor drops around it, grows with the hours played */
-  steep = 1.15;
+  steep = 1.75;
   rise = 1;
   /** current stretch of the models while they pop up */
   popped = 1;
@@ -184,7 +184,9 @@ export class World {
           b.z1 = Math.max(b.z1, v.z);
         }
     }
-    if (b.x1 > b.x0) this.bounds = b;
+    const f = this.entry.meta.frame;
+    if (f) this.bounds = { x0: f[0], z0: f[1], x1: f[2], z1: f[3] };
+    else if (b.x1 > b.x0) this.bounds = b;
   }
 
   private assemble(near: boolean, quality: number, ticks: Tick[], groups: Map<string, { group: Group; grid: Grid | null }>): Group {
@@ -519,7 +521,7 @@ export class Atlas {
   setHours(hours: Record<string, number> | null): void {
     for (const w of this.worlds.values()) {
       const h = hours ? (hours[w.id] ?? 0) : null;
-      w.steep = h === null ? 1.15 : h <= 0 ? 0.5 : 0.75 + 1.65 * Math.min(1, Math.log(1 + h) / Math.log(1 + 400));
+      w.steep = h === null ? 1.75 : h <= 0 ? 0.5 : 0.75 + 1.65 * Math.min(1, Math.log(1 + h) / Math.log(1 + 400));
     }
     this.sound();
   }

@@ -68,6 +68,8 @@ export interface WorldMeta {
   geo?: Geo;
   /** half width the shadows must cover, default 60 */
   reach?: number;
+  /** what counts as the world on the overview, when that is more than its terrain: x0, z0, x1, z1 */
+  frame?: [number, number, number, number];
   /** seconds-long hint for the ambient sound */
   sound?: string[];
 }

@@ -33,10 +33,11 @@ uniform float uDraw;
 uniform vec4 uLight0;      // hover: x, z, radius, strength
 varying vec3 vW;
 
-float isoline(float v, float width) {
+float isoline(float v, float width, float dense) {
   float w = fwidth(v);
   float d = abs(fract(v - 0.5) - 0.5) / max(w, 1e-5);
-  return (1.0 - smoothstep(width - 0.55, width + 0.55, d)) * (1.0 - smoothstep(0.3, 0.75, w));
+  // from far away a chart shows fewer lines, not thinner ones
+  return (1.0 - smoothstep(width - 0.55, width + 0.55, d)) * (1.0 - smoothstep(dense * 0.4, dense, w));
 }
 
 vec3 chart(vec2 p, float dist) {
@@ -52,12 +53,15 @@ vec3 chart(vec2 p, float dist) {
   float fine = texture2D(uNoise, p * 0.019 - uTime * 0.0017).r - 0.5;
   float dd = max(0.0, d + (swell * 15.0 + fine * 1.5) * smoothstep(0.0, 18.0, d));
   // spacing grows with depth, as on a printed chart
-  // k: the more hours were sunk into a world, the steeper its sea floor drops
-  float v = pow(dd, 0.62) * 0.92 * k - uTime * 0.012;
-  float fade = exp(-dd * mix(0.05, 0.026, smoothstep(0.6, 2.2, k)));
-  float strong = mix(0.5, 1.25, smoothstep(0.55, 1.7, k));
-  float l = isoline(v, 0.62) * (0.06 + 0.6 * fade * strong);
-  float bold = isoline(v * 0.2, 0.95) * (0.08 + 0.7 * fade * strong);
+  float v = pow(dd, 0.62) * 0.92 * min(k, 1.5) - uTime * 0.012;
+  float fade = exp(-dd * 0.055);
+  float l = isoline(v, 0.62, 0.34) * (0.035 + 0.3 * fade);
+  float bold = isoline(v * 0.2, 0.95, 0.75) * (0.065 + 0.16 * fade);
+  // the hours: one bright ring after the other, none round a world never entered, seven beyond 400 hours
+  float rings = 7.0 * pow(clamp((k - 0.9) / 1.5, 0.0, 1.0), 2.0);
+  float q = pow(dd, 0.8) * 0.36;
+  float ring = isoline(q - uTime * 0.008, 1.0, 0.8) * smoothstep(rings + 0.9, rings + 0.1, q) * mix(1.05, 0.5, clamp(q / max(rings, 1.0), 0.0, 1.0));
+  bold = max(bold, ring);
   // nothing is printed beyond the neatline
   vec2 in0 = step(uSheet.xy, p) * step(p, uSheet.zw);
   float sheet = in0.x * in0.y;

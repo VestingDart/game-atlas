@@ -65,6 +65,7 @@ export default {
     },
   ],
   surround: 'void',
+  frame: [-38, -46, 38, 47],
   view: { dist: 114, yaw: 0, pitch: 31, x: 1, z: 5, y: 6 },
   terrain: { strata: ['#6a3c28', '#4a281e', '#7e4c30', '#34201e'], rim: '#3c241c', bottom: 2 },
   sound: ['space', 'battle'],
