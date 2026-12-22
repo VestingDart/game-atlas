@@ -222,7 +222,7 @@ export class Sea {
   }
 
   /** Sea floor of the world that is currently open, drives surf and shallows. */
-  setWorld(kind: Surround, x: number, z: number, grid: Grid | null): void {
+  setWorld(kind: Surround, x: number, z: number, grid: Grid | null, s = 1): void {
     const u = this.mesh.material.uniforms;
     u.uKind!.value = KIND[kind];
     u.uCentre!.value = { x, y: z };
@@ -233,8 +233,8 @@ export class Sea {
       const h = grid.cut ? grid.h.map((v, i) => (grid.s[i]! > 0 ? v : -7)) : grid.h;
       this.depth = half(h, grid.g, grid.g);
       u.uDepth!.value = this.depth;
-      (u.uDepthRect!.value as Vector4).set(x, z, 100, 1);
-    } else (u.uDepthRect!.value as Vector4).set(x, z, 100, 0);
+      (u.uDepthRect!.value as Vector4).set(x, z, 100 * s, 1);
+    } else (u.uDepthRect!.value as Vector4).set(x, z, 100 * s, 0);
   }
 }
 

@@ -430,10 +430,10 @@ export class Atlas {
       this.moodFrom = this.mix > 0.02 ? cloneAir(this.moodNow) : cloneAir(w.moods[0]!);
       this.moodTo = w.moods[0]!;
       this.moodT = this.mix > 0.02 ? 0 : 1;
-      this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid());
+      this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid(), w.entry.spot.s);
       void w.ensureNear(this.density).then(() => {
         if (this.active !== w || !w.near) return;
-        this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid());
+        this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid(), w.entry.spot.s);
         w.near.visible = true;
         if (w.far) w.far.visible = false;
         w.rise = o.instant ? 1 : 0;
@@ -755,7 +755,7 @@ export class Atlas {
       w.near!.visible = true;
       if (w.far) w.far.visible = false;
       w.rise = 1;
-      this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid());
+      this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid(), w.entry.spot.s);
       w.root.updateMatrixWorld(true);
       if (p) this.rig.jump(this.placeView(w, p));
       this.moodFrom = this.moodTo = w.moods[o.mood ?? 0] ?? w.moods[0]!;
