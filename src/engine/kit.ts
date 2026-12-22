@@ -511,7 +511,8 @@ export class Kit {
   }
 
   /** Merges another kit's result, tinted by nothing. */
-  add(g: BufferGeometry, o: Part = {}): this {
+  add(g: BufferGeometry | Kit, o: Part = {}): this {
+    if (g instanceof Kit) g = g.build();
     const p = g.getAttribute('position');
     const n = g.getAttribute('normal');
     const c = g.getAttribute('color') as BufferAttribute | undefined;

@@ -1,3 +1,15 @@
+<script lang="ts" module>
+  import type { TitelZeile } from '../lettering/titel';
+
+  const SERIES = ['Assassin’s Creed', 'Assassin’s Creed IV', 'Star Wars', 'Star Wars Jedi', 'The Elder Scrolls V', 'Bridge of Spirits', 'Shadows Die Twice'];
+
+  /** On the map a world goes without the name of its series, as long as what is left still says something. */
+  export function mapLines(all: TitelZeile[]): TitelZeile[] {
+    const own = all.filter((l) => !SERIES.includes(l.text));
+    return own.map((l) => l.text).join('').length > 3 ? own : all;
+  }
+</script>
+
 <script lang="ts">
   import { loadTitel, TITEL } from '../lettering/titel';
 
@@ -19,12 +31,10 @@
   let box = $state<HTMLElement>();
   let shrink = $state(1);
 
-  // a lone "II" says nothing, so short main lines keep their companion
-  const lines = $derived.by(() => {
-    if (!t) return [];
-    const big = t.lines.filter((l) => l.size >= 0.6);
-    return compact && big.map((l) => l.text).join('').length > 3 ? big : t.lines;
-  });
+  const lines = $derived(t ? (compact ? mapLines(t.lines) : t.lines) : []);
+
+  // in small settings no second line shrinks below half of the first
+  const rel = (s: number) => (compact ? Math.max(s, 0.56) : s);
 
   $effect(() => {
     let live = true;
@@ -47,7 +57,7 @@
 {#if t}
   <span class="titel" bind:this={box} style:text-align={align ?? t.align ?? 'left'} style:color style:font-size="{size * t.scale * shrink}px" style:line-height={t.leading} style:opacity={families.length ? 1 : 0}>
     {#each lines as l (l.text)}
-      <span style:font-family="{families[(l.font ?? 1) - 1] ?? 'Grenze'}, Grenze, serif" style:font-size="{l.size}em" style:letter-spacing="{l.spacing ?? 0}em" style:text-transform={l.upper ? 'uppercase' : 'none'} style:transform="translate({l.dx ?? 0}em, {l.dy ?? 0}em)">{l.text}</span>
+      <span style:font-family="{families[(l.font ?? 1) - 1] ?? 'Grenze'}, Grenze, serif" style:font-size="{rel(l.size)}em" style:letter-spacing="{l.spacing ?? 0}em" style:text-transform={l.upper ? 'uppercase' : 'none'} style:transform="translate({l.dx ?? 0}em, {l.dy ?? 0}em)">{l.text}</span>
     {/each}
   </span>
 {/if}

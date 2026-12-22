@@ -141,7 +141,7 @@ class AtlasState {
     else if (!this.calm) {
       engine.playIntro();
       setTimeout(() => {
-        if (this.view === 'map' && !engine.rig.flight && engine.rig.goal.dist > whole * 0.9) engine.rig.fly({ x: -10, z: -40, dist: Math.min(whole, 1050), pitch: 66 }, { dur: 4 });
+        if (this.view === 'map' && !engine.rig.flight && engine.rig.goal.dist > whole * 0.9) engine.rig.fly({ x: -70 - Math.max(0, 1.6 - innerWidth / innerHeight) * 140, z: -92, dist: Math.min(whole, 1300), pitch: 66 }, { dur: 4 });
       }, 5200);
     }
     engine.start();

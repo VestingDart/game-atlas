@@ -114,6 +114,43 @@ export function sailship(o: ShipOptions = {}): Kit {
   return k;
 }
 
+/** East Asian war junk: high stern, fan shaped sails stiffened with battens. */
+export function junk(o: ShipOptions = {}): Kit {
+  const k = new Kit();
+  const wood = o.hull ?? '#4a3020';
+  const trim = o.trim ?? '#8a3a22';
+  const cloth = o.sail ?? '#b8935c';
+  const dark = o.stripe ?? '#8a5c34';
+  k.at({ s: o.s ?? 3 }, () => {
+    hull(k, 1, 0.31, 0.17, { c: wood, trim, sheer: 1.05, bow: 0.45, stern: 0.95 });
+    k.box(0.25, 0.11, 0.2, { c: wood, y: 0.19, z: -0.39, top: 1.06 }).box(0.29, 0.014, 0.23, { c: trim, y: 0.3, z: -0.39 });
+    k.box(0.15, 0.07, 0.16, { c: '#6b4a30', y: 0.14, z: -0.13 }).roof(0.18, 0.05, 0.19, { c: dark, y: 0.21, z: -0.13 });
+    k.windows(0.17, 0.05, 3, 1, { y: 0.22, z: -0.49, ry: 180, size: 0.026, glow: 0.9 });
+    const masts = o.masts ?? 2;
+    const spots = masts === 1 ? [[0.02, 0.86, 0.52]] : masts === 2 ? [[0.26, 0.66, 0.36], [-0.04, 0.92, 0.54]] : [[0.32, 0.6, 0.32], [0.02, 0.94, 0.54], [-0.32, 0.6, 0.3]];
+    for (const [z, h, w] of spots as [number, number, number][]) {
+      k.cyl(0.008, 0.014, h, { c: '#3e2a1c', z, y: 0.05, n: 6 });
+      k.at({ z, y: 0.17, ry: 28 }, () => {
+        const n = 6;
+        const hh = h * 0.82;
+        const L = (v: number) => -w * (0.3 - 0.05 * v);
+        const R = (v: number) => w * (0.66 + 0.16 * Math.sin(v * Math.PI) - 0.3 * v * v);
+        const Y = (v: number, r: boolean) => v * hh * (r ? 0.94 + 0.12 * v : 0.96);
+        const Z = (v: number) => 0.03 * Math.sin(v * Math.PI);
+        for (let i = 0; i < n; i++) {
+          const a = i / n;
+          const b = (i + 1) / n;
+          const p: P3[] = [[L(a), Y(a, false), 0], [R(a), Y(a, true), Z(a)], [R(b), Y(b, true), Z(b)], [L(b), Y(b, false), 0]];
+          k.tris([p[0]!, p[1]!, p[2]!, p[0]!, p[2]!, p[3]!, p[0]!, p[2]!, p[1]!, p[0]!, p[3]!, p[2]!], { c: i % 2 ? cloth : dark, ao: 0.1 });
+          k.beam([L(b), Y(b, false), 0.004], [R(b), Y(b, true), Z(b) + 0.004], 0.006, { c: '#3e2a1c' });
+        }
+      });
+      if (o.flag) k.tris([[0, h + 0.05, z], [0, h - 0.03, z], [0.03, h + 0.01, z - 0.13], [0, h + 0.05, z], [0.03, h + 0.01, z - 0.13], [0, h - 0.03, z]], { c: o.flag, ao: 0 });
+    }
+  });
+  return k;
+}
+
 /** Viking ship with shields and dragon head. */
 export function longship(o: ShipOptions = {}): Kit {
   const k = new Kit();
