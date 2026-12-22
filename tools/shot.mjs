@@ -60,7 +60,7 @@ try {
   const isMap = id === 'map';
   const only = opt.only ? `&only=${opt.only}` : isMap ? '' : `&only=${id}`;
   const t0 = Date.now();
-  await page.goto(`${url}/lab.html?q=${opt.q ?? 'high'}${only}`);
+  await page.goto(`${url}/lab.html?q=${opt.q ?? 'high'}${only}${opt.surround ? `&surround=${opt.surround}` : ''}`);
   try {
     await page.waitForFunction('window.ready === true', null, { timeout: isMap ? 60000 : 25000 });
   } catch {

@@ -32,7 +32,7 @@ const TMP = new Vector3();
 /** Night lighting of the overview map: cool light from the north-west, as in relief drawing. */
 const MAP_AIR = resolveMood({
   name: 'Karte',
-  sun: { from: 318, height: 42, color: '#fff0dc', power: 2.35 },
+  sun: { from: 318, height: 42, color: '#fff0dc', power: 2.15 },
   sky: '#7f93a6',
   ground: '#2b2622',
   ambient: 0.62,
@@ -462,7 +462,7 @@ export class Atlas {
       x: v.x,
       y: v.y + 0.6,
       z: v.z,
-      dist: (p.view?.dist ?? 24) * w.entry.spot.s,
+      dist: (p.view?.dist ?? 20) * w.entry.spot.s,
       yaw: (p.view?.yaw ?? base.yaw + 18) - (w.entry.spot.ry ?? 0),
       pitch: p.view?.pitch ?? 27,
     };
@@ -489,11 +489,16 @@ export class Atlas {
       const a = (yaw * Math.PI) / 180;
       const p = (pitch * Math.PI) / 180;
       let n = 0;
-      for (let i = 3; i <= 30; i++) {
-        const d = (v.dist * i) / 30;
-        const y = v.y + Math.sin(p) * d;
-        if (this.ground(v.x - Math.sin(a) * Math.cos(p) * d, v.z + Math.cos(a) * Math.cos(p) * d) + 0.25 > y) n++;
-      }
+      // the direct line, and one to either side so that no slope fills half the picture
+      for (const [side, weight] of [[0, 1], [0.2, 0.3], [-0.2, 0.3]] as const)
+        for (let i = 3; i <= 30; i++) {
+          const d = (v.dist * i) / 30;
+          const o = side * v.dist * (1 - i / 34);
+          const y = v.y + Math.sin(p) * d;
+          const x = v.x - Math.sin(a) * Math.cos(p) * d + Math.cos(a) * o;
+          const z = v.z + Math.cos(a) * Math.cos(p) * d + Math.sin(a) * o;
+          if (this.ground(x, z) + 0.25 > y) n += weight;
+        }
       return n;
     };
     let best = v;
@@ -706,6 +711,7 @@ export class Atlas {
     (su.uDomeBottom!.value as Color).copy(this.airNow.domeBottom);
     this.sky.apply(this.airNow);
     this.sky.mesh.material.uniforms.uWorldMix!.value = m;
+    this.sky.mesh.material.uniforms.uVoid!.value = this.sea.isVoid ? 1 : 0;
 
     const f = this.post.final.uniforms;
     f.uExposure!.value = this.airNow.exposure;

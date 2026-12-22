@@ -13,6 +13,7 @@ uniform float uAuroraOn;
 uniform float uClouds;
 uniform float uSunSize;
 uniform float uWorldMix;
+uniform float uVoid;     // 1 = open space, there is no ground
 uniform vec3 uAbyss;
 varying vec3 vD;
 
@@ -32,6 +33,18 @@ float starField(vec3 d, float scale, float cut) {
 void main() {
   vec3 r = normalize(vD);
   float s = max(dot(r, uSunDir), 0.0);
+  if (uVoid > 0.5) {
+    float cloud = texture2D(uNoise, r.xy * 0.7 + r.z * 0.43).r * 0.6 + texture2D(uNoise, r.zy * 1.9 + r.x * 0.7).r * 0.4;
+    float band = exp(-pow(dot(r, normalize(vec3(0.35, 0.8, 0.45))) * 2.1 + (cloud - 0.5) * 1.1, 2.0));
+    vec3 c = mix(uBottom, uTop, smoothstep(-0.9, 0.5, r.y));
+    c += uHaze * band * cloud * cloud * 1.3;
+    float st = starField(r, 95.0, 0.955) * 1.2 + starField(r, 170.0, 0.965) * 0.7 + starField(r, 300.0, 0.96) * 0.35;
+    c += vec3(0.9, 0.93, 1.0) * st * 2.0 * uStars * (0.55 + band);
+    c += uSunColor * smoothstep(1.0 - 0.0011 * uSunSize, 1.0 - 0.0006 * uSunSize, s) * 3.0 * step(0.01, uSunSize);
+    c += uHazeSun * (pow(s, 6.0) * 0.12 + pow(s, 60.0) * 0.5) * uSunSize;
+    gl_FragColor = vec4(mix(uAbyss * 0.35, c, uWorldMix), 1.0);
+    return;
+  }
   // the camera mostly looks down, so everything interesting is squeezed towards the horizon
   vec3 d = normalize(vec3(r.x, r.y > 0.0 ? r.y * 3.2 : r.y, r.z));
   float y = max(d.y, 0.0);
@@ -93,6 +106,7 @@ export class Sky {
         uClouds: { value: 0 },
         uSunSize: { value: 1 },
         uWorldMix: { value: 0 },
+        uVoid: { value: 0 },
         uAbyss: { value: new Color('#070b0d') },
       },
     });

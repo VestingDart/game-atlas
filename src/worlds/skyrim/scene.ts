@@ -10,7 +10,7 @@ const LIGHT = '#ffb35c';
 const build: SceneBuilder = (ctx) => {
   // ---- Weißlauf: walled hill, three districts, Dragonsreach on top
   {
-    const y = ctx.h(0, 0);
+    const y = ctx.h(-2, 2);
     const k = ctx.kit(STONE);
     const ring = (r: number, n: number, from = 0) => Array.from({ length: n }, (_, i) => [Math.sin(((i + from) / n) * 6.283) * r, Math.cos(((i + from) / n) * 6.283) * r] as const);
     k.wall(ring(3.35, 12), 0.62, 0.2, { closed: true, c: '#8a8272' });

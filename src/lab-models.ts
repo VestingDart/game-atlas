@@ -50,9 +50,9 @@ const build: SceneBuilder = (ctx) => {
 
 export const entry: WorldEntry = {
   meta: {
-    id: '_models', title: 'Modelle', short: 'Modelle', appIds: [], studio: '', publisher: '', released: '2000-01-01', genre: '', setting: '', lettering: { font: 'x', text: 'x' }, tint: '#fff', intro: '', tonight: [], places: [], facts: [], compass: { tension: 0, story: 0 }, company: 'solo', surround: 'sand', blocks: [],
+    id: '_models', title: 'Modelle', short: 'Modelle', appIds: [], studio: '', publisher: '', released: '2000-01-01', genre: '', setting: '', lettering: { font: 'x', text: 'x' }, tint: '#fff', intro: '', tonight: [], places: [], facts: [], compass: { tension: 0, story: 0 }, company: 'solo', surround: (new URLSearchParams(location.search).get('surround') as 'sand' | null) ?? 'sand', blocks: [],
     view: { dist: 88, yaw: 0, pitch: 28, z: 1 },
-    moods: [{ name: 'Tag', sun: { from: 230, height: 38, color: '#ffe6c4', power: 2.4 }, sky: '#93a9c4', ground: '#6b5c48', haze: '#cbb796', hazeDensity: 0.2, dome: { top: '#5b7ea6', bottom: '#dcc9a6' }, water: { shallow: '#a88b63', deep: '#8a6f4d' } }],
+    moods: [{ name: 'Tag', sun: { from: 230, height: 38, color: '#ffe6c4', power: 2.4 }, sky: '#93a9c4', ground: '#6b5c48', haze: '#cbb796', hazeDensity: 0.2, dome: { top: '#5b7ea6', bottom: '#dcc9a6' }, water: new URLSearchParams(location.search).get('surround') === 'clouds' ? { shallow: '#eee9e2', deep: '#8e9db4' } : { shallow: '#a88b63', deep: '#8a6f4d' } }],
   },
   spot: { x: 0, z: 0, s: 1 },
   scene: async () => ({ default: build }),

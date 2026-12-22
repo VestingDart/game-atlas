@@ -20,7 +20,7 @@ export default {
     'Einen Drachen vom Himmel schreien und die Knochen verkaufen',
   ],
   places: [
-    { name: 'Weißlauf', orig: 'Whiterun', x: 0, z: 0, text: 'Handelsstadt mit der Drachenfeste ganz oben. Hier landet fast jeder zuerst und bleibt viel zu lange.', view: { dist: 24, yaw: -32, pitch: 20 } },
+    { name: 'Weißlauf', orig: 'Whiterun', x: 0, z: 0, text: 'Handelsstadt mit der Drachenfeste ganz oben. Hier landet fast jeder zuerst und bleibt viel zu lange.', view: { dist: 17, yaw: 30, pitch: 22 } },
     { name: 'Flusswald', orig: 'Riverwood', x: 1.5, z: 11.6, text: 'Kleines Sägewerksdorf am Weißen Fluss, die erste Station nach der Flucht aus Helgen.', view: { dist: 15, yaw: 25, pitch: 24 } },
     { name: 'Helgen', x: 3, z: 20, text: 'Hier soll dein Kopf rollen, bis Alduin die Hinrichtung sprengt.' },
     { name: 'Einsamkeit', orig: 'Solitude', x: -20.5, z: -36.5, y: 3, text: 'Hauptstadt der Kaiserlichen. Sie sitzt auf einem riesigen Felsbogen über dem Meer.', view: { dist: 26, yaw: 118, pitch: 12 } },

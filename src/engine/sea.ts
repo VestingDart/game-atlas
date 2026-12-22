@@ -121,18 +121,26 @@ vec3 dust(vec3 wp, vec3 v, float dist, float snow) {
   return mix(c, uHaze, veil * 0.28);
 }
 
+float billow(vec2 p) {
+  float a = texture2D(uNoise, p * 0.0031 + uTime * vec2(0.0009, 0.0003)).r;
+  float b = texture2D(uNoise, p * 0.0102 + uTime * vec2(0.0016, 0.0009) + 0.3).r;
+  float c = texture2D(uNoise, p * 0.029 - uTime * vec2(0.0011, 0.0017) + 0.6).r;
+  float d = texture2D(uNoise, p * 0.081 + uTime * 0.0027).r;
+  return a * 0.46 + (1.0 - abs(b * 2.0 - 1.0) * 1.35) * 0.27 + (1.0 - abs(c * 2.0 - 1.0) * 1.2) * 0.16 + d * 0.1;
+}
+
 vec3 cloudSea(vec3 wp, vec3 v, float dist) {
   vec2 p = wp.xz;
-  vec2 q = p + (texture2D(uNoise, p * 0.004 + uTime * 0.0007).gb - 0.5) * 60.0;
-  float a = texture2D(uNoise, q * 0.0037 + uTime * vec2(0.0011, 0.0004)).r;
-  float b = texture2D(uNoise, q * 0.013 + uTime * vec2(0.0019, 0.0011)).r;
-  float c = texture2D(uNoise, q * 0.041 - uTime * 0.0021).r;
-  float h = a * 0.6 + b * 0.3 + c * 0.14;
-  vec2 g = (texture2D(uNoise, q * 0.0037 + uTime * vec2(0.0011, 0.0004)).gb - 0.5) * 1.5 + (texture2D(uNoise, q * 0.013 + uTime * vec2(0.0019, 0.0011)).gb - 0.5) * 1.1;
-  vec3 n = normalize(vec3(-g.x, 0.85, -g.y));
-  vec3 alb = mix(uWaterDeep, uWater, smoothstep(0.32, 0.66, h));
-  vec3 col = lightUp(alb, n, smoothstep(0.2, 0.62, h) * 0.6 + 0.4, 1.0, 0.6);
-  return col;
+  vec2 s = normalize(uSunDir.xz + 1e-4);
+  float h = billow(p);
+  // brighter where the bank falls off towards the sun, darker behind it
+  float near = h - billow(p + s * 3.0);
+  float wide = h - billow(p + s * 13.0);
+  float lit = smoothstep(0.0, 1.0, 0.52 + near * 1.7 + wide * 1.35);
+  float thick = smoothstep(0.34, 0.62, h);
+  vec3 alb = mix(uWaterDeep, uWater, thick * 0.75 + 0.25 * lit);
+  vec3 c = alb * (uSkyColor * (0.5 + 0.35 * thick) + uSunColor * lit * (0.2 + 0.3 * max(uSunDir.y, 0.0)));
+  return c + uSunColor * uWater * pow(max(dot(-v, uSunDir), 0.0), 6.0) * 0.25 * lit;
 }
 
 void main() {
@@ -141,19 +149,20 @@ void main() {
   vec3 v = dv / dist;
   float r = length(vW.xz - uCentre);
   float m = uWorldMix <= 0.0 ? 0.0 : uWorldMix >= 1.0 ? 1.0 : smoothstep(uReach, uReach * 0.72, r + (texture2D(uNoise, vW.xz * 0.02).r - 0.5) * 30.0);
+  // open space has no floor: the chart dissolves and leaves the stars
+  if (uKind > 4.5 && m > 0.004 && m >= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;
   vec3 c = vec3(0.0);
   if (m < 1.0 || uKind < 0.5) {
     c = chart(vW.xz, dist);
     float far = smoothstep(500.0, 1500.0, dist);
     c = mix(c, uAbyss * 0.35, far);
   }
-  if (m > 0.0 && uKind > 0.5) {
+  if (m > 0.0 && uKind > 0.5 && uKind < 4.5) {
     vec3 w;
     if (uKind < 1.5) w = water(vW, v, dist);
     else if (uKind < 2.5) w = dust(vW, v, dist, 0.0);
     else if (uKind < 3.5) w = dust(vW, v, dist, 1.0);
-    else if (uKind < 4.5) w = cloudSea(vW, v, dist);
-    else w = uHaze;
+    else w = cloudSea(vW, v, dist);
     w = throughAir(w, vW);
     float rim = (m > 0.0 && m < 1.0) ? smoothstep(0.0, 0.35, m) * smoothstep(1.0, 0.65, m) : 0.0;
     c = mix(c, w, m) + uLine * rim * 0.55;
@@ -206,6 +215,10 @@ export class Sea {
     u.uBathy!.value = half(d, w, h);
     u.uBathyRect!.value = rect;
     if (old !== this.blank) old.dispose();
+  }
+
+  get isVoid(): boolean {
+    return this.mesh.material.uniforms.uKind!.value === KIND.void;
   }
 
   /** Sea floor of the world that is currently open, drives surf and shallows. */
