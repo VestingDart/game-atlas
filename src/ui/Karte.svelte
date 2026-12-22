@@ -239,6 +239,8 @@
   /* phone: everything to be touched sits at the bottom */
   :global(#ui) .narrow .wohin { left: 16px; top: calc(100px + env(safe-area-inset-top)); min-height: 44px; }
   :global(#ui) .narrow .wohin span { font-size: 28px; padding-right: 36px; }
+  .narrow:not(.flat) .shade.top { height: calc(208px + env(safe-area-inset-top)); background: linear-gradient(rgba(7, 9, 11, .97) 68%, rgba(7, 9, 11, 0)); }
+  .narrow:not(.flat) .shade.bottom { height: 270px; background: linear-gradient(rgba(7, 9, 11, 0), rgba(7, 9, 11, .8) 44%, rgba(7, 9, 11, .96)); }
   .narrow .band { top: env(safe-area-inset-top); }
   .narrow .stand { right: 16px; top: calc(100px + env(safe-area-inset-top)); font-size: 15px; max-width: 60vw; }
   .narrow .count b { font-size: 30px; }
@@ -258,6 +260,7 @@
   :global(#ui) .flat .wohin { top: calc(20px + env(safe-area-inset-top)); left: 20px; }
   .flat .stand { top: 16px; right: 20px; }
   .flat .band { display: none; }
+  .flat .shade { height: 90px; }
   .flat .titel { display: none; }
   .flat footer { left: 0; right: auto; }
   .flat nav { padding: 0 20px env(safe-area-inset-bottom); gap: 18px; border-right: 1px solid rgba(230, 224, 211, .25); }

@@ -14,6 +14,9 @@ export type SourceKind = 'none' | 'steam' | 'file' | 'example';
 
 const HASH: Record<Exclude<View, 'world'>, string> = { map: '', index: 'register', report: 'auswertung', compass: 'kompass', steam: 'steam' };
 
+/** northern edge of the letters of "Game" on the sheet */
+const TITLE_TOP = -487;
+
 export const slug = (s: string): string =>
   s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -147,12 +150,28 @@ class AtlasState {
     void this.connect();
   }
 
-  /** The whole sheet with its title; upright phones see its western half. */
+  /**
+   * The first look: the whole sheet, its title right below the search. Small screens see a part of it: an upright phone
+   * the sea around the rose, everything else the corner with the title.
+   */
   landing(): { x: number; y: number; z: number; dist: number; yaw: number; pitch: number } {
     const whole = this.engine.farthest();
     const wide = innerWidth / innerHeight;
-    const view = wide > 1.2 ? { x: 10, z: 8, dist: whole * 0.88 } : { x: -70 - Math.max(0, 1.6 - wide) * 140, z: -92, dist: Math.min(whole, 1300) };
-    return { ...view, y: 0, yaw: 0, pitch: 64 };
+    const pitch = 64;
+    const T = Math.tan((this.engine.rig.cam.fov * Math.PI) / 360);
+    const [sin, cos] = [Math.sin((pitch * Math.PI) / 180), Math.cos((pitch * Math.PI) / 180)];
+    /** where to look so that a line of the map lies this many pixels below the edge */
+    const under = (line: number, px: number, dist: number): number => {
+      const k = (1 - (2 * px) / innerHeight) * T;
+      return line + (k * dist) / (sin - k * cos);
+    };
+    if (wide > 1.2 && innerHeight > 500) {
+      const dist = whole * 0.88;
+      return { x: 10, y: 0, z: Math.min(8, under(TITLE_TOP, 108, dist)), dist, yaw: 0, pitch };
+    }
+    const dist = Math.min(whole, innerHeight > 500 ? 1300 : 900);
+    if (innerWidth < 760) return { x: ROSE.x - 4, y: 0, z: under(-466, 196, dist), dist, yaw: 0, pitch };
+    return { x: SHEET.x - 30 + dist * T * wide, y: 0, z: under(TITLE_TOP, innerHeight > 500 ? 118 : 80, dist), dist, yaw: 0, pitch };
   }
 
   // --------------------------------------------------------------- where we are

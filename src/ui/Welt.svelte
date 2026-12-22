@@ -144,7 +144,7 @@
   {/if}
 
   {#key id}
-    <div class="head aufbild" bind:this={head} data-sperr={resting && !compact ? '' : undefined}>
+    <div class="head aufbild" bind:this={head} data-sperr={resting ? '' : undefined}>
       <h1 bind:this={name} style:transform={nameTransform} style:color={m.tint} class:hidden={compact && !!place} class:still={!settled}>
         <Titel {id} size={titleSize} max={compact ? width - (ui.flat ? 400 : 40) : 420} />
       </h1>
@@ -316,15 +316,15 @@
   }
 
   /* phone */
-  .compact .head { left: 20px; right: 20px; width: auto; top: calc(104px + env(safe-area-inset-top)); }
+  .compact .head { left: 20px; right: 20px; width: auto; top: calc(126px + env(safe-area-inset-top)); }
   .compact .lead { width: auto; }
   .compact .setting { font-size: 16px; margin-top: 2px; }
   .compact .band { top: env(safe-area-inset-top); }
-  .compact :global(.back) { left: 16px; top: calc(208px + env(safe-area-inset-top)); min-height: 44px; font-weight: 600; }
-  .mood { position: absolute; right: 12px; top: calc(208px + env(safe-area-inset-top)); }
+  .compact :global(.back) { left: 16px; top: calc(76px + env(safe-area-inset-top)); min-height: 44px; font-weight: 600; }
+  .mood { position: absolute; right: 12px; top: calc(76px + env(safe-area-inset-top)); }
   :global(#ui) .mood :global(.wahl button) { min-height: 44px; font-size: 16px; }
   :global(#ui) .mood :global(.wahl button[aria-pressed='false']) { font-size: 0; gap: 0; padding-inline: 13px; min-width: 44px; justify-content: center; }
-  .scrim.phone { background: linear-gradient(rgba(7, 9, 11, .9), rgba(7, 9, 11, .6) 150px, rgba(7, 9, 11, 0) 300px), linear-gradient(transparent calc(100% - 420px), rgba(7, 9, 11, .9) calc(100% - 250px)); }
+  .scrim.phone { background: linear-gradient(rgba(7, 9, 11, .92), rgba(7, 9, 11, .62) 240px, rgba(7, 9, 11, 0) 380px), linear-gradient(transparent calc(100% - 420px), rgba(7, 9, 11, .9) calc(100% - 250px)); }
   .compact .fact { bottom: 80px; left: 20px; width: calc(100% - 40px); font-size: 18px; }
   .compact :global(.skip) { right: 20px; bottom: 24px; min-height: 44px; }
   .compact .region { gap: 10px; }

@@ -1019,6 +1019,8 @@ export class Atlas {
       const p = o.place !== undefined ? w.entry.meta.places[o.place] : undefined;
       await w.ensureNear(this.density);
       this.open(o.world, { instant: true });
+      // the flight there may already have begun, with the world before it still in charge of the light
+      if (this.host !== w) this.takeOver(w);
       await Promise.resolve();
       w.rise = 1;
       this.surround(w);

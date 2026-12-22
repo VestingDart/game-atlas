@@ -56,9 +56,8 @@ export async function serveStatic(req, res, dist, pathname) {
     res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Ungültiger Pfad.');
     return;
   }
-  const cache = path.startsWith('/fonts/') ? 'public, max-age=31536000, immutable'
-    : path.startsWith('/worlds/') ? 'public, max-age=3600, must-revalidate'
-    : 'no-cache';
+  // only the fonts never change; every other file keeps its name over updates and is compared by its ETag
+  const cache = path.startsWith('/fonts/') ? 'public, max-age=31536000, immutable' : 'no-cache';
   if (file !== root && await sendFile(req, res, file, cache)) return;
   if (path === '/' || !extname(path)) {
     if (await sendFile(req, res, join(root, 'index.html'), 'no-cache')) return;

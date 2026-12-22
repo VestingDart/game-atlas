@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import type { TitelZeile } from '../lettering/titel';
 
-  const SERIES = ['Assassin’s Creed', 'Assassin’s Creed IV', 'Star Wars', 'Star Wars Jedi', 'The Elder Scrolls V', 'Bridge of Spirits', 'Shadows Die Twice'];
+  const SERIES = ['Assassin’s Creed', 'Assassin’s Creed IV', 'Horizon', 'Star Wars', 'Star Wars Jedi', 'The Elder Scrolls V', 'Bridge of Spirits', 'Shadows Die Twice'];
 
   /** On the map a world goes without the name of its series, as long as what is left still says something. */
   export function mapLines(all: TitelZeile[]): TitelZeile[] {

@@ -12,8 +12,10 @@ const base = mkdtempSync(join(tmpdir(), 'atlas-'));
 const steam = fakeSteam(join(base, 'steam'));
 const dist = join(base, 'dist');
 mkdirSync(join(dist, 'assets'), { recursive: true });
+mkdirSync(join(dist, 'fonts'));
 writeFileSync(join(dist, 'index.html'), '<title>Atlas</title>');
 writeFileSync(join(dist, 'assets', 'a.wasm'), 'x');
+writeFileSync(join(dist, 'fonts', 'a.woff2'), 'x');
 writeFileSync(join(base, 'geheim.txt'), 'geheim');
 
 const launched = [];
@@ -123,7 +125,9 @@ test('security: host, origin, paths, body, play', async () => {
   }
   const wasm = await call('/assets/a.wasm');
   assert.equal(wasm.headers['content-type'], 'application/wasm');
-  assert.match(wasm.headers['cache-control'], /immutable/);
+  // built files keep their names over updates, so the browser has to ask every time; the fonts never change
+  assert.equal(wasm.headers['cache-control'], 'no-cache');
+  assert.match((await call('/fonts/a.woff2')).headers['cache-control'], /immutable/);
   assert.equal((await call('/assets/a.wasm', { headers: { 'if-none-match': wasm.headers.etag } })).status, 304);
   assert.match((await call('/welt/skyrim')).text, /Atlas/);
   assert.equal((await call('/fehlt.js')).status, 404);

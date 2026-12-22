@@ -72,7 +72,7 @@ export default {
     },
   ],
   surround: 'sea',
-  view: { dist: 110, yaw: -24, pitch: 30, x: 0, z: 3, y: 2 },
+  view: { dist: 78, yaw: -38, pitch: 17, x: -17, z: 6, y: 6 },
   terrain: { strata: ['#2e2622', '#4a3a30', '#5e4a3a', '#3a2e28'], rim: '#241c18', bottom: 5 },
   reach: 52,
   sound: ['city', 'bells', 'machine', 'rain'],

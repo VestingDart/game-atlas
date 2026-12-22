@@ -15,7 +15,7 @@ export const SPOTS: Record<string, Spot & { sea: SeaId }> = {
   acrevelations: { x: -119, z: 61, s: 0.82, sea: 'ac' },
   acodyssey: { x: -242, z: 246, s: 1.2, sea: 'ac' },
   acorigins: { x: -406, z: 320, s: 1.12, sea: 'ac' },
-  ac1: { x: -124, z: 338, s: 0.9, sea: 'ac' },
+  ac1: { x: -124, z: 330, s: 0.9, sea: 'ac' },
   acmirage: { x: -120, z: 200, s: 0.88, sea: 'ac' },
   // Nordmeer
   skyrim: { x: -106, z: -205, s: 1.2, sea: 'nord' },
@@ -45,7 +45,7 @@ export const SPOTS: Record<string, Spot & { sea: SeaId }> = {
   subnautica: { x: 158, z: 296, s: 1.04, sea: 'surv' },
   sonsoftheforest: { x: 307, z: 139, s: 0.92, sea: 'surv' },
   duneawakening: { x: 294, z: 301, s: 1.06, sea: 'surv' },
-  frostpunk: { x: 20, z: 349, s: 0.88, sea: 'surv' },
+  frostpunk: { x: 20, z: 342, s: 0.88, sea: 'surv' },
   // Äußerer Rand
   fallenorder: { x: 448, z: 193, s: 0.94, sea: 'sterne' },
   jedisurvivor: { x: 589, z: 196, s: 1.04, sea: 'sterne' },
