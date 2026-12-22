@@ -139,10 +139,19 @@ const build: SceneBuilder = (ctx) => {
     ctx.mesh(k, { x: 37, z: 25.4, ground: true, y: -0.05 });
     ctx.town({ x: 37, z: 25.2, r: 2.1, n: 26, style: 'norse', size: 0.52, lights: LIGHT });
   }
-  ctx.town({ x: -16, z: 21, r: 1.9, n: 13, style: 'norse', size: 0.55, lights: LIGHT });
+  ctx.town({ x: -16, z: 21, r: 2.5, n: 11, style: 'norse', size: 0.5, lights: LIGHT });
   ctx.town({ x: 1.5, z: 11.6, r: 1.3, n: 8, style: 'norse', size: 0.5, lights: LIGHT });
-  ctx.town({ x: 4, z: -31.3, r: 1.9, n: 13, style: 'norse', size: 0.55, tint: ['#dbe3e8'], lights: LIGHT });
+  ctx.town({ x: 4, z: -31.3, r: 2.5, n: 11, style: 'norse', size: 0.5, tint: ['#dbe3e8'], lights: LIGHT });
   ctx.town({ x: -15, z: -24.5, r: 1.5, n: 8, style: 'norse', size: 0.5, tint: ['#b8c0b4'], lights: LIGHT });
+  // the graveyard of Falkenring
+  if (ctx.near) {
+    const k = ctx.kit('#83857f');
+    for (let i = 0; i < 30; i++) {
+      const [x, z] = [(i % 6) * 0.42 - 1.05 + ctx.rnd() * 0.12, Math.floor(i / 6) * 0.36 + ctx.rnd() * 0.1];
+      k.at({ x, z, ry: (ctx.rnd() - 0.5) * 24, rz: (ctx.rnd() - 0.5) * 12 }, () => k.box(0.13, 0.2 + ctx.rnd() * 0.1, 0.05, { y: -0.04 }));
+    }
+    ctx.mesh(k, { x: -17.2, z: 22.7, ry: -20, ground: true });
+  }
   // Helgen still burns
   ctx.mesh(castle({ r: 1.0, h: 0.45, towers: 5, c: '#5f5a54', roof: '#2d2a29', keep: 0.7, lights: null }), { x: 3, z: 20, ground: true });
   ctx.fire({ x: 3.3, z: 20.5, size: 0.5 });
@@ -158,9 +167,12 @@ const build: SceneBuilder = (ctx) => {
   for (const [x, z] of [[-2.5, 15], [-26, -6], [17, -12]] as const) ctx.mesh(stones, { x, z, ground: true });
   ctx.mesh(statue({ h: 2.6, c: '#6f6d68', sword: true }), { x: -23, z: -4.5, ry: 60, ground: true });
 
-  ctx.plant('pine', { mask: 'pine', n: 7200, size: [0.45, 1.05], tint: ['#ffffff', '#cfd9b8', '#aebf9d'], maxH: 7 });
-  ctx.plant('snowpine', { mask: 'snowpine', n: 3000, size: [0.45, 1.0] });
-  ctx.plant('autumnbirch', { mask: 'birch', n: 3400, size: [0.45, 0.95], tint: ['#ffffff', '#ffd9a0', '#e8b070'] });
+  // no tree grows through a roof
+  const VILLAGES = [[-16, 21, 3.1], [1.5, 11.6, 2], [4, -31.3, 3.1], [-15, -24.5, 2.1], [3, 20, 2.2], [37, 25.2, 2.6], [25.6, -31.8, 2.1]] as const;
+  const open = (x: number, z: number): number => (VILLAGES.some(([a, b, r]) => Math.hypot(x - a, z - b) < r) ? 0 : 1);
+  ctx.plant('pine', { area: open, mask: 'pine', n: 7200, size: [0.45, 1.05], tint: ['#ffffff', '#cfd9b8', '#aebf9d'], maxH: 7 });
+  ctx.plant('snowpine', { area: open, mask: 'snowpine', n: 3000, size: [0.45, 1.0] });
+  ctx.plant('autumnbirch', { area: open, mask: 'birch', n: 3400, size: [0.45, 0.95], tint: ['#ffffff', '#ffd9a0', '#e8b070'] });
   ctx.plant('boulder', { n: 420, size: [0.15, 0.5], maxSlope: 1.2, tint: ['#ffffff', '#c9c4ba'] });
   ctx.plant('reed', { n: 500, size: [0.5, 0.8], area: (x, z) => (Math.hypot(x + 15, z + 27) < 6 ? 1 : 0) });
   ctx.weather({ kind: 'snow', amount: 0.8, z: -36, reach: 36, height: 16 });

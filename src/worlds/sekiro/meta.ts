@@ -28,7 +28,7 @@ export default {
     { name: 'Senpo-Tempel', orig: 'Senpou Temple, Mt. Kongo', kind: 'tempel', x: 30, z: -8, y: 4, text: 'Ahorn, Windräder und Mönche, die nicht mehr sterben wollen oder können.', view: { dist: 29, yaw: -12, pitch: 18 } },
     { name: 'Versunkenes Tal', orig: 'Sunken Valley', kind: 'hoehle', x: -20, z: -7, y: 9, text: 'Scharfschützen an den Wänden und eine Schlange, gegen die dein Schwert ein Witz ist.', view: { dist: 30, yaw: 4, pitch: 20 } },
     { name: 'Tiefen von Ashina', orig: 'Ashina Depths', kind: 'natur', x: -35, z: -26, y: 1.5, text: 'Giftsumpf und Nebel am tiefsten Punkt, und darüber guckt etwas Großes zu.', view: { dist: 22, yaw: 34, pitch: 28 } },
-    { name: 'Dorf Mibu', orig: 'Mibu Village', kind: 'dorf', x: -19, z: -33, y: 1, text: 'Eine Wassermühle, die sich dreht, und Dorfbewohner, die nicht mehr ganz leben.', view: { dist: 17, yaw: 12, pitch: 46 } },
+    { name: 'Dorf Mibu', orig: 'Mibu Village', kind: 'dorf', x: -19, z: -33, y: 1, text: 'Eine Wassermühle, die sich dreht, und Dorfbewohner, die nicht mehr ganz leben.', view: { dist: 22, yaw: 120, pitch: 26 } },
     { name: 'Palast der Urquelle', orig: 'Fountainhead Palace', kind: 'tempel', x: 14, z: -36, y: 21, text: 'Kirschblüten über den Wolken, rote Brücken und irgendwo der Göttliche Drache.', view: { dist: 33, yaw: -14, pitch: 12 } },
   ],
   facts: [

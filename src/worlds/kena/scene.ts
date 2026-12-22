@@ -287,7 +287,7 @@ const build: SceneBuilder = (ctx) => {
 
   ctx.weather({ kind: 'fireflies', amount: 0.8, reach: 36, height: 11, y: 3, color: '#b8ffd8' });
   ctx.weather({ kind: 'petals', amount: 0.25, reach: 26, height: 14, y: 3 });
-  ctx.clouds({ y: -2, n: 16, reach: 66, size: 1.1, alpha: 0.75, hole: 0.8 });
+  ctx.clouds({ y: 1.5, n: 16, reach: 66, size: 1.1, alpha: 0.6, hole: 0.8 });
   ctx.clouds({ y: 13, n: 5, reach: 46, size: 0.6, alpha: 0.3, hole: 0.65 });
   ctx.birds({ x: 4, y: 16, z: -12, n: 11, r: 15, color: '#f0f4f0' });
 };

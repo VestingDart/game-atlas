@@ -284,7 +284,7 @@ export function cloudBank(air: AirUniforms, o: CloudOptions, density: number): M
     },
     vertexShader: /* glsl */ `
 attribute vec4 aSeed; uniform float uY, uSize, uTime, uSpeed, uReach;
-varying vec2 vUv; varying vec3 vW; varying float vR; varying float vF; varying float vUp;
+varying vec2 vUv; varying vec3 vW; varying float vR; varying float vF; varying float vUp; varying float vAbove;
 void main() {
   vec3 p = aSeed.xyz;
   float span = uReach * 2.4;
@@ -296,7 +296,10 @@ void main() {
   vec4 w = modelMatrix * vec4(p, 1.0);
   vW = w.xyz;
   vec4 mv = viewMatrix * w;
-  mv.xy += position.xy * uSize * aSeed.w * vec2(1.35, 0.8);
+  vec2 wide = position.xy * uSize * aSeed.w * vec2(1.35, 0.8);
+  mv.xy += wide;
+  // height of this corner above the sea, so that no cloud is cut off by it
+  vAbove = w.y + wide.y * viewMatrix[1][1] + wide.x * viewMatrix[1][0];
   vF *= smoothstep(14.0, 40.0, -mv.z);
   vUv = uv;
   gl_Position = projectionMatrix * mv;
@@ -305,13 +308,13 @@ void main() {
 ${AIR_UNIFORMS}
 ${LIGHT}
 uniform vec3 uTint; uniform float uAlpha;
-varying vec2 vUv; varying vec3 vW; varying float vR; varying float vF; varying float vUp;
+varying vec2 vUv; varying vec3 vW; varying float vR; varying float vF; varying float vUp; varying float vAbove;
 void main() {
   vec2 q = vUv - 0.5;
   float n = texture2D(uNoise, vUv * 0.33 + vR * 5.0 + uTime * 0.0012).r;
   float n2 = texture2D(uNoise, vUv * 0.9 + vR * 9.0).r;
   float d = length(q) + (n - 0.5) * 0.42 + (n2 - 0.5) * 0.16;
-  float a = smoothstep(0.42, 0.08, d) * uAlpha * vF;
+  float a = smoothstep(0.42, 0.08, d) * uAlpha * vF * smoothstep(-0.1, 2.6, vAbove);
   if (a < 0.004) discard;
   float top = clamp(q.y * 1.5 + 0.5 + vUp * 0.1 + (n - 0.5) * 0.7, 0.0, 1.0);
   vec3 c = uTint * mix(uSkyColor * 0.8 + uGroundColor * 0.35, uSkyColor * 0.9 + uSunColor * 0.46, top);

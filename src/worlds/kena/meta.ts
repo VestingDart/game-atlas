@@ -26,7 +26,7 @@ export default {
     { name: 'Taro’s Tree', kind: 'natur', x: -23, z: -22, y: 3, text: 'Ein kranker Baum in einem kranken Wald. Hier entscheidet sich die Geschichte von Taro.', view: { dist: 27, yaw: -28, pitch: 24 } },
     { name: 'Fields', kind: 'natur', x: 26, z: 3, y: 1, text: 'Offene Felder und das, was von der Mühle übrig ist. Lange bleibt es hier nicht so friedlich.', view: { dist: 24, yaw: 24, pitch: 24 } },
     { name: 'Forge', kind: 'werk', x: 27, z: -15, y: 1, text: 'Adiras alte Schmiede. Der Ofen glüht noch, obwohl längst niemand mehr da ist.', view: { dist: 21, yaw: 32, pitch: 24 } },
-    { name: 'Rusu Mountain', kind: 'berg', x: 5, z: -23, y: 2, text: 'Der Weg hinauf in den Schnee. Immer den Laternen nach.', view: { dist: 25, yaw: 66, pitch: 20 } },
+    { name: 'Rusu Mountain', kind: 'berg', x: 5, z: -23, y: 2, text: 'Der Weg hinauf in den Schnee. Immer den Laternen nach.', view: { dist: 44, yaw: -72, pitch: 14 } },
     { name: 'Mountain Shrine', kind: 'tempel', x: 2, z: -31, y: 2, text: 'Der Bergschrein ganz oben. Seinetwegen ist Kena überhaupt hergekommen.', view: { dist: 24, yaw: 42, pitch: 14 } },
   ],
   facts: [

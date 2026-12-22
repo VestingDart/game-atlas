@@ -21,7 +21,7 @@ export default {
   ],
   places: [
     { name: 'Wald', orig: 'Forest', kind: 'natur', x: -2, z: 2, y: 38, text: 'Hier erscheinst du, fällst die ersten Bäume und baust vor der Nacht eine Kiste mit Tür.', view: { dist: 24, yaw: 8, pitch: 7 } },
-    { name: 'Schwebende Inseln', orig: 'Floating Islands', kind: 'natur', x: 19.5, z: 1, y: 49, text: 'Oben wartet eine Truhe. Du baust Seile und Plattformen, bis du endlich drankommst.', view: { dist: 21, yaw: -36, pitch: 3 } },
+    { name: 'Schwebende Inseln', orig: 'Floating Islands', kind: 'natur', x: 19.5, z: 1, y: 49, text: 'Oben wartet eine Truhe. Du baust Seile und Plattformen, bis du endlich drankommst.', view: { dist: 28, yaw: 20, pitch: 12 } },
     { name: 'Dschungel', orig: 'Jungle', kind: 'natur', x: -29, z: 2, y: 23, text: 'Grün, dicht und tödlich, mit Bienenstöcken, dem Lihzahrd-Tempel und Plantera.', view: { dist: 44, yaw: 8, pitch: 4 } },
     { name: 'Schnee', orig: 'Snow', kind: 'natur', x: 23, z: 2, y: 37, text: 'Eis, Frostzombies und darunter Höhlen, in denen man ständig ausrutscht.', view: { dist: 26, yaw: -8, pitch: 6 } },
     { name: 'Verderben', orig: 'Corruption', kind: 'kampf', x: -15, z: 2, y: 32, text: 'Lila Ödland mit tiefen Abgründen. Unten pochen Schattenkugeln, die man zerschlägt.', view: { dist: 25, yaw: 12, pitch: 8 } },
