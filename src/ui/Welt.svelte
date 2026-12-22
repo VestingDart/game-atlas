@@ -312,6 +312,15 @@
     .strip.right { left: auto; bottom: 20px; }
     :global(#ui) .strip :global(.wahl button) { font-size: 16px; padding-inline: 6px; }
   }
+  /* no room for the keys between the columns: they take the right half, "Heute Abend" moves above them */
+  @media (max-width: 1000px) and (min-width: 760px) {
+    .strip:not(.right) { right: var(--rand); justify-content: flex-end; }
+    .tonight { bottom: 104px; }
+    .travel { bottom: 384px; }
+  }
+  @media (max-width: 1000px) and (min-width: 760px) and (max-height: 780px) {
+    .travel { bottom: 246px; }
+  }
   @media (min-width: 1900px) {
     .intro { font-size: 20px; }
     .welt { --lw: 400px; --rw: 390px; }

@@ -128,6 +128,14 @@ export class Post {
     (this.final.uniforms.uRes!.value as Vector2).set(w, h);
   }
 
+  /** The cheap path, for machines that do not even keep up with a small picture. */
+  plain(): void {
+    if (!this.rich && !this.samples) return;
+    this.rich = false;
+    this.samples = 0;
+    this.setSize(this.size.x, this.size.y);
+  }
+
   private pass(m: ShaderMaterial, to: WebGLRenderTarget | null): void {
     this.quad.material = m;
     this.r.setRenderTarget(to);

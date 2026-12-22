@@ -21,8 +21,8 @@ class UiState {
   flat = $state(false);
 
   constructor() {
-    watch('(max-width: 759px)', (v) => (this.narrow = v));
-    watch('(max-height: 500px) and (min-width: 760px)', (v) => (this.flat = v));
+    watch('(max-width: 759px) and (min-height: 501px), (max-width: 759px) and (max-aspect-ratio: 5/4)', (v) => (this.narrow = v));
+    watch('(max-height: 500px) and (min-aspect-ratio: 5/4)', (v) => (this.flat = v));
   }
 
   /** phones in both directions get their own layout */

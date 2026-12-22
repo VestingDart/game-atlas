@@ -5,12 +5,12 @@
 
   let { text, width, fonts }: { text: string; width: number; fonts: boolean } = $props();
 
-  // fill the sheet and a little more, but a short number must not grow without end
+  // fill the sheet, but a short number must not grow without end
   const size = $derived.by(() => {
     void fonts;
     if (!width) return 0;
     const em = breite(text, '800 100px Grenze') / 100 - 0.045 * text.length;
-    return Math.min((width * 1.065) / em, width * (width < 700 ? 0.62 : 0.545));
+    return Math.min((width * 1.035) / em, width * (width < 700 ? 0.62 : 0.545));
   });
   const WHEEL = [...'01234567890123456789'];
 

@@ -275,23 +275,28 @@ const base = import.meta.env.BASE_URL;
 type Pack = Map<string, ArrayBuffer>;
 const packs = new Map<string, Promise<Pack>>();
 
-async function get(url: string): Promise<ArrayBuffer> {
+async function get(url: string): Promise<Response> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-  return r.arrayBuffer();
+  return r;
+}
+
+function bytes(base64: string): ArrayBuffer {
+  const s = atob(base64);
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out.buffer;
 }
 
 /** See tools/packs.ts for the layout. */
 async function unpack(name: string): Promise<Pack> {
-  const buf = await get(`${base}worlds/${name}.bin`);
-  const n = new DataView(buf).getUint32(0, true);
-  const index = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))) as Record<string, [number, number]>;
-  return new Map(Object.entries(index).map(([k, [at, len]]) => [k, buf.slice(4 + n + at, 4 + n + at + len)]));
+  const files = (await (await get(`${base}worlds/${name}.json`)).json()) as Record<string, string>;
+  return new Map(Object.entries(files).map(([k, v]) => [k, bytes(v)]));
 }
 
 /** One baked file. The finished build carries them in packs, while developing they lie there one by one. */
 async function file(id: string, name: string): Promise<ArrayBuffer> {
-  if (!import.meta.env.PROD) return get(`${base}worlds/${id}/${name}`);
+  if (!import.meta.env.PROD) return (await get(`${base}worlds/${id}/${name}`)).arrayBuffer();
   const far = name.includes('.far.');
   const key = far ? 'far' : id;
   let p = packs.get(key);

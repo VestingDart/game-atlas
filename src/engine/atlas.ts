@@ -308,7 +308,11 @@ export class Atlas {
   private frames: ((dt: number) => void)[] = [];
   private frameNo = 0;
   private sized = { w: 0, h: 0, dpr: 0 };
-  private slow: number[] = [];
+  private times: number[] = [];
+  private good = 0;
+  /** quiet seconds before the resolution may rise again, longer after every attempt that failed */
+  private patience = 5;
+  private raised = false;
   autoQuality = true;
   private intro = 1;
   private introOrder = new Map<string, number>();
@@ -859,20 +863,28 @@ export class Atlas {
     cancelAnimationFrame(this.raf);
   }
 
-  /** Lowers the resolution if the machine cannot keep up. */
+  /** Lowers the resolution if the machine cannot keep up, and carefully tries more again once it can. */
   private scale = 1;
   private adapt(dt: number): void {
-    if (!this.autoQuality || this.intro < 1) return;
-    this.slow.push(dt);
-    if (this.slow.length < 70) return;
-    const s = [...this.slow].sort((a, b) => a - b);
-    const med = s[35]!;
-    this.slow = [];
-    if (med > 0.03 && this.scale > 0.55) {
-      this.scale = Math.max(0.55, this.scale * 0.82);
-      this.resize();
-    } else if (med < 0.0125 && this.scale < 1) {
-      this.scale = Math.min(1, this.scale * 1.12);
+    if (!this.autoQuality) return;
+    this.times.push(dt);
+    const span = this.times.reduce((a, b) => a + b, 0);
+    if (this.times.length < 12 || span < 1) return;
+    const med = this.times.sort((a, b) => a - b)[this.times.length >> 1]!;
+    this.times = [];
+    // the opening is the most expensive moment, there only real trouble counts
+    if (med > (this.intro < 1 ? 0.045 : 0.03)) {
+      if (this.raised) this.patience = Math.min(80, this.patience * 2);
+      this.raised = false;
+      this.good = 0;
+      if (this.scale > 0.55) {
+        this.scale = Math.max(0.55, this.scale * Math.min(0.85, Math.max(0.6, Math.sqrt(0.02 / med))));
+        this.resize();
+      } else if (med > 0.045) this.post.plain();
+    } else if (this.scale < 1 && med < 0.02 && ++this.good >= this.patience) {
+      this.good = 0;
+      this.raised = true;
+      this.scale = Math.min(1, this.scale * 1.15);
       this.resize();
     }
   }
@@ -913,7 +925,8 @@ export class Atlas {
     applyAir(this.seaAir, this.airNow);
     this.seaAir.uShadowOn.value = this.shadowOn ? m : 0;
 
-    if (this.intro < 1) this.intro = Math.min(1, this.intro + dt / INTRO);
+    // whoever already flies into a world does not want to wait until it has risen
+    if (this.intro < 1) this.intro = Math.min(1, this.intro + (dt * (this.active ? 5 : 1)) / INTRO);
 
     for (const w of this.worlds.values()) {
       const on = w === this.host;

@@ -242,7 +242,7 @@
   .phone .anrede { font-size: 18px; margin-bottom: 6px; }
   .phone .warum { font-size: 17px; margin-top: 8px; }
   .phone .tun { position: absolute; left: 16px; right: 16px; bottom: calc(10px + env(safe-area-inset-bottom)); flex-direction: column-reverse; align-items: stretch; margin: 0; gap: 0; }
-  .phone .los { width: 100%; min-height: 58px; justify-content: center; font-size: 27px; }
+  .phone .los { width: 100%; min-height: 58px; justify-content: center; gap: 18px; font-size: 27px; }
   .phone .anders { align-self: flex-start; }
   .phone .auf { position: absolute; right: 16px; bottom: calc(68px + env(safe-area-inset-bottom)); }
   .phone .steuer { left: 0; right: 0; width: auto; bottom: calc(120px + env(safe-area-inset-bottom)); gap: 6px; }

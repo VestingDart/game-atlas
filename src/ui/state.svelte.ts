@@ -170,8 +170,10 @@ class AtlasState {
       return { x: 10, y: 0, z: Math.min(8, under(TITLE_TOP, 108, dist)), dist, yaw: 0, pitch };
     }
     const dist = Math.min(whole, innerHeight > 500 ? 1300 : 900);
-    if (innerWidth < 760) return { x: ROSE.x - 4, y: 0, z: under(-466, 196, dist), dist, yaw: 0, pitch };
-    return { x: SHEET.x - 30 + dist * T * wide, y: 0, z: under(TITLE_TOP, innerHeight > 500 ? 118 : 80, dist), dist, yaw: 0, pitch };
+    // an upright phone, and a narrow window with the same frame around the chart
+    const upright = innerWidth < 760 && wide <= 1.25;
+    if (upright && innerWidth < 600) return { x: ROSE.x - 4, y: 0, z: under(-466, 196, dist), dist, yaw: 0, pitch };
+    return { x: SHEET.x - 30 + dist * T * wide, y: 0, z: under(TITLE_TOP, upright ? 190 : innerHeight > 500 ? 118 : 80, dist), dist, yaw: 0, pitch };
   }
 
   // --------------------------------------------------------------- where we are
