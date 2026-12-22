@@ -141,26 +141,46 @@ vec3 dust(vec3 wp, vec3 v, float dist, float snow) {
   return mix(c, uHaze, veil * 0.28);
 }
 
+/** Top of the bank, 0 to 1. Asked many times per pixel, so only three octaves. */
 float billow(vec2 p) {
   float a = texture2D(uNoise, p * 0.0031 + uTime * vec2(0.0009, 0.0003)).r;
   float b = texture2D(uNoise, p * 0.0102 + uTime * vec2(0.0016, 0.0009) + 0.3).r;
   float c = texture2D(uNoise, p * 0.029 - uTime * vec2(0.0011, 0.0017) + 0.6).r;
-  float d = texture2D(uNoise, p * 0.081 + uTime * 0.0027).r;
-  return a * 0.46 + (1.0 - abs(b * 2.0 - 1.0) * 1.35) * 0.27 + (1.0 - abs(c * 2.0 - 1.0) * 1.2) * 0.16 + d * 0.1;
+  return clamp(a * 0.62 + (1.0 - abs(b * 2.0 - 1.0) * 1.35) * 0.28 + (1.0 - abs(c * 2.0 - 1.0) * 1.2) * 0.13 - 0.06, 0.0, 1.0);
 }
 
 vec3 cloudSea(vec3 wp, vec3 v, float dist) {
+  // the bank is thick: the view walks into it and is slowed down bit by bit, close by more softly than from afar
+  float thick = 12.0 * smoothstep(620.0, 160.0, dist);
+  float firm = mix(3.5, 8.5, smoothstep(24.0, 90.0, dist));
+  vec2 slide = -v.xz / max(v.y, 0.2) * thick;
+  float grain = 0.2 + 0.6 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
   vec2 p = wp.xz;
+  float clear = 1.0;
+  float t = 0.0;
+  float h = 0.0;
+  for (int i = 0; i < STEPS; i++) {
+    float at = (float(i) + grain) / float(STEPS);
+    float top = billow(p + slide * at);
+    float a = clamp((at + top - 1.0) * firm, 0.0, 1.0) * clear;
+    t += a * at;
+    h += a * top;
+    clear -= a;
+    if (clear < 0.02) break;
+  }
+  p += slide * (t + clear);
+  // billows seen from the sun: brighter on its side, darker behind the next one
   vec2 s = normalize(uSunDir.xz + 1e-4);
-  float h = billow(p);
-  // brighter where the bank falls off towards the sun, darker behind it
-  float near = h - billow(p + s * 3.0);
-  float wide = h - billow(p + s * 13.0);
-  float lit = smoothstep(0.0, 1.0, 0.52 + near * 1.7 + wide * 1.35);
-  float thick = smoothstep(0.34, 0.62, h);
-  vec3 alb = mix(uWaterDeep, uWater, thick * 0.75 + 0.25 * lit);
-  vec3 c = alb * (uSkyColor * (0.5 + 0.35 * thick) + uSunColor * lit * (0.2 + 0.3 * max(uSunDir.y, 0.0)));
-  return c + uSunColor * uWater * pow(max(dot(-v, uSunDir), 0.0), 6.0) * 0.25 * lit;
+  float near = h - billow(p + s * 2.2);
+  float wide = h - billow(p + s * 11.0);
+  float wisp = texture2D(uNoise, p * 0.081 + uTime * 0.0027).r * 0.65 + texture2D(uNoise, p * 0.23 - uTime * 0.004).r * 0.35 - 0.5;
+  float lit = smoothstep(0.0, 1.0, 0.5 + near * 2.4 + wide * 1.5 + wisp * 0.3);
+  float top = smoothstep(0.3, 0.66, h + wisp * 0.1);
+  vec3 alb = mix(uWaterDeep, uWater, clamp(top * 0.8 + 0.3 * lit, 0.0, 1.0));
+  vec3 c = alb * (uSkyColor * (0.42 + 0.45 * top) + uSunColor * lit * (0.22 + 0.32 * max(uSunDir.y, 0.0)));
+  // thin edges glow against the light
+  float against = pow(max(dot(-v, uSunDir), 0.0), 5.0);
+  return c + uSunColor * uWater * against * (0.12 + 0.3 * (1.0 - top)) * lit;
 }
 
 void main() {
@@ -195,11 +215,13 @@ export class Sea {
   private blank: DataTexture;
   private depth: DataTexture | null = null;
 
-  constructor(air: AirUniforms) {
+  /** steps: how finely the view feels its way into a bank of clouds */
+  constructor(air: AirUniforms, steps = 14) {
     this.blank = half(new Float32Array([200, 0.8]), 1, 1, 2);
     const mat = new ShaderMaterial({
       vertexShader: /* glsl */ `varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: FRAG,
+      defines: { STEPS: steps },
       uniforms: {
         ...air,
         uBathy: { value: this.blank },

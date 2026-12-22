@@ -331,7 +331,7 @@ export class Atlas {
     this.shadow = new SunShadow(quality === 'high' ? 3072 : 2048);
     this.post = new Post(this.renderer, quality === 'low' ? 0 : 4);
     this.post.rich = quality !== 'low';
-    this.sea = new Sea(this.seaAir);
+    this.sea = new Sea(this.seaAir, quality === 'high' ? 14 : 8);
     this.sky = new Sky(this.seaAir);
     this.scene.add(this.sky.mesh, this.sea.mesh);
     this.rig = new CameraRig(canvas);
