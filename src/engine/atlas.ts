@@ -28,7 +28,32 @@ export interface WorldEntry {
 
 export type Quality = 'low' | 'mid' | 'high';
 
+export interface ScreenPoint {
+  x: number;
+  y: number;
+  ok: boolean;
+}
+
+export interface IslandFrame {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  /** where the name of the world belongs */
+  name: ScreenPoint;
+  /** pixels per map unit */
+  scale: number;
+}
+
+/** Compass bearing (0 = north, 90 = east) and distance between two points of the overview. */
+export function course(x0: number, z0: number, x1: number, z1: number): { bearing: number; dist: number } {
+  const b = (Math.atan2(x1 - x0, z0 - z1) * 180) / Math.PI;
+  return { bearing: (b + 360) % 360, dist: Math.hypot(x1 - x0, z1 - z0) };
+}
+
 const TMP = new Vector3();
+const TMP2 = new Vector3();
+const TMP3 = new Vector3();
 
 /** Night lighting of the overview map: cool light from the north-west, as in relief drawing. */
 const MAP_AIR = resolveMood({
@@ -58,6 +83,8 @@ export class World {
   private bake: Bake = { far: new Map(), near: null };
   far: Group | null = null;
   near: Group | null = null;
+  /** land area in units of the world, all blocks together */
+  bounds = { x0: -40, z0: -40, x1: 40, z1: 40 };
   farTicks: Tick[] = [];
   nearTicks: Tick[] = [];
   nearBlocks = new Map<string, { group: Group; grid: Grid | null }>();
@@ -119,10 +146,45 @@ export class World {
   }
 
   buildFar(quality: number): void {
-    this.far = this.assemble(false, quality, this.farTicks, new Map());
+    const blocks = new Map<string, { group: Group; grid: Grid | null }>();
+    this.far = this.assemble(false, quality, this.farTicks, blocks);
     this.root.add(this.far);
+    this.measure(blocks);
     const g = this.bake.far.get('main');
     if (g) this.height = g.grid.max;
+  }
+
+  private measure(blocks: Map<string, { group: Group; grid: Grid | null }>): void {
+    const b = { x0: 1e9, z0: 1e9, x1: -1e9, z1: -1e9 };
+    this.root.updateMatrixWorld(true);
+    const v = new Vector3();
+    for (const { group, grid } of blocks.values()) {
+      if (!grid) continue;
+      let x0 = 1e9;
+      let z0 = 1e9;
+      let x1 = -1e9;
+      let z1 = -1e9;
+      for (let j = 0; j < grid.g; j++)
+        for (let i = 0; i < grid.g; i++) {
+          const k = j * grid.g + i;
+          if (grid.s[k]! <= 0 || (!grid.cut && grid.h[k]! <= 0)) continue;
+          x0 = Math.min(x0, i);
+          x1 = Math.max(x1, i);
+          z0 = Math.min(z0, j);
+          z1 = Math.max(z1, j);
+        }
+      if (x1 < x0) continue;
+      const u = (n: number) => (n / (grid.g - 1)) * 100 - 50;
+      for (const x of [u(x0), u(x1)])
+        for (const z of [u(z0), u(z1)]) {
+          this.root.worldToLocal(group.localToWorld(v.set(x, 0, z)));
+          b.x0 = Math.min(b.x0, v.x);
+          b.x1 = Math.max(b.x1, v.x);
+          b.z0 = Math.min(b.z0, v.z);
+          b.z1 = Math.max(b.z1, v.z);
+        }
+    }
+    if (b.x1 > b.x0) this.bounds = b;
   }
 
   private assemble(near: boolean, quality: number, ticks: Tick[], groups: Map<string, { group: Group; grid: Grid | null }>): Group {
@@ -222,7 +284,12 @@ export class Atlas {
   time = 0;
   private listeners = new Set<(e: AtlasEvent) => void>();
 
+  /** the world the player is in or on the way to */
   active: World | null = null;
+  /** the world whose light and surroundings are in force; lags behind while travelling */
+  private host: World | null = null;
+  /** decides what a tap on the overview does; without it the world opens */
+  onTap: ((id: string | null) => void) | null = null;
   /** 0 = overview, 1 = inside a world */
   mix = 0;
   private mixGoal = 0;
@@ -338,6 +405,13 @@ export class Atlas {
       c = Math.max(c, w.entry.spot.x + r);
       d = Math.max(d, w.entry.spot.z + r);
     }
+    const sheet = this.sea.mesh.material.uniforms.uSheet!.value as Vector4;
+    if (sheet.x > -9000) {
+      a = Math.min(a, sheet.x);
+      b = Math.min(b, sheet.y);
+      c = Math.max(c, sheet.z);
+      d = Math.max(d, sheet.w);
+    }
     const W = 1024;
     const H = Math.max(64, Math.round((W * (d - b)) / (c - a)));
     const cell = (c - a) / W;
@@ -389,6 +463,8 @@ export class Atlas {
     this.ink = new ChartInk(sheet, texts, rose, { aniso: Math.min(8, this.renderer.capabilities.getMaxAnisotropy()), ...fonts });
     this.scene.add(this.ink.mesh);
     (this.sea.mesh.material.uniforms.uSheet!.value as Vector4).set(sheet.x, sheet.z, sheet.x + sheet.w, sheet.z + sheet.h);
+    this.charted();
+    if (!this.active) this.rig.limits.max = this.farthest();
   }
 
   private chart: { dist: Float32Array; W: number; H: number; cell: number; a: number; b: number; rect: Vector4 } | null = null;
@@ -473,7 +549,8 @@ export class Atlas {
   private tap(x: number, y: number): void {
     if (this.active) return;
     const w = this.pick(x, y);
-    if (w) this.open(w.id);
+    if (this.onTap) this.onTap(w?.id ?? null);
+    else if (w) this.open(w.id);
   }
 
   private hover(x: number, y: number): void {
@@ -502,28 +579,18 @@ export class Atlas {
     const same = this.active === w;
     if (!this.active) this.lastView = { ...this.rig.goal };
     this.setHover(null);
-    const before = this.active;
     this.active = w;
     if (!same) {
-      if (before) {
-        before.dropNear();
-        if (before.far) before.far.visible = true;
-      }
-      this.moodIndex = 0;
-      this.moodFrom = this.mix > 0.02 ? cloneAir(this.moodNow) : cloneAir(w.moods[0]!);
-      this.moodTo = w.moods[0]!;
-      this.moodT = this.mix > 0.02 ? 0 : 1;
-      this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid(), w.entry.spot.s);
       void w.ensureNear(this.density).then(() => {
         if (this.active !== w || !w.near) return;
-        this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid(), w.entry.spot.s);
-        w.near.visible = true;
-        if (w.far) w.far.visible = false;
+        if (this.host === w) this.surround(w);
         w.rise = o.instant ? 1 : 0;
       });
+      if (!this.host || o.instant || this.mix < 0.06) this.takeOver(w);
       this.emit({ type: 'open', id });
     }
-    this.mixGoal = 1;
+    // from one world straight into another: the first one fades back into the chart before the next takes over
+    this.mixGoal = this.host === w ? 1 : 0;
     this.rig.mode = 'orbit';
     this.rig.floor = this.ground;
     this.rig.autoPitch = null;
@@ -536,6 +603,29 @@ export class Atlas {
       this.mix = 1;
       this.emit({ type: 'arrive', id });
     } else this.rig.fly(to, { done: () => this.emit({ type: 'arrive', id }) });
+  }
+
+  private surround(w: World): void {
+    const s = w.entry.spot;
+    this.sea.setWorld(w.entry.meta.surround, s.x, s.z, w.grid(), s.s);
+  }
+
+  private takeOver(w: World | null): void {
+    const old = this.host;
+    this.host = w;
+    if (old && old !== w && old !== this.active) {
+      if (old.near) old.near.visible = false;
+      if (old.far) old.far.visible = true;
+      setTimeout(() => {
+        if (this.active !== old && this.host !== old) old.dropNear();
+      }, 400);
+    }
+    if (!w) return;
+    this.moodIndex = 0;
+    this.moodFrom = this.moodTo = w.moods[0]!;
+    this.moodNow = cloneAir(this.moodTo);
+    this.moodT = 1;
+    this.surround(w);
   }
 
   placeView(w: World, p: Place): View {
@@ -609,11 +699,6 @@ export class Atlas {
     this.active = null;
     this.mixGoal = 0;
     this.rig.floor = null;
-    if (w.far) w.far.visible = true;
-    if (w.near) w.near.visible = false;
-    setTimeout(() => {
-      if (this.active !== w) w.dropNear();
-    }, 1500);
     this.rig.mode = 'map';
     this.rig.drift = 0;
     this.rig.limits = { ...this.rig.limits, min: 95, max: this.farthest(), pitchMin: 24, pitchMax: 84 };
@@ -633,11 +718,88 @@ export class Atlas {
   }
 
   setMood(i: number): void {
-    if (!this.active) return;
+    if (!this.active || this.host !== this.active) return;
     this.moodFrom = cloneAir(this.moodNow);
     this.moodTo = this.active.moods[i] ?? this.active.moods[0]!;
     this.moodT = 0;
     this.moodIndex = i;
+  }
+
+  /** Compass direction the camera looks in, 0 to 360. */
+  get heading(): number {
+    return ((this.rig.view.yaw % 360) + 360) % 360;
+  }
+
+  /** Overview position on the screen in CSS pixels; `ok` is false behind the camera. */
+  toScreen(v: Vector3, out: ScreenPoint = { x: 0, y: 0, ok: false }): ScreenPoint {
+    const p = TMP2.copy(v).project(this.rig.cam);
+    out.ok = p.z < 1 && p.z > -1;
+    out.x = (p.x * 0.5 + 0.5) * this.sized.w;
+    out.y = (0.5 - p.y * 0.5) * this.sized.h;
+    return out;
+  }
+
+  /** Point of the overview under a spot of the window, null above the horizon. */
+  mapAt(px: number, py: number): { x: number; z: number } | null {
+    const cam = this.rig.cam;
+    const d = TMP2.set((px / this.sized.w) * 2 - 1, 1 - (py / this.sized.h) * 2, 0.5).unproject(cam).sub(cam.position);
+    if (d.y >= -1e-5) return null;
+    const t = -cam.position.y / d.y;
+    return { x: cam.position.x + d.x * t, z: cam.position.z + d.z * t };
+  }
+
+  /**
+   * Where the lines of the search grid meet the edges of the window: x of the column lines on the row of pixels `top`,
+   * y of the row lines. Line i is the left (upper) edge of column (row) i, one more line closes the sheet.
+   */
+  gridOnEdge(sheet: Sheet, top = 0): { columns: number[]; rows: number[] } {
+    const at = this.mapAt(this.sized.w / 2, top) ?? { x: 0, z: sheet.z };
+    const q: ScreenPoint = { x: 0, y: 0, ok: false };
+    const columns: number[] = [];
+    const rows: number[] = [];
+    for (let x = sheet.x; x <= sheet.x + sheet.w + 1; x += sheet.cell) columns.push(this.toScreen(TMP3.set(x, 0, at.z), q).x);
+    for (let z = sheet.z; z <= sheet.z + sheet.h + 1; z += sheet.cell) rows.push(this.toScreen(TMP3.set(this.rig.view.x, 0, z), q).y);
+    return { columns, rows };
+  }
+
+  /** Box of an island on the screen, and the point on the water south of it where its name belongs. */
+  frameOf(id: string, out: IslandFrame = { x0: 0, y0: 0, x1: 0, y1: 0, name: { x: 0, y: 0, ok: false }, scale: 1 }): IslandFrame | null {
+    const w = this.worlds.get(id);
+    if (!w) return null;
+    const b = w.bounds;
+    out.x0 = out.y0 = 1e9;
+    out.x1 = out.y1 = -1e9;
+    const q: ScreenPoint = { x: 0, y: 0, ok: false };
+    for (const x of [b.x0, b.x1])
+      for (const z of [b.z0, b.z1]) {
+        this.toScreen(w.root.localToWorld(TMP3.set(x, z === b.z0 ? w.height * 0.5 : 0, z)), q);
+        if (!q.ok) return null;
+        out.x0 = Math.min(out.x0, q.x);
+        out.x1 = Math.max(out.x1, q.x);
+        out.y0 = Math.min(out.y0, q.y);
+        out.y1 = Math.max(out.y1, q.y);
+      }
+    this.toScreen(w.root.localToWorld(TMP3.set((b.x0 + b.x1) / 2, 0, b.z1 + 4)), out.name);
+    // how many pixels one unit of the map takes up there
+    out.scale = (out.x1 - out.x0) / Math.max(1, (b.x1 - b.x0) * w.entry.spot.s);
+    return out;
+  }
+
+  /** The nearest other worlds with the direction one has to sail. */
+  neighbours(id: string, n = 4): { id: string; bearing: number; dist: number }[] {
+    const a = this.worlds.get(id)?.entry.spot;
+    if (!a) return [];
+    return [...this.worlds.values()]
+      .filter((w) => w.id !== id)
+      .map((w) => ({ id: w.id, ...course(a.x, a.z, w.entry.spot.x, w.entry.spot.z) }))
+      .sort((p, q) => p.dist - q.dist)
+      .slice(0, n);
+  }
+
+  /** Direction and distance from the middle of the view to every world on the overview. */
+  bearings(): { id: string; bearing: number; dist: number }[] {
+    const v = this.rig.view;
+    return [...this.worlds.values()].map((w) => ({ id: w.id, ...course(v.x, v.z, w.entry.spot.x, w.entry.spot.z) }));
   }
 
   /** Real coordinates under the centre of the view, where the world has any. */
@@ -669,6 +831,7 @@ export class Atlas {
   // ------------------------------------------------------------- loop
 
   start(): void {
+    cancelAnimationFrame(this.raf);
     this.last = performance.now();
     const loop = (now: number) => {
       this.raf = requestAnimationFrame(loop);
@@ -727,6 +890,10 @@ export class Atlas {
     const ease = 1 - Math.exp(-dt * (this.mixGoal > this.mix ? 1.9 : 2.6));
     this.mix += (this.mixGoal - this.mix) * ease;
     if (Math.abs(this.mixGoal - this.mix) < 0.002) this.mix = this.mixGoal;
+    if (this.host && this.host !== this.active && this.mix < 0.06) {
+      this.takeOver(this.active);
+      if (this.active) this.mixGoal = 1;
+    }
     this.moodT = Math.min(1, this.moodT + dt / 1.8);
     const mt = this.moodT * this.moodT * (3 - 2 * this.moodT);
     this.moodNow = mixAir(this.moodFrom, this.moodTo, mt, cloneAir(this.moodTo));
@@ -739,8 +906,11 @@ export class Atlas {
     if (this.intro < 1) this.intro = Math.min(1, this.intro + dt / 4.2);
 
     for (const w of this.worlds.values()) {
-      const on = w === this.active;
-      const vis = on || m < 0.985;
+      const on = w === this.host;
+      const vis = on || w === this.active || m < 0.985;
+      const detail = on && !!w.near && (w === this.active || this.mix > 0.3);
+      if (w.near) w.near.visible = detail;
+      if (w.far) w.far.visible = !detail;
       w.root.visible = vis;
       if (!vis) continue;
       const st = mixAir(w.mapAir, on ? this.moodNow : this.airNow, on ? m : m * 0.999, this.scratch);
@@ -811,12 +981,12 @@ export class Atlas {
 
   private scratch: AirState = cloneAir(MAP_AIR);
   private get shadowOn(): boolean {
-    return this.quality !== 'low' && !!this.active?.near?.visible;
+    return this.quality !== 'low' && !!this.host?.near?.visible;
   }
 
   draw(output: Parameters<Post['render']>[2] = null): void {
-    if (this.shadowOn && this.active && (this.frameNo++ % 2 === 0 || this.still)) {
-      const e = this.active.entry;
+    if (this.shadowOn && this.host && (this.frameNo++ % 2 === 0 || this.still)) {
+      const e = this.host.entry;
       const c = new Vector3(e.spot.x, 2, e.spot.z);
       this.sea.mesh.visible = this.sky.mesh.visible = false;
       this.shadow.render(this.renderer, this.scene, c, this.moodNow.sunDir, (e.meta.reach ?? 60) * e.spot.s);
@@ -839,10 +1009,10 @@ export class Atlas {
       await w.ensureNear(this.density);
       this.open(o.world, { instant: true });
       await Promise.resolve();
-      w.near!.visible = true;
-      if (w.far) w.far.visible = false;
       w.rise = 1;
-      this.sea.setWorld(w.entry.meta.surround, w.entry.spot.x, w.entry.spot.z, w.grid(), w.entry.spot.s);
+      this.surround(w);
+      this.mix = this.mixGoal = 1;
+      this.step(0);
       w.root.updateMatrixWorld(true);
       if (p) this.rig.jump(this.placeView(w, p));
       this.moodFrom = this.moodTo = w.moods[o.mood ?? 0] ?? w.moods[0]!;

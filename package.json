@@ -13,6 +13,7 @@
     "build": "vite build",
     "bake": "node bake/bake.ts",
     "shot": "node tools/shot.mjs",
+    "ui": "node tools/ui.mjs",
     "check:world": "node tools/check-world.mjs",
     "check": "tsc --noEmit -p tsconfig.json && svelte-check --tsconfig ./tsconfig.json --threshold error",
     "test": "node --test 'server/**/*.test.mjs' 'src/**/*.test.ts'"

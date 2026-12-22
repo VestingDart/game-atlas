@@ -1,5 +1,5 @@
 import type { WorldMeta } from '../../engine/world';
-import { SHELVES } from './shape';
+import { SHELVES } from './shape.ts';
 
 const at = (s: keyof typeof SHELVES, x: number, z: number) => ({ patch: s, x, z });
 

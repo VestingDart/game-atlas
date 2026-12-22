@@ -78,6 +78,8 @@ export class CameraRig {
   idle = 0;
   flight: Flight | null = null;
   enabled = true;
+  /** jump instead of flying, never drift */
+  calm = false;
   onTap: (x: number, y: number) => void = () => {};
   onHover: (x: number, y: number) => void = () => {};
   onZoomPastLimit: (dir: 'in' | 'out') => void = () => {};
@@ -194,9 +196,9 @@ export class CameraRig {
 
   private key(e: KeyboardEvent, on: boolean): void {
     const t = e.target as HTMLElement | null;
-    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (on && (!this.enabled || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
     const k = e.key.toLowerCase();
-    if (!['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'w', 'a', 's', 'd', '+', '-', 'q', 'e'].includes(k) || e.ctrlKey || e.metaKey) return;
+    if (!['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'w', 'a', 's', 'd', '+', '-'].includes(k) || e.ctrlKey || e.metaKey) return;
     if (on) this.keys.add(k);
     else this.keys.delete(k);
   }
@@ -257,6 +259,11 @@ export class CameraRig {
   }
 
   fly(to: Partial<View>, o: { dur?: number; done?: () => void } = {}): void {
+    if (this.calm) {
+      this.jump(to);
+      o.done?.();
+      return;
+    }
     const from = { ...this.view };
     const end = { ...this.goal, ...to };
     end.yaw = from.yaw + wrap(end.yaw - from.yaw);
@@ -299,7 +306,7 @@ export class CameraRig {
         this.vel.x *= fr;
         this.vel.z *= fr;
         this.vel.yaw *= fr;
-        if (this.drift && this.idle > 3) g.yaw += this.drift * dt * clamp((this.idle - 3) / 3, 0, 1);
+        if (this.drift && !this.calm && this.idle > 3) g.yaw += this.drift * dt * clamp((this.idle - 3) / 3, 0, 1);
       }
       this.keyboard(dt);
       if (this.autoPitch) g.pitch = this.autoPitch(g.dist);

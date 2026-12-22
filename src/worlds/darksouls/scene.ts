@@ -15,7 +15,6 @@ const GOLD = '#d8ae68';
 const GOLD2 = '#a98650';
 const ROOF = '#5f4c38';
 const GILT = '#f1c35c';
-const FIRE = '#ffa030';
 const WIN = '#ffb347';
 
 /** Flight of steps from a to b with solid cheeks, supported by piers where it hangs high. */

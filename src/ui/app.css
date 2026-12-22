@@ -1,0 +1,49 @@
+@font-face { font-family: Grenze; src: url('/fonts/ui/grenze-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Grenze; src: url('/fonts/ui/grenze-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Grenze; src: url('/fonts/ui/grenze-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Grenze; src: url('/fonts/ui/grenze-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Grenze; src: url('/fonts/ui/grenze-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: Grenze; src: url('/fonts/ui/grenze-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Grenze; src: url('/fonts/ui/grenze-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Sofia Sans Condensed'; src: url('/fonts/ui/sofia-sans-condensed-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Sofia Sans Condensed'; src: url('/fonts/ui/sofia-sans-condensed-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Sofia Sans Condensed'; src: url('/fonts/ui/sofia-sans-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Sofia Sans Condensed'; src: url('/fonts/ui/sofia-sans-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Sofia Sans Condensed'; src: url('/fonts/ui/sofia-sans-condensed-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Grenze Gotisch'; src: url('/fonts/ui/grenze-gotisch-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  --tinte: #07090b;
+  --tiefe: #0c1216;
+  --knochen: #e6e0d3;
+  --matt: #9a958a;
+  --orange: #f2600c;
+  --satz: Grenze, 'Iowan Old Style', Georgia, serif;
+  --daten: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif;
+  /* schnell und schwer, wie ein großes Blatt Papier */
+  --zug: cubic-bezier(.1, .8, .1, 1);
+  --rand: clamp(16px, 3.05vw, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+#ui { font: 400 17px/1.35 var(--daten); color: var(--knochen); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#ui button, #ui input { font: inherit; color: inherit; background: none; border: 0; text-align: inherit; }
+#ui button, #ui a { cursor: pointer; }
+#ui a { color: inherit; text-decoration: none; }
+#ui :focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+#ui ul { list-style: none; }
+
+/* Schrift auf dem Bild: harter Kernschatten statt Kasten */
+.aufbild { text-shadow: 0 1px 2px rgba(7, 9, 11, .95), 0 0 14px rgba(7, 9, 11, .85); }
+
+/* Taste und Tastenhinweis, sind zugleich die Knöpfe */
+#ui kbd { display: inline-block; min-width: 24px; height: 23px; padding: 0 6px; font: 600 14px/21px var(--daten); text-align: center; color: var(--knochen); border: 1px solid rgba(230, 224, 211, .75); border-bottom-width: 3px; background: rgba(7, 9, 11, .6); text-shadow: none; vertical-align: 1px; }
+.hinweis { display: inline-flex; align-items: center; gap: 9px; min-height: 32px; white-space: nowrap; font-weight: 500; font-size: 16px; }
+.hinweis:hover { color: #fff; }
+#ui .hinweis:hover kbd { background: var(--orange); color: var(--tinte); border-color: var(--orange); }
+
+.nurleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .15s !important; }
+}
