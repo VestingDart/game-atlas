@@ -66,7 +66,7 @@ try {
     if (o.beispiel) s.example();
     const [id, place] = what.split('/');
     if (area) {
-      await s.engine.pose({ view: view ?? { x: -10, z: -40, dist: Math.min(1050, s.engine.farthest()), yaw: 0, pitch: 64 } });
+      await s.engine.pose({ view: view ?? s.landing() });
       if (area !== 'map') s.go(area);
       if (o.hover) s.point(o.hover, false);
     } else {

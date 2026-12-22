@@ -7,31 +7,28 @@
     { label: 'nie', rings: [] },
     { label: '10', rings: [3.4] },
     { label: '50', rings: [2.6, 5.2, 7.8] },
-    { label: 'über 150 Std.', rings: [1.6, 3.2, 4.8, 6.4, 8, 9.6] },
+    { label: '150 Std.', rings: [1.6, 3.2, 4.8, 6.4, 8, 9.6] },
   ];
 </script>
 
 <figure class="aufbild">
   <figcaption>Je tiefer die See, desto länger warst du dort</figcaption>
-  <div>
-    {#each STEPS as s (s.label)}
-      <span>
-        <svg width="70" height="34" viewBox="-35 -17 70 34" aria-hidden="true">
-          {#each s.rings as r (r)}<path class="depth" d={ring(r)} />{/each}
-          <path class={s.rings.length ? 'land' : 'drawn'} d={ring(0)} />
-        </svg>
-        {s.label}
-      </span>
-    {/each}
-  </div>
+  {#each STEPS as s (s.label)}
+    <span>
+      <svg width="42" height="30" viewBox="-21 -15 42 30" aria-hidden="true">
+        {#each s.rings as r (r)}<path class="depth" d={ring(r)} />{/each}
+        <path class={s.rings.length ? 'land' : 'drawn'} d={ring(0)} />
+      </svg>{s.label}
+    </span>
+  {/each}
 </figure>
 
 <style>
-  figure { font-size: 14px; }
-  figcaption { font: italic 400 16px var(--satz); margin-bottom: 3px; }
-  div { display: flex; justify-content: space-between; border-top: 1px solid rgba(230, 224, 211, .4); padding-top: 3px; }
-  span { display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+  figure { display: flex; align-items: center; gap: 12px; font-size: 15px; white-space: nowrap; }
+  figcaption { font: italic 400 16px var(--satz); margin-right: 4px; }
+  span { display: flex; align-items: center; gap: 4px; }
   .depth { fill: none; stroke: var(--orange); stroke-width: 1; }
   .drawn { fill: var(--tinte); stroke: var(--orange); stroke-width: 1.3; }
   .land { fill: var(--knochen); }
+  @media (max-width: 1180px) { figcaption { display: none; } }
 </style>

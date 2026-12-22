@@ -24,6 +24,27 @@
   let holding = $state(false);
   let timer = 0;
 
+  // the two hints disappear once they have been followed
+  const LEARNT = 'atlas.segeln';
+  let learnt = $state(recall());
+  let down: [number, number] | null = null;
+  function recall(): string {
+    try {
+      return localStorage.getItem(LEARNT) ?? '';
+    } catch {
+      return '';
+    }
+  }
+  function learn(what: 'sail' | 'zoom'): void {
+    if (learnt.includes(what)) return;
+    learnt += what;
+    try {
+      localStorage.setItem(LEARNT, learnt);
+    } catch {
+      // private window: the hints come back next time
+    }
+  }
+
   const narrow = $derived(ui.compact);
   const bandWidth = $derived(narrow ? Math.min(width, 560) : Math.max(280, Math.min(760, width - 660)));
   const a = $derived(atlas.analysis);
@@ -36,6 +57,8 @@
 
   // the worlds in the direction one looks, nearest first
   function marks(): Mark[] {
+    // with the whole sheet in view every name stands on the map itself
+    if (atlas.engine.rig.view.dist > atlas.engine.farthest() * 0.8) return [];
     const heading = atlas.engine.heading;
     return atlas.engine
       .bearings()
@@ -101,7 +124,9 @@
   $effect(() => release);
 </script>
 
-<svelte:window bind:innerWidth={width} bind:innerHeight={height} onkeydown={key} onkeyup={(e) => e.key === ' ' && release()} onblur={release} />
+<svelte:window bind:innerWidth={width} bind:innerHeight={height} onkeydown={key} onkeyup={(e) => e.key === ' ' && release()} onblur={release}
+  onwheel={() => learn('zoom')} onpointerdown={(e) => (down = [e.clientX, e.clientY])}
+  onpointerup={(e) => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 40) learn('sail'); down = null; }} />
 
 <div class="karte" class:narrow class:flat={ui.flat} class:pointing={atlas.hovered}>
   <div class="shade top"></div>
@@ -159,7 +184,10 @@
     {#if !narrow}
       <div class="right" data-sperr>
         {#if !atlas.touch}
-          <span class="how"><span class="hinweis"><kbd>Ziehen</kbd>Segeln</span><span class="hinweis"><kbd>Mausrad</kbd>Näher ran</span></span>
+          <span class="how">
+            {#if !learnt.includes('sail')}<span class="hinweis"><kbd>Ziehen</kbd>Segeln</span>{/if}
+            {#if !learnt.includes('zoom')}<span class="hinweis"><kbd>Mausrad</kbd>Näher ran</span>{/if}
+          </span>
         {/if}
         {#if a}<div class="legende"><Legende /></div>{/if}
       </div>
@@ -204,10 +232,9 @@
   .titel p { margin-top: 18px; font: 400 21px/1.3 var(--satz); width: max-content; }
   .pointing .titel { opacity: .14; }
   nav { display: flex; gap: clamp(14px, 2vw, 30px); pointer-events: auto; }
-  .right { margin-left: auto; display: flex; align-items: flex-end; gap: 36px; }
+  .right { margin-left: auto; display: flex; align-items: center; gap: 36px; }
   .how { display: flex; gap: 26px; pointer-events: auto; }
-  .legende { width: 320px; }
-  @media (max-width: 1360px) { .how { display: none; } }
+  @media (max-width: 1400px) { .how { display: none; } }
 
   /* phone: everything to be touched sits at the bottom */
   :global(#ui) .narrow .wohin { left: 16px; top: calc(100px + env(safe-area-inset-top)); min-height: 44px; }

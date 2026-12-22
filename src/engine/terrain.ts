@@ -233,12 +233,6 @@ export function imageTexture(img: ImageBitmap, kind: 'color' | 'relief', anisotr
   return t;
 }
 
-export async function loadBitmap(url: string): Promise<ImageBitmap> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-  return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-}
-
 export interface TerrainLook {
   strata: string[];
   rim: string;
@@ -278,16 +272,53 @@ export class Terrain {
 
 const base = import.meta.env.BASE_URL;
 
+type Pack = Map<string, ArrayBuffer>;
+const packs = new Map<string, Promise<Pack>>();
+
+async function get(url: string): Promise<ArrayBuffer> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return r.arrayBuffer();
+}
+
+/** See tools/packs.ts for the layout. */
+async function unpack(name: string): Promise<Pack> {
+  const buf = await get(`${base}worlds/${name}.bin`);
+  const n = new DataView(buf).getUint32(0, true);
+  const index = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))) as Record<string, [number, number]>;
+  return new Map(Object.entries(index).map(([k, [at, len]]) => [k, buf.slice(4 + n + at, 4 + n + at + len)]));
+}
+
+/** One baked file. The finished build carries them in packs, while developing they lie there one by one. */
+async function file(id: string, name: string): Promise<ArrayBuffer> {
+  if (!import.meta.env.PROD) return get(`${base}worlds/${id}/${name}`);
+  const far = name.includes('.far.');
+  const key = far ? 'far' : id;
+  let p = packs.get(key);
+  if (!p) {
+    // the last world visited is kept, coming back to it needs no new download
+    for (const old of [...packs.keys()].filter((k) => k !== 'far').slice(0, -1)) packs.delete(old);
+    p = unpack(key);
+    packs.set(key, p);
+    p.catch(() => packs.delete(key));
+  }
+  const data = (await p).get(far ? `${id}/${name}` : name);
+  if (!data) throw new Error(`${id}/${name} fehlt im Paket`);
+  return data;
+}
+
+async function bitmap(id: string, name: string): Promise<ImageBitmap> {
+  return createImageBitmap(new Blob([await file(id, name)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+}
+
 /** Full-resolution block. */
 export async function loadTerrain(id: string, patch: string): Promise<{ grid: Grid; color: ImageBitmap; relief: ImageBitmap }> {
-  const p = `${base}worlds/${id}/${patch}`;
-  const [bin, color, relief] = await Promise.all([fetch(`${p}.bin`).then((r) => r.arrayBuffer()), loadBitmap(`${p}.color.webp`), loadBitmap(`${p}.relief.webp`)]);
+  const [bin, color, relief] = await Promise.all([file(id, `${patch}.bin`), bitmap(id, `${patch}.color.webp`), bitmap(id, `${patch}.relief.webp`)]);
   return { grid: decodeGrid(await inflate(bin)), color, relief };
 }
 
 /** Small version for the overview map. */
 export async function loadFar(id: string, patch: string): Promise<{ grid: Grid; color: ImageBitmap }> {
-  const p = `${base}worlds/${id}/${patch}`;
-  const [bin, color] = await Promise.all([fetch(`${p}.far.bin`).then((r) => r.arrayBuffer()), loadBitmap(`${p}.far.webp`)]);
+  const [bin, color] = await Promise.all([file(id, `${patch}.far.bin`), bitmap(id, `${patch}.far.webp`)]);
   return { grid: decodeGrid(await inflate(bin)), color };
 }

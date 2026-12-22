@@ -1,5 +1,7 @@
+import { readdirSync } from 'node:fs';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig, type Plugin } from 'vite';
+import { packs } from './tools/packs.ts';
 
 /** Without hot reload Vite does not notice new worlds: whatever collects files by pattern has to be read again. */
 const freshLists: Plugin = {
@@ -12,9 +14,15 @@ const freshLists: Plugin = {
   },
 };
 
+/** The page describes itself with the number of worlds it really holds. */
+const count: Plugin = {
+  name: 'atlas-count',
+  transformIndexHtml: (html) => html.replaceAll('%WELTEN%', String(readdirSync('src/worlds', { recursive: true }).filter((f) => /meta\.ts$/.test(String(f))).length)),
+};
+
 export default defineConfig({
   base: './',
-  plugins: [svelte(), freshLists],
+  plugins: [svelte(), freshLists, count, packs()],
   // tools/shot.mjs starts its own server: a file saved elsewhere must not reload a page that is being photographed
   server: { port: 5173, hmr: process.env.ATLAS_SHOT ? false : undefined, proxy: { '/api': 'http://127.0.0.1:4747' } },
   build: { target: 'es2023', chunkSizeWarningLimit: 900, assetsInlineLimit: 0 },

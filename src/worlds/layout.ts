@@ -23,7 +23,7 @@ export const SPOTS: Record<string, Spot & { sea: SeaId }> = {
   ragnarok: { x: -97, z: -412, s: 0.98, sea: 'nord' },
   hogwarts: { x: 61, z: -429, s: 0.92, sea: 'nord' },
   witcher3: { x: 29, z: -224, s: 1.18, sea: 'nord' },
-  crimsondesert: { x: 199, z: -268, s: 1.08, sea: 'nord' },
+  crimsondesert: { x: 199, z: -271, s: 1.08, sea: 'nord' },
   // Aschenküste
   nightreign: { x: 243, z: -443, s: 0.84, sea: 'from' },
   eldenring: { x: 388, z: -338, s: 1.24, sea: 'from' },
@@ -36,16 +36,16 @@ export const SPOTS: Record<string, Spot & { sea: SeaId }> = {
   ronin: { x: 549, z: 27, s: 0.98, sea: 'ost' },
   // Maschinenküste
   hzd: { x: 11, z: -26, s: 1.08, sea: 'masch' },
-  hfw: { x: 168, z: -58, s: 1.14, sea: 'masch' },
-  satisfactory: { x: 155, z: 140, s: 1.08, sea: 'masch' },
+  hfw: { x: 166, z: -64, s: 1.14, sea: 'masch' },
+  satisfactory: { x: 155, z: 149, s: 1.08, sea: 'masch' },
   arcraiders: { x: 299, z: -21, s: 0.92, sea: 'masch' },
   // See der Überlebenden
-  kena: { x: 0, z: 137, s: 0.86, sea: 'surv' },
-  terraria: { x: 15, z: 230, s: 0.96, sea: 'surv' },
-  subnautica: { x: 158, z: 289, s: 1.04, sea: 'surv' },
+  kena: { x: 0, z: 134, s: 0.86, sea: 'surv' },
+  terraria: { x: 15, z: 237, s: 0.96, sea: 'surv' },
+  subnautica: { x: 158, z: 296, s: 1.04, sea: 'surv' },
   sonsoftheforest: { x: 307, z: 139, s: 0.92, sea: 'surv' },
   duneawakening: { x: 294, z: 301, s: 1.06, sea: 'surv' },
-  frostpunk: { x: 20, z: 342, s: 0.88, sea: 'surv' },
+  frostpunk: { x: 20, z: 349, s: 0.88, sea: 'surv' },
   // Äußerer Rand
   fallenorder: { x: 448, z: 193, s: 0.94, sea: 'sterne' },
   jedisurvivor: { x: 589, z: 196, s: 1.04, sea: 'sterne' },
@@ -79,11 +79,11 @@ const TITEL = '500 $ "Grenze Gotisch"';
 export const INK: ChartText[] = [
   { text: 'Game', font: TITEL, size: 132, path: [[-642, -392], [-300, -392]], color: '#f2600c', alpha: 0.96, from: 330 },
   { text: 'Atlas', font: TITEL, size: 132, path: [[-642, -291], [-300, -291]], color: '#f2600c', alpha: 0.96, from: 330 },
-  { text: SEAS.ac.name, font: SEE, size: 34, path: [[-650, 62], [-642, 356], [-428, 432]], align: 'spread' },
+  { text: SEAS.ac.name, font: SEE, size: 34, path: [[-655, 62], [-652, 358], [-454, 442]], align: 'spread' },
   { text: SEAS.nord.name, font: SEE, size: 32, path: [[-300, -104], [-252, -186], [-180, -232]], align: 'spread' },
-  { text: SEAS.from.name, font: SEE, size: 26, path: [[562, -326], [644, -346], [692, -250]], align: 'spread' },
+  { text: SEAS.from.name, font: SEE, size: 26, path: [[580, -318], [654, -336], [698, -242]], align: 'spread' },
   { text: SEAS.ost.name, font: SEE, size: 31, path: [[592, -76], [664, -56], [690, 34]], align: 'spread' },
-  { text: SEAS.masch.name, font: SEE, size: 22, path: [[336, 146], [420, 126], [474, 58]], align: 'spread' },
+  { text: SEAS.masch.name, font: SEE, size: 22, path: [[352, 144], [430, 124], [482, 56]], align: 'spread' },
   { text: SEAS.surv.name, font: SEE, size: 27, path: [[-64, 460], [120, 471], [330, 459]], align: 'spread' },
   { text: SEAS.sterne.name, font: SEE, size: 34, path: [[650, 108], [696, 272], [668, 432]], align: 'spread' },
 ].map((t) => ({ alpha: 0.5, from: 240, ...t }) as ChartText);

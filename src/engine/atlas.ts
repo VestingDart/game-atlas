@@ -1,4 +1,4 @@
-import { ACESFilmicToneMapping, Color, Group, NoToneMapping, Scene, Texture, Vector3, Vector4, WebGLRenderer, type Mesh } from 'three';
+import { ACESFilmicToneMapping, Color, Group, NoToneMapping, Scene, Texture, Vector2, Vector3, Vector4, WebGLRenderer, type Mesh } from 'three';
 import { applyAir, cloneAir, createAir, mixAir, resolveMood, shared, type AirState, type AirUniforms } from './air';
 import { CameraRig, type View } from './camera';
 import { ChartInk, type ChartText, type Sheet } from './chart';
@@ -52,6 +52,8 @@ export function course(x0: number, z0: number, x1: number, z1: number): { bearin
 }
 
 const TMP = new Vector3();
+/** seconds the opening takes */
+const INTRO = 5.6;
 const TMP2 = new Vector3();
 const TMP3 = new Vector3();
 
@@ -310,6 +312,8 @@ export class Atlas {
   autoQuality = true;
   private intro = 1;
   private introOrder = new Map<string, number>();
+  /** where the drawing of the chart begins: its compass rose */
+  private readonly origin = new Vector2();
   paused = false;
   private lastView: View | null = null;
 
@@ -464,6 +468,9 @@ export class Atlas {
   print(sheet: Sheet, texts: ChartText[], rose: { x: number; z: number; r: number }, fonts: { letters: string; numbers: string }): void {
     this.ink = new ChartInk(sheet, texts, rose, { aniso: Math.min(8, this.renderer.capabilities.getMaxAnisotropy()), ...fonts });
     this.scene.add(this.ink.mesh);
+    this.origin.set(rose.x, rose.z);
+    (this.sea.mesh.material.uniforms.uFrom!.value as Vector2).copy(this.origin);
+    (this.ink.mesh.material.uniforms.uFrom!.value as Vector2).copy(this.origin);
     (this.sea.mesh.material.uniforms.uSheet!.value as Vector4).set(sheet.x, sheet.z, sheet.x + sheet.w, sheet.z + sheet.h);
     this.charted();
     if (!this.active) this.rig.limits.max = this.farthest();
@@ -822,7 +829,8 @@ export class Atlas {
   /** Draws the chart, then lifts the worlds out of it one after the other. */
   playIntro(): void {
     this.intro = 0;
-    const list = [...this.worlds.values()].sort((a, b) => Math.hypot(a.entry.spot.x, a.entry.spot.z) - Math.hypot(b.entry.spot.x, b.entry.spot.z));
+    const away = (w: { entry: WorldEntry }) => Math.hypot(w.entry.spot.x - this.origin.x, w.entry.spot.z - this.origin.y);
+    const list = [...this.worlds.values()].sort((a, b) => away(a) - away(b));
     list.forEach((w, i) => {
       this.introOrder.set(w.id, i / Math.max(1, list.length));
       w.rise = 0;
@@ -905,7 +913,7 @@ export class Atlas {
     applyAir(this.seaAir, this.airNow);
     this.seaAir.uShadowOn.value = this.shadowOn ? m : 0;
 
-    if (this.intro < 1) this.intro = Math.min(1, this.intro + dt / 4.2);
+    if (this.intro < 1) this.intro = Math.min(1, this.intro + dt / INTRO);
 
     for (const w of this.worlds.values()) {
       const on = w === this.host;
@@ -927,7 +935,7 @@ export class Atlas {
       if (on) goal = 1;
       if (this.intro < 1) {
         const o = this.introOrder.get(w.id) ?? 0;
-        const q = (this.intro * 4.2 - 1.1 - o * 1.7) / 1.25;
+        const q = (this.intro * INTRO - 1.5 - o * 2.7) / 1.25;
         const k = Math.min(1, Math.max(0, q));
         w.rise = k <= 0 ? 0 : 1 - (1 - k) ** 3 * Math.cos(k * 5.2);
         w.knownNow = Math.min(goal, Math.max(0, (q - 0.35) * 1.4));
@@ -960,7 +968,8 @@ export class Atlas {
     else l.w = this.hoverK;
     su.uWorldMix!.value = this.mix;
     su.uReach!.value = Math.pow(this.mix, 1.7) * 3400;
-    su.uDraw!.value = this.intro < 1 ? this.intro * 4.2 * 620 : 1e5;
+    const s = this.intro * INTRO;
+    su.uDraw!.value = this.intro < 1 ? 130 * s + 95 * s * s : 1e5;
     this.ink?.update(this.rig.view.dist, 1 - Math.min(1, m * 2.2), su.uDraw!.value as number);
     (su.uFoam!.value as Color).copy(this.airNow.foam);
     (su.uDomeTop!.value as Color).copy(this.airNow.domeTop);

@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, RedFormat, ShaderMaterial, UnsignedByteType, type IUniform } from 'three';
+import { BufferAttribute, BufferGeometry, Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, RedFormat, ShaderMaterial, UnsignedByteType, Vector2, type IUniform } from 'three';
 
 /** The printed sheet the worlds lie on. */
 export interface Sheet {
@@ -50,12 +50,13 @@ const FRAG = /* glsl */ `
 uniform sampler2D uGlyphs;
 uniform float uFade;
 uniform float uDraw;
+uniform vec2 uFrom;
 varying vec2 vUv;
 varying vec4 vC;
 varying vec2 vP;
 void main() {
   float a = texture2D(uGlyphs, vUv, -0.6).r;
-  float r = length(vP);
+  float r = distance(vP, uFrom);
   a *= vC.a * uFade * smoothstep(uDraw - 40.0, uDraw - 170.0, r);
   if (a < 0.004) discard;
   gl_FragColor = vec4(vC.rgb, a);
@@ -193,7 +194,7 @@ export class ChartInk {
       fragmentShader: FRAG,
       transparent: true,
       depthWrite: false,
-      uniforms: { uGlyphs: { value: tex }, uFade: { value: 1 }, uDist: { value: 600 }, uDraw: { value: 1e5 } },
+      uniforms: { uGlyphs: { value: tex }, uFade: { value: 1 }, uDist: { value: 600 }, uDraw: { value: 1e5 }, uFrom: { value: new Vector2() } },
     });
     this.mesh = new Mesh(g, mat);
     this.mesh.name = 'chart-ink';

@@ -1,4 +1,4 @@
-import { ClampToEdgeWrapping, Color, DataTexture, DataUtils, HalfFloatType, LinearFilter, Mesh, PlaneGeometry, RedFormat, RGFormat, ShaderMaterial, Vector4 } from 'three';
+import { ClampToEdgeWrapping, Color, DataTexture, DataUtils, HalfFloatType, LinearFilter, Mesh, PlaneGeometry, RedFormat, RGFormat, ShaderMaterial, Vector2, Vector4 } from 'three';
 import type { AirUniforms } from './air';
 import { AIR_UNIFORMS, LIGHT, SHADOW_PARS } from './glsl';
 import type { Grid } from './terrain';
@@ -30,6 +30,7 @@ uniform float uWorldMix;
 uniform float uReach;
 uniform float uKind;
 uniform float uDraw;
+uniform vec2 uFrom;
 uniform vec4 uLight0;      // hover: x, z, radius, strength
 varying vec3 vW;
 
@@ -69,8 +70,9 @@ vec3 chart(vec2 p, float dist) {
   bold *= sheet;
   vec3 c = mix(uAbyss * mix(0.55, 1.0, sheet), uShoal, exp(-dd * 0.075) * 0.9);
   c += uShoal * 0.35 * fine * exp(-dd * 0.03);
-  float reveal = smoothstep(uDraw - 60.0, uDraw - 200.0, length(p));
-  float edge = smoothstep(uDraw, uDraw - 18.0, length(p)) * smoothstep(uDraw - 90.0, uDraw - 20.0, length(p));
+  float out0 = distance(p, uFrom);
+  float reveal = smoothstep(uDraw - 60.0, uDraw - 200.0, out0);
+  float edge = smoothstep(uDraw, uDraw - 18.0, out0) * smoothstep(uDraw - 90.0, uDraw - 20.0, out0);
   c += uLine * (l + bold) * 0.62 * reveal + uLine * edge * (l + 0.2) * 1.2;
   vec2 g = (p - uSheet.xy) / 100.0;
   vec2 gw = fwidth(g);
@@ -216,6 +218,7 @@ export class Sea {
         uReach: { value: 0 },
         uKind: { value: 1 },
         uDraw: { value: 4000 },
+        uFrom: { value: new Vector2() },
         uLight0: { value: new Vector4(0, 0, 90, 0) },
       },
     });

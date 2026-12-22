@@ -130,8 +130,7 @@ class AtlasState {
     engine.print(SHEET, INK, ROSE, { letters: '600 $ "Sofia Sans Condensed"', numbers: '600 $ Grenze' });
     addEventListener('hashchange', () => this.route());
     addEventListener('popstate', () => this.route());
-    const whole = engine.farthest();
-    engine.rig.jump({ x: 20, y: 0, z: -6, dist: whole, yaw: 0, pitch: 68 });
+    engine.rig.jump(this.landing());
     // ?still: nothing moves by itself, tools/ui.mjs poses the scene and takes the picture
     if (q.has('still')) {
       Object.assign(window, { atlasState: this, ready: true });
@@ -139,13 +138,21 @@ class AtlasState {
     }
     if (location.hash.length > 1) this.route(true);
     else if (!this.calm) {
+      // the chart opens at its compass rose, then the whole atlas rises out of the sea
+      engine.rig.jump({ x: ROSE.x, y: 0, z: ROSE.z + 4, dist: 205, yaw: -34, pitch: 46 });
       engine.playIntro();
-      setTimeout(() => {
-        if (this.view === 'map' && !engine.rig.flight && engine.rig.goal.dist > whole * 0.9) engine.rig.fly({ x: -70 - Math.max(0, 1.6 - innerWidth / innerHeight) * 140, z: -92, dist: Math.min(whole, 1300), pitch: 66 }, { dur: 4 });
-      }, 5200);
+      engine.rig.fly(this.landing(), { dur: 6.4 });
     }
     engine.start();
     void this.connect();
+  }
+
+  /** The whole sheet with its title; upright phones see its western half. */
+  landing(): { x: number; y: number; z: number; dist: number; yaw: number; pitch: number } {
+    const whole = this.engine.farthest();
+    const wide = innerWidth / innerHeight;
+    const view = wide > 1.2 ? { x: 10, z: 8, dist: whole * 0.88 } : { x: -70 - Math.max(0, 1.6 - wide) * 140, z: -92, dist: Math.min(whole, 1300) };
+    return { ...view, y: 0, yaw: 0, pitch: 64 };
   }
 
   // --------------------------------------------------------------- where we are
