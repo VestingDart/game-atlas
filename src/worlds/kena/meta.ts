@@ -69,7 +69,7 @@ export default {
     },
   ],
   surround: 'clouds',
-  view: { dist: 122, yaw: 6, pitch: 24, x: 0, z: 0, y: 6 },
+  view: { dist: 96, yaw: 6, pitch: 20, x: 0, z: 0, y: 6 },
   terrain: { strata: ['#3a4440', '#57604f', '#6e6450', '#2e3638'], rim: '#2c3a22', bottom: 7 },
   sound: ['birds', 'stream', 'bells'],
 } satisfies WorldMeta;

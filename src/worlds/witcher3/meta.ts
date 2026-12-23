@@ -71,7 +71,7 @@ export default {
     },
   ],
   surround: 'sea',
-  view: { dist: 112, yaw: -5, pitch: 30, x: 1, z: 2, y: 1 },
+  view: { dist: 94, yaw: -14, pitch: 20, x: 1, z: 2, y: 1 },
   terrain: { strata: ['#4d4438', '#655945', '#7d6e55', '#3a342c'], rim: '#4c4224' },
   blocks: ['main', 'skellige', 'toussaint', 'kaermorhen', 'whiteorchard'],
   sound: ['wind', 'birds', 'insects'],

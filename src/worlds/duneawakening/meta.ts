@@ -70,7 +70,7 @@ export default {
     },
   ],
   surround: 'sand',
-  view: { dist: 90, yaw: -10, pitch: 18, x: 3, z: 3, y: 5 },
+  view: { dist: 96, yaw: -6, pitch: 18, x: -4, z: 2, y: 5 },
   terrain: { strata: ['#5a2f22', '#7d4329', '#9c5c34', '#48261e'], rim: '#8a5a34' },
   reach: 60,
   sound: ['desert', 'wind'],
