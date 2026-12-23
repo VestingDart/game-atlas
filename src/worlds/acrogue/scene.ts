@@ -154,7 +154,7 @@ function aurora(ctx: WorldCtx): void {
       fragmentShader: /* glsl */ `uniform float uTime, uP, uOn, uK, uInk; uniform vec3 uC; varying vec2 vUv; void main() {
   float x = vUv.x * 40.0 + uP * 3.0;
   float rays = 0.45 + 0.3 * sin(x * 1.7 + sin(x * 0.37 + uTime * 0.4) * 3.0) + 0.25 * sin(x * 4.3 - uTime * 0.7);
-  float v = smoothstep(0.0, 0.14, vUv.y) * pow(1.0 - vUv.y, 1.6);
+  float v = smoothstep(0.0, 0.14, vUv.y) * pow(max(1.0 - vUv.y, 0.0), 1.6);
   float ends = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x);
   vec3 c = mix(uC, vec3(0.55, 0.25, 0.9), smoothstep(0.35, 0.95, vUv.y));
   gl_FragColor = vec4(c * v * ends * max(rays, 0.0) * uK * 1.6 * uOn * (1.0 - uInk), 1.0);

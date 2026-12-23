@@ -325,7 +325,7 @@ void main() { vUv = uv; vec3 p = position; p.z += sin(p.x * 0.09 + uTime * 0.16)
 void main() {
   float ray = texture2D(uNoise, vec2(vUv.x * 5.0 + uTime * 0.006, 0.3)).r;
   float fine = texture2D(uNoise, vec2(vUv.x * 19.0 - uTime * 0.011, 0.7)).r;
-  float fall = smoothstep(0.0, 0.08, vUv.y) * pow(1.0 - vUv.y, 1.6);
+  float fall = smoothstep(0.0, 0.08, vUv.y) * pow(max(1.0 - vUv.y, 0.0), 1.6);
   float ends = smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
   float a = fall * ends * smoothstep(0.3, 0.75, ray) * (0.45 + fine);
   vec3 c = mix(vec3(0.15, 1.0, 0.55), vec3(0.55, 0.3, 0.9), smoothstep(0.1, 0.75, vUv.y));

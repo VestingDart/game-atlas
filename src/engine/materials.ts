@@ -74,7 +74,7 @@ void main() {
     vec2 w1 = texture2D(uNoise, vW.xz * 0.16 + uTime * vec2(0.012, 0.007)).gb - 0.5;
     vec2 w2 = texture2D(uNoise, vW.xz * 0.43 - uTime * vec2(0.009, 0.016)).gb - 0.5;
     vec3 wn = normalize(vec3((w1.x + w2.x) * 0.3, 1.0, (w1.y + w2.y) * 0.3));
-    float fr = 0.05 + 0.95 * pow(1.0 - max(dot(wn, v), 0.0), 4.0);
+    float fr = 0.05 + 0.95 * pow(clamp(1.0 - dot(wn, v), 0.0, 1.0), 4.0);
     vec3 r = reflect(-v, wn);
     float spec = pow(max(dot(r, uSunDir), 0.0), 180.0) * 5.0 + pow(max(dot(r, uSunDir), 0.0), 24.0) * 0.25;
     vec3 body = mix(uLakeDeep, uLake, 0.42 + w1.x * 0.8) * (uSkyColor * 0.9 + uSunColor * 0.35 * max(uSunDir.y, 0.1) * sh);
@@ -282,7 +282,7 @@ void main() {
   vec3 col = lightUp(alb, n, 1.0, sh, uThin);
   if (uGloss > 0.0) {
     vec3 h = normalize(v + uSunDir);
-    float fr = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+    float fr = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 4.0);
     col += uSunColor * pow(max(dot(n, h), 0.0), 60.0) * uGloss * sh + mix(uSkyColor, uHaze, 0.5) * fr * uGloss * 0.6;
   }
   float fl = 1.0 - uFlicker * (0.35 + 0.35 * sin(uTime * 9.0 + vId * 40.0 + vW.x) * sin(uTime * 5.3 + vW.z * 1.7));
@@ -290,7 +290,7 @@ void main() {
   vec3 aired = throughAir(col, vW);
   col = mix(aired, col, uNoHaze);
   if (uInk > 0.001) {
-    float rim = pow(1.0 - abs(dot(n, v)), 1.6);
+    float rim = pow(max(1.0 - abs(dot(n, v)), 0.0), 1.6);
     col = mix(col, uInkBase * (0.7 + 0.8 * max(n.y, 0.0)) + uInkLine * rim * 0.55, uInk);
   }
   gl_FragColor = vec4(col, uOpacity);
