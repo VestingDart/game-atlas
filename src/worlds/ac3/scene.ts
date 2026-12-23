@@ -76,22 +76,23 @@ function falls(c: WorldCtx): void {
     for (let z = -25; z < -14; z += 0.15) if (c.h(x, z) < 9.4) return z;
     return -20;
   };
-  const flow = (x: number, w: number, speed: number) => {
-    const z = lip(x);
-    c.fall([
-      [x, c.h(x, z - 1.4) + 0.12, z - 1.4],
-      [x, c.h(x, z - 0.15) + 0.28, z],
-      [x, 7.4, z + 1.2],
-      [x, 4, z + 1.8],
-      [x, 0.95, z + 2.15],
-    ], { w, speed, color: '#e2f2fc', alpha: 1, glow: 0.35 });
-    return z;
+  /** The river has cut a notch into the rim: where its bed breaks away. */
+  const notch = (x: number) => {
+    for (let z = -23.6; z < -18; z += 0.1) if (c.h(x, z) - c.h(x, z + 0.6) > 0.45) return z;
+    return -22;
   };
-  const z = flow(1.5, 4.4, 1.4);
+  const flow = (x: number, w: number, speed: number) => {
+    const z = notch(x);
+    const y = c.h(x, z) + 0.2;
+    const path: [number, number, number][] = [[x, c.h(x, z - 1.2) + 0.14, z - 1.2]];
+    for (let i = 0; i <= 6; i++) path.push([x, y - (y - 0.95) * (i / 6) ** 2, z + i * 0.55]);
+    c.fall(path, { w, speed, color: '#e2f2fc', alpha: 1, glow: 0.35 });
+  };
+  // from afar one white veil, close up many strands that fall at their own pace
+  const z = notch(1.5) + 1;
   if (c.near) {
-    flow(-1.8, 0.7, 1);
-    flow(4.8, 0.9, 1.15);
-  }
+    for (const [x, w, speed] of [[-0.35, 0.8, 1.1], [0.25, 1.15, 1.45], [0.85, 0.9, 1.25], [1.4, 1.35, 1.6], [2.05, 1.0, 1.35], [2.6, 1.2, 1.5], [3.2, 0.75, 1.15], [-1.8, 0.6, 1], [4.8, 0.9, 1.15]] as const) flow(x, w, speed);
+  } else flow(1.5, 4.4, 1.4);
   c.plume({ x: 1.5, z: z + 2.4, y: 1.1, color: '#e8f2f8', n: 30, height: 3.2, spread: 2.2, size: [0.9, 2.6], drift: [0, 0.6], life: 3.4, alpha: 0.5 });
   const k = c.kit();
   const r = mulberry(8);

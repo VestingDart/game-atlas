@@ -1,5 +1,5 @@
 import { polyDist } from './geom';
-import type { Kit } from '../../engine/kit';
+import type { Kit, P3 } from '../../engine/kit';
 import { sailship } from '../../engine/models';
 import { mulberry } from '../../engine/noise';
 import type { SceneBuilder, WorldCtx } from '../../engine/world';
@@ -339,44 +339,95 @@ function cisterns(ctx: WorldCtx): void {
   ctx.mesh(k, {}, { glow: 2.2, flicker: 0.35 });
 }
 
-/** A piece of Cappadocia: tuff with fairy chimneys, cut open to show the city underneath. */
+/** A piece of Cappadocia: a fluted hill of tuff riddled with torchlit caves, fairy chimneys on top and around its foot. */
 function cappadocia(ctx: WorldCtx): void {
   const [cx, cz] = KAPPA;
   const k = ctx.kit('#c9a98a');
   const r = mulberry(17);
-  const plan: [number, number][] = [[-6.6, -3.2], [-2.5, -5.4], [3.6, -4.8], [6.8, -1.4], [6.0, 2.8], [-5.8, 2.8], [-7.2, 0.4]];
-  k.slab(plan.map(([x, z]) => [x * 1.04, z * 1.04] as [number, number]), 0.9, { c: '#8d6f68', y: -0.7 });
-  k.slab(plan, 3.0, { c: '#c4a184', y: 0.2 });
-  k.slab(plan.map(([x, z]) => [x * 0.97, z * 0.97] as [number, number]), 0.22, { c: '#a39067', y: 3.2 });
-  // the cut face: chambers on three levels joined by shafts
-  const face = 2.84;
-  for (const [y, c] of [[1.15, '#a98a74'], [2.2, '#b89779']] as const) k.box(11.6, 0.1, 0.06, { c, x: 0.1, y, z: face, ao: 0 });
-  const rooms: [number, number, number, number][] = [[-4.4, 2.35, 1.5, 0.6], [-1.6, 2.35, 0.9, 0.55], [1.2, 2.4, 1.9, 0.62], [4.2, 2.35, 1.1, 0.55], [-3.2, 1.3, 1.0, 0.6], [-0.4, 1.3, 1.6, 0.66], [2.9, 1.3, 1.3, 0.55], [-4.6, 0.35, 0.9, 0.55], [-1.9, 0.3, 1.8, 0.6], [1.5, 0.35, 0.9, 0.55], [4.0, 0.3, 1.5, 0.62]];
-  for (const [x, y, w, h] of rooms) {
-    k.box(w + 0.16, h + 0.16, 0.04, { c: '#4a2f30', x, y: y - 0.08, z: face + 0.01, ao: 0 });
-    k.box(w, h, 0.04, { c: '#d9702f', glow: 0.55, x, y, z: face + 0.04, ao: 0 });
-    for (let i = 0; i < Math.round(w * 1.6); i++) k.box(0.09, 0.3, 0.04, { c: DARK, x: x - w / 2 + 0.25 + i * 0.55, y, z: face + 0.07, ao: 0 });
+  // the wall from the foot to the rim: how wide, how high (below the shelf in units, above it as a share of the rim)
+  const PROFILE = [[1.34, -0.7], [1.26, 0.06], [1.08, 0.14], [1.03, 0.26], [1.0, 0.45], [0.98, 0.64], [0.95, 0.84], [0.9, 0.95], [0.8, 1]] as const;
+  const BANDS = ['#8d6f68', '#a98d72', '#a37c6c', '#cfae8e', '#b58b72', '#d9bc9c', '#c29a7e', '#e0c6a6'];
+  const rim = (a: number): number => 3.7 + Math.sin(a * 2 + 1) * 0.4 + Math.sin(a * 7) * 0.22;
+  const wall = (a: number, i: number, push = 0): P3 => {
+    const [w, h] = PROFILE[i]!;
+    // rain has cut grooves: round ribs, sharp valleys, strongest half way up
+    const rib = Math.abs(Math.sin(a * 13 + Math.sin(a * 4) * 1.7)) ** 0.7 * 0.12 * Math.sin((i / 8) * Math.PI);
+    const s = w * (1 + Math.sin(a * 3 + 0.6) * 0.07 + Math.sin(a * 5 - 1.1) * 0.045) + rib + push;
+    return [Math.cos(a) * 7 * s, i < 2 ? h : h * rim(a), Math.sin(a) * 4.6 * s];
+  };
+  const n = ctx.near ? 150 : 24;
+  const turn = (i: number): number => (i / n) * Math.PI * 2;
+  for (let b = 0; b < BANDS.length; b++) {
+    const pts: P3[] = [];
+    for (let i = 0; i < n; i++) {
+      const [p, q, u, v] = [wall(turn(i), b), wall(turn(i + 1), b), wall(turn(i), b + 1), wall(turn(i + 1), b + 1)];
+      pts.push(p, u, q, q, u, v);
+    }
+    k.tris(pts, { c: BANDS[b]!, ao: 0.1 });
   }
-  for (const [x, y] of [[-2.6, 0.9], [0.7, 1.9], [3.4, 0.9], [-3.6, 1.9]] as const) k.box(0.22, 0.6, 0.05, { c: '#7a3f2a', glow: 0.3, x, y, z: face + 0.03, ao: 0 });
-  // arched ceilings over the chambers, and weathered tuff around the foot
-  for (const [x, y, w, h] of ctx.near ? rooms : []) {
-    const top: [number, number][] = [];
-    for (let i = 0; i <= 8; i++) top.push([-Math.cos((i / 8) * Math.PI) * (w / 2), Math.sin((i / 8) * Math.PI) * 0.3]);
-    k.extrude(top, 0.04, { c: '#d9702f', glow: 0.55, x, y: y + h - 0.01, z: face + 0.04, ao: 0 });
+  const top: P3[] = [];
+  for (let i = 0; i < n; i++) {
+    const [p, q] = [wall(turn(i), 8), wall(turn(i + 1), 8)];
+    const inner = ([x, y, z]: P3): P3 => [x * 0.6, y + 0.22, z * 0.6];
+    top.push(p, inner(p), q, q, inner(p), inner(q), inner(p), [0, 4.1, 0], inner(q));
   }
-  for (const [x, z, q] of [[-6.9, 2.3, 1.4], [6.3, 2.5, 1.3], [-7.0, -0.6, 1.6], [6.9, -0.4, 1.5], [-5.6, -3.4, 1.7], [5.6, -3.4, 1.4], [0.4, -5.0, 1.8], [-3.2, 3.0, 0.6], [2.6, 3.0, 0.75], [5.0, 2.9, 0.5]] as const)
-    if (ctx.near) k.rock(q, { c: q > 1 ? '#bc9a80' : '#a9877a', x, y: q > 1 ? 0.3 : -0.35, z, seed: Math.round(q * 31 + x), squash: q > 1.2 ? 1.5 : 0.8 });
-  // fairy chimneys
-  const spots: [number, number, number][] = [[-5.2, -1.6, 3.2], [-3.7, -3.3, 2.3], [-2.6, -0.8, 4.3], [-0.6, -3.4, 3.4], [0.6, -1.2, 2.2], [2.2, -3.2, 4.0], [3.8, -1.6, 2.8], [5.2, 0.3, 2.0], [-4.6, 1.1, 1.8], [-0.9, 0.9, 1.5], [2.4, 0.6, 3.1], [4.0, 1.7, 1.4], [1.0, -4.2, 1.6]];
-  for (const [x, z, h] of spots) {
-    const w = 0.34 + h * 0.13;
-    k.lathe([[w * 1.25, 0], [w * 0.85, h * 0.3], [w * 0.62, h * 0.72], [w * 0.4, h]], { c: r() > 0.5 ? '#d3b597' : '#c2a085', x, y: 3.35, z, n: ctx.near ? 9 : 5, smooth: true });
-    k.lathe([[w * 0.66, 0], [w * 0.5, h * 0.12], [0.001, h * 0.34]], { c: '#77585a', x, y: 3.35 + h * 0.97, z, n: ctx.near ? 8 : 5, smooth: false });
-    if (ctx.near) {
-      k.box(0.18, 0.3, 0.06, { c: WIN, glow: 0.9, x, y: 3.5, z: z + w * 1.13, ao: 0 });
-      if (h > 2.5) k.box(0.13, 0.15, 0.06, { c: DARK, x: x + 0.05, y: 3.35 + h * 0.45, z: z + w * 0.76, ao: 0 });
+  k.tris(top, { c: '#b3a06c', ao: 0 });
+
+  // caves on three levels, each facing out of the wall
+  const arch = (w: number, h: number): [number, number][] => {
+    const out: [number, number][] = [[-w / 2, 0], [w / 2, 0]];
+    for (let i = 0; i <= 8; i++) out.push([Math.cos((i / 8) * Math.PI) * (w / 2), h - 0.32 + Math.sin((i / 8) * Math.PI) * 0.32]);
+    return out;
+  };
+  const caves: [number, number, number, number][] = [
+    [2.62, 3, 0.8, 0.6], [2.28, 3, 1.5, 0.78], [1.82, 3, 1.0, 0.66], [1.4, 3, 1.7, 0.84], [0.94, 3, 1.0, 0.64], [0.55, 3, 0.8, 0.6],
+    [2.45, 5, 0.9, 0.6], [2.02, 5, 1.4, 0.72], [1.6, 5, 0.8, 0.6], [1.18, 5, 1.3, 0.72], [0.74, 5, 0.9, 0.6],
+    [2.2, 6, 0.6, 0.5], [1.78, 6, 0.7, 0.52], [1.34, 6, 0.6, 0.5], [0.98, 6, 0.6, 0.48],
+  ];
+  for (const [a, level, w, h] of caves) {
+    const [x, y, z] = wall(a, level);
+    k.at({ x, y, z, ry: (Math.atan2(Math.cos(a) / 7, Math.sin(a) / 4.6) * 180) / Math.PI }, (k) => {
+      k.extrude(arch(w + 0.22, h + 0.14), 0.5, { c: '#8a6558', z: -0.13, y: -0.05 });
+      k.extrude(arch(w, h), 0.5, { c: '#ffb062', tip: '#7a2a14', glow: 0.62, z: -0.1, ao: 0 });
+      if (!ctx.near) return;
+      const posts = Math.round(w * 1.7);
+      for (let i = 1; i < posts; i++) k.box(0.1, h - 0.1, 0.1, { c: '#6b473e', x: -w / 2 + (i * w) / posts, z: 0.17, ao: 0 });
+      if (w > 1.2) k.box(w + 0.5, 0.08, 0.42, { c: '#7d5b4c', y: -0.1, z: 0.26 });
+    });
+  }
+  if (ctx.near) {
+    // stairs from level to level, dovecotes and little windows
+    const step = (a: number, i: number): P3 => wall(a, i, 0.05);
+    for (const [a, b, i, j] of [[2.5, 2.3, 2, 3], [2.1, 1.98, 3, 5], [1.62, 1.72, 3, 5], [1.08, 1.2, 3, 5], [1.9, 1.8, 5, 6], [1.24, 1.32, 5, 6], [0.7, 0.86, 2, 3], [1.36, 1.5, 6, 8]] as const)
+      k.beam(step(a, i), step(b, j), 0.15, { c: '#6b4d44' });
+    for (let i = 0; i < 90; i++) {
+      const a = 0.35 + r() * 2.5;
+      const [x, y, z] = wall(a, 3 + Math.floor(r() * 4), -0.02);
+      const big = r() > 0.8;
+      k.box(big ? 0.15 : 0.08, big ? 0.2 : 0.09, 0.2, { c: big ? WIN : '#573a36', ...(big && { glow: 0.8 }), x, y: y + 0.1 + r() * 0.2, z, ry: 90 - (a * 180) / Math.PI, ao: 0 });
     }
   }
+
+  // fairy chimneys: soft cones under a cap of hard dark rock
+  const chimney = (x: number, y: number, z: number, h: number): void => {
+    const w = 0.3 + h * 0.13;
+    const lean = (r() - 0.5) * 9;
+    k.at({ x, y, z, rz: lean, rx: (r() - 0.5) * 7 }, (k) => {
+      k.lathe([[w * 1.55, -0.2], [w * 1.12, h * 0.16], [w * 0.88, h * 0.42], [w * 0.72, h * 0.7], [w * 0.4, h * 0.93]], { c: r() > 0.5 ? '#dcc2a2' : '#c9a88a', tip: '#e6d2b4', n: ctx.near ? 11 : 5, smooth: true });
+      k.lathe([[w * 0.46, 0], [w * 0.74, h * 0.04], [w * 0.56, h * 0.14], [0.001, h * 0.27]], { c: '#6a4c50', y: h * 0.9, rz: lean * 1.4, n: ctx.near ? 9 : 5, smooth: true });
+      if (ctx.near) {
+        k.extrude(arch(0.24, 0.4), 0.2, { c: WIN, glow: 0.9, y: 0.12, z: w * 1.16, ao: 0 });
+        if (h > 2.4) k.box(0.13, 0.17, 0.2, { c: DARK, x: 0.05, y: h * 0.46, z: w * 0.76, ao: 0 });
+      }
+    });
+  };
+  for (const [x, z, h] of [[-3.9, -0.9, 2.9], [-3.0, -2.3, 2.0], [-2.1, 0.2, 4.0], [-0.7, -2.2, 3.3], [0.3, 0.9, 1.7], [0.9, -1.0, 4.6], [2.3, -2.1, 2.7], [2.8, 0.5, 3.2], [4.1, -0.7, 1.9], [-1.0, 1.7, 1.3], [1.7, 1.8, 1.5]] as const)
+    chimney(x, 3.86, z, h);
+  for (const [x, z, h] of [[-8.1, 1.6, 2.9], [-7.0, 3.3, 1.9], [-4.6, 5.0, 1.3], [7.9, 1.9, 3.3], [6.6, 3.7, 2.2], [8.8, 0.0, 1.8], [4.4, 5.2, 1.2], [-8.7, -0.8, 1.6]] as const)
+    chimney(x, 0.1, z, h);
+  if (ctx.near)
+    for (const [x, y, z, h] of [[-5.9, 0.1, 4.2, 1.1], [-3.3, 0.1, 5.4, 0.8], [0.4, 0.1, 5.7, 1.0], [2.6, 0.1, 5.5, 0.8], [5.6, 0.1, 4.6, 1.2], [-4.4, 3.85, 0.9, 0.8], [3.9, 3.85, 1.2, 0.9], [-0.2, 3.95, 0.2, 0.8]] as const)
+      k.lathe([[0.03, 0], [0.2, h * 0.25], [0.24, h * 0.55], [0.001, h * 1.25]], { c: '#66713a', tip: '#8a8a48', x, y, z, n: 7, smooth: true });
   ctx.mesh(k, { x: cx, z: cz }, { glow: 2.2, flicker: 0.2 });
 }
 
@@ -463,7 +514,7 @@ function harbour(ctx: WorldCtx): void {
     const m = ctx.mesh(big ? sailship({ s: 5.6, hull: '#452c29', sail, stripe: '#a24a3c' }) : lateen(sail, { masts: 2 }), { s: big ? 1 : s });
     ctx.travel(m, path.map(([x, z]) => [x, -0.05, z] as [number, number, number]), { speed, offset, bob: 0.05 });
   };
-  const bos: [number, number][] = [[31, -42], [33, -24], [34, -6], [35, 12], [33, 26], [23, 36], [12, 42], [20, 30], [31, 8], [30, -12], [27, -30]];
+  const bos: [number, number][] = [[31, -42], [33, -24], [34, -6], [35, 12], [36.5, 25], [36.5, 36], [27, 42], [13, 41], [12.8, 32], [20, 24.4], [28, 21], [32.4, 12], [30, -12], [27, -30]];
   run(2.1, COPPER_SAILS[1]!, bos, 1.0, 0);
   run(1.7, COPPER_SAILS[0]!, bos, 1.0, 0.27);
   run(1.5, COPPER_SAILS[2]!, bos, 1.0, 0.71);

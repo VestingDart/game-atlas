@@ -181,21 +181,27 @@ export function inkMaple(): Kit {
   return k;
 }
 
+/** A clump of bamboo: bare jointed stalks that bow under loose plumes of leaves. */
 export function inkBamboo(): Kit {
-  const k = new Kit('#7c8470');
-  for (const [x, z, h, lean, s] of [[0, 0, 1.15, 0.08, 0], [0.11, 0.07, 0.92, 0.14, 2], [-0.09, 0.08, 1.02, -0.1, 4]] as const) {
-    k.tube([[x, 0, z], [x + lean * 0.3, h * 0.55, z], [x + lean, h, z]], 0.014, { n: 3 });
-    for (let i = 0; i < 6; i++) {
-      const y = h * (0.55 + i * 0.09);
-      const a = i * 2.3 + s;
-      const bx = x + lean * (y / h) * (y / h);
-      const tip: P3 = [bx + Math.sin(a) * 0.19, y - 0.04, z + Math.cos(a) * 0.19];
-      const mx = bx + Math.sin(a) * 0.09;
-      const mz = z + Math.cos(a) * 0.09;
-      const px = Math.cos(a) * 0.035;
-      const pz = -Math.sin(a) * 0.035;
-      const c = i % 2 ? '#4d594a' : '#657060';
-      k.tris([[bx, y, z], [mx + px, y + 0.045, mz + pz], tip, [bx, y, z], tip, [mx - px, y + 0.02, mz - pz]], { c, ao: 0 });
+  const k = new Kit('#8a9078');
+  for (const [x, z, h, lean, s] of [[0, 0, 1.75, 0.16, 0], [0.15, 0.09, 1.35, 0.3, 2], [-0.13, 0.1, 1.55, -0.26, 4], [0.03, -0.15, 1.2, -0.14, 1]] as const) {
+    const at = (t: number): P3 => [x + lean * t * t, h * t - Math.abs(lean) * 0.25 * t * t, z + lean * 0.4 * t * t * (s > 1 ? 1 : -1)];
+    k.tube([at(0), at(0.35), at(0.7), at(1)], (t) => 0.026 * (1 - t * 0.6), { n: 4 });
+    for (const t of [0.18, 0.36, 0.54]) k.cyl(0.031, 0.031, 0.018, { c: '#4b5244', x: at(t)[0], y: at(t)[1], z: at(t)[2], n: 4 });
+    for (let i = 0; i < 9; i++) {
+      const t = 0.46 + i * 0.067;
+      const [bx, by, bz] = at(t);
+      const a = i * 2.4 + s;
+      const long = 0.54 * (1.15 - Math.abs(t - 0.68) * 1.2);
+      const [dx, dz] = [Math.sin(a), Math.cos(a)];
+      const c = ['#3f4a3d', '#5a6655', '#74806a'][i % 3]!;
+      // each plume: a leaf that rises, breaks and hangs, twice as wide in the middle
+      const mid: P3 = [bx + dx * long * 0.55, by + 0.06, bz + dz * long * 0.55];
+      const tip: P3 = [bx + dx * long, by - 0.16, bz + dz * long];
+      const w = long * 0.3;
+      const l: P3 = [mid[0] + dz * w, mid[1] - 0.045, mid[2] - dx * w];
+      const r: P3 = [mid[0] - dz * w, mid[1] - 0.045, mid[2] + dx * w];
+      k.tris([[bx, by, bz], l, mid, [bx, by, bz], mid, r, l, tip, mid, mid, tip, r], { c, ao: 0 });
     }
   }
   return k;

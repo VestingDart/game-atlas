@@ -1,6 +1,6 @@
 <!-- Your time in this world, and the one orange button. Without data: how long the world takes. -->
 <script lang="ts">
-  import { seit, stunden, zahl } from '../steam/format';
+  import { seit, zahl } from '../steam/format';
   import Lineal from './Lineal.svelte';
   import { atlas } from './state.svelte';
 

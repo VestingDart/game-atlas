@@ -91,6 +91,8 @@ export interface PlantOptions {
   minH?: number;
   maxH?: number;
   seed?: number;
+  /** how far the wind bends it, default 1; tall plants bend more anyway */
+  sway?: number;
   /** also show on the overview map (few, large ones only) */
   far?: boolean;
 }
@@ -244,7 +246,7 @@ export class WorldCtx {
     if (!items.length) return null;
     const feel = typeof kind === 'string' ? (FLORA_FEEL[kind] ?? {}) : {};
     const geo = typeof kind === 'string' ? floraGeometry(kind) : kind.build();
-    const m = new InstancedMesh(geo, solidMaterial(this.air, { sway: feel.sway ?? 1, thin: feel.thin ?? 0.55, glow: feel.glow ?? 1, leaf: feel.leaf ?? 0 }), items.length);
+    const m = new InstancedMesh(geo, solidMaterial(this.air, { sway: o.sway ?? feel.sway ?? 1, thin: feel.thin ?? 0.55, glow: feel.glow ?? 1, leaf: feel.leaf ?? 0 }), items.length);
     items.forEach((it, i) => {
       V.set(...it.p);
       Q.setFromAxisAngle(UP, it.a);

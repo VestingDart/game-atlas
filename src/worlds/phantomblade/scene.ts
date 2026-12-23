@@ -505,7 +505,7 @@ const build: SceneBuilder = (ctx) => {
     ctx.plant(inkPine(), { mask: 'kiefer', n: 1700, size: [0.4, 1.15], seed: 2 });
     ctx.plant(inkMaple(), { mask: 'ahorn', n: 850, size: [0.55, 1.6], seed: 3, tint: ['#ffffff', '#c9a8a0', '#8a5a58'] });
     ctx.plant(inkPine(), { mask: 'ahorn', n: 260, size: [0.8, 1.7], seed: 9 });
-    ctx.plant(inkBamboo(), { mask: 'bambus', n: 2100, size: [0.75, 1.6], seed: 4, tint: ['#ffffff', '#d8ddc8', '#b8c4b0'] });
+    ctx.plant(inkBamboo(), { mask: 'bambus', n: 640, size: [0.85, 1.55], seed: 4, sway: 0.4, tint: ['#ffffff', '#d8ddc8', '#a8b4a0'] });
     // one old red maple in the manor, one beside the tower
     const old: Kit = inkMaple();
     ctx.instances(old, [{ x: -39, z: 13.2, s: 1.6 }, { x: 3.4, z: -2.6, s: 2.3 }, { x: -13, z: 17.4, s: 1.7 }], { ...mat }, false);

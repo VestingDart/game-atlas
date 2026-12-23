@@ -27,7 +27,7 @@ export default {
     { name: 'Albany', kind: 'stadt', x: -19, z: -1, text: 'Kolonialstädtchen am oberen Hudson, wo der Herbst schon nach Schnee riecht.', view: { dist: 13, yaw: 14, pitch: 30 } },
     { name: 'Sleepy Hollow', kind: 'dorf', x: -18, z: 18, text: 'Ein paar Höfe, viel Wald, und abends zieht Nebel vom Fluss herauf.', view: { dist: 13, yaw: -20, pitch: 30 } },
     { name: 'Anticosti', kind: 'berg', x: 4, z: -17, text: 'Große raue Insel im Sankt-Lorenz-Golf. Gute Jagd, schlechtes Wetter.', view: { dist: 20, yaw: -12, pitch: 22 } },
-    { name: 'Davenport-Anwesen', orig: 'Davenport Homestead', kind: 'dorf', x: 27, z: 21, text: 'Hier haben sie dich ausgebildet. Du weißt, wie das ausging.', view: { dist: 17, yaw: 20, pitch: 28 } },
+    { name: 'Davenport-Anwesen', orig: 'Davenport Homestead', kind: 'dorf', x: 27, z: 21, text: 'Hier haben sie dich ausgebildet. Du weißt, wie das ausging.', view: { dist: 15, yaw: -34, pitch: 24 } },
   ],
   facts: [
     'Man spielt einen Assassinen, der zu den Templern überläuft und seine früheren Brüder jagt.',

@@ -22,7 +22,7 @@ export interface Part {
 }
 
 type P2 = readonly [number, number];
-type P3 = readonly [number, number, number];
+export type P3 = readonly [number, number, number];
 
 const D = Math.PI / 180;
 

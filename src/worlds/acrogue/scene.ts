@@ -385,7 +385,7 @@ const build: SceneBuilder = (ctx) => {
     k.roof(0.8, 0.35, 0.45, { c: '#4a4c54', y: 1.15, z: 0.62 });
     for (const s of [-1, 1]) k.cyl(0.045, 0.045, 0.95, { c: '#e4dcc8', x: s * 0.3, y: 0.2, z: 0.76, n: 8 });
     k.windows(1.65, 0.9, 5, 2, { y: 0.28, z: 0.49, c: WIN, size: 0.14 });
-    ctx.mesh(k, { x, z, ry: -20, s: 1.45, ground: true, y: -0.06 }, { glow: 2.2 });
+    ctx.mesh(k, { x, z, ry: 14, s: 1.45, ground: true, y: -0.06 }, { glow: 2.2 });
     houses(ctx, { x: 28, z: 22.5, r: 3, n: 9, size: 0.55, seed: 14, walls: ['#8a6a4a', '#c4b698'], roofs: ['#4e3a2a', '#4c5058'], keep: (px, pz) => Math.hypot(px - x, pz - z) > 1.9, smoke: 3 });
     const [jx, jz] = walk(ctx, 26, 21, -70);
     jetty(ctx, jx + 0.3, jz, -72, 2.4);

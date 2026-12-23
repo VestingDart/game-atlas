@@ -220,11 +220,7 @@
     .einheit { font-size: calc(var(--zw) * .2); }
     .woerter { font-size: calc(var(--zw) * .096); }
     .kolophon { position: static; text-align: left; margin-top: 22px; font-size: 16px; }
-    @media (max-height: 500px) {
-    .kolophon { bottom: 24px; font-size: 15px; }
-    header { padding-bottom: 18px; }
-  }
-  .noch { font-size: 17cqw; }
+    .noch { font-size: 17cqw; }
     section { border-top-width: 6px; padding-bottom: 44px; }
     .zeile { display: block; }
     .legende { font-size: 18px; }
