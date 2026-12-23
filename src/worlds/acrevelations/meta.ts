@@ -29,7 +29,7 @@ export default {
     { name: 'Valens-Aquädukt', orig: 'Aqueduct of Valens', kind: 'ruine', x: -20.5, z: 7.5, y: 1.5, text: 'Römische Bögen quer durch die Stadt, ein Laufsteg weit über den Dächern.', view: { dist: 21, yaw: -32, pitch: 19 } },
     { name: 'Theodosianische Mauer', orig: 'Theodosian Walls', kind: 'feste', x: -38, z: 14, text: 'Drei Verteidigungslinien hintereinander, seit tausend Jahren der Rand der Stadt.', view: { dist: 22, yaw: 62, pitch: 27 } },
     { name: 'Bosporus', kind: 'natur', x: 34, z: 9, text: 'Die Meerenge zwischen Europa und Asien, den ganzen Tag voller Segel.', view: { dist: 26, yaw: 42, pitch: 17 } },
-    { name: 'Kappadokien', orig: 'Cappadocia', kind: 'hoehle', x: 25, z: 32, y: 2, text: 'Feenkamine oben, darunter die Höhlenstadt Derinkuyu mit Fackeln und Templern.', view: { dist: 23, yaw: 4, pitch: 19 } },
+    { name: 'Kappadokien', orig: 'Cappadocia', kind: 'hoehle', x: 25, z: 32, y: 3, text: 'Feenkamine oben, darunter die Höhlenstadt Derinkuyu mit Fackeln und Templern.', view: { dist: 28, yaw: 8, pitch: 17 } },
   ],
   facts: [
     'Das Spiel wurde parallel in sechs Ubisoft-Studios entwickelt.',
