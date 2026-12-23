@@ -200,7 +200,9 @@ export function harvester(ctx: WorldCtx, x: number, z: number, ry: number): void
 export function bunker(k: Kit, w: number, h: number, d: number, o: { x?: number; y?: number; z?: number; ry?: number; c?: string } = {}): void {
   k.at(o, (q) => {
     q.box(w, h, d, { c: o.c ?? STONE, top: 0.74 });
-    q.box(w * 0.78, h * 0.12, d * 0.78, { y: h, c: STONE_DARK });
+    q.box(w * 1.08, Math.min(0.16, h * 0.14), d * 1.08, { c: '#94694a' });
+    q.box(w * 0.78, h * 0.1, d * 0.78, { y: h, c: STONE_DARK }).box(w * 0.66, h * 0.06, d * 0.66, { y: h * 1.08, c: '#a37a54' });
+    if (w > 1) q.box(w * 0.2, h * 0.16, d * 0.24, { x: -w * 0.16, y: h * 1.1, c: '#7a6250' }).cyl(0.05, 0.06, h * 0.32, { x: w * 0.2, y: h * 1.1, z: -d * 0.12, n: 6, c: METAL });
     q.windows(w * 0.55, h * 0.35, Math.max(2, Math.round(w * 2)), 1, { y: h * 0.38, z: (d / 2) * 0.88, c: LAMP, size: 0.14 });
     q.windows(d * 0.5, h * 0.35, 2, 1, { y: h * 0.38, x: (w / 2) * 0.88, ry: 90, c: LAMP, size: 0.14 });
   });
