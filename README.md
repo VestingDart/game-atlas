@@ -8,7 +8,8 @@ du nie gestartet hast, sind nur eine orange Strichzeichnung und werden farbig, s
 
 ## Starten
 
-Du brauchst [Node.js](https://nodejs.org) 22.18 oder neuer. Dann im Ordner des Atlas doppelklicken:
+Du brauchst [Node.js](https://nodejs.org) 22.18 oder neuer. Lade dir den Atlas herunter (auf GitHub unter „Code“, „Download ZIP“), entpacke
+die ganze Datei und doppelklicke dann im Ordner:
 
 | System | Datei |
 | --- | --- |
@@ -18,6 +19,9 @@ Du brauchst [Node.js](https://nodejs.org) 22.18 oder neuer. Dann im Ordner des A
 
 Beim ersten Mal lädt der Atlas seine Bausteine und baut die Oberfläche, das dauert etwas. Danach öffnet er sich im Browser unter
 `http://127.0.0.1:4747`. Beenden mit `Strg + C` im Fenster des Programms.
+
+Windows und macOS warnen beim ersten Mal vor Dateien aus dem Internet. Unter Windows geht es mit „Weitere Informationen“ und „Trotzdem
+ausführen“ weiter, unter macOS mit einem Rechtsklick auf die Datei und „Öffnen“.
 
 Von Hand geht es so:
 

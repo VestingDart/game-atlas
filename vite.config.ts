@@ -22,7 +22,13 @@ const count: Plugin = {
 
 export default defineConfig({
   base: './',
-  plugins: [svelte(), freshLists, count, packs()],
+  plugins: [
+    // package-lock.json pins Svelte: what a later version will drop is no news for someone starting the atlas
+    svelte({ configFile: false, onwarn: (warning, say) => void (warning.code.endsWith('_deprecated') || say?.(warning)) }),
+    freshLists,
+    count,
+    packs(),
+  ],
   // tools/shot.mjs starts its own server: a file saved elsewhere must not reload a page that is being photographed
   server: { port: 5173, hmr: process.env.ATLAS_SHOT ? false : undefined, proxy: { '/api': 'http://127.0.0.1:4747' } },
   build: {
