@@ -62,8 +62,8 @@ function novigrad(ctx: WorldCtx) {
     t.cone(0.85, 2.1, { y: 8.2, c: '#ff8a1e', glow: 2.4, n: 7 }).cone(0.45, 1.5, { x: 0.45, y: 8.2, c: '#ffc44a', glow: 2.6, n: 6, rz: -12 }).cone(0.4, 1.2, { x: -0.45, y: 8.2, c: '#ffb02e', glow: 2.6, n: 6, rz: 14 });
     t.ring(8, 1.3, (q) => q.spire(0.12, 0.6, 4, { y: 8.2, c: '#c29a42' }));
   });
-  ctx.mesh(t, { x: cx + 1.6, y, z: cz - 1.4, s: 1.3 }, { glow: 3.4, gloss: 0.1 });
-  ctx.glow({ x: cx + 1.6, y: y + 10.8, z: cz - 1.4, color: '#ff9a2e', size: 9, power: 0.85, pulse: 0.12 });
+  ctx.mesh(t, { x: cx + 1.6, y, z: cz - 1.4, s: 1.45 }, { glow: 3.4, gloss: 0.1 });
+  ctx.glow({ x: cx + 1.6, y: y + 12, z: cz - 1.4, color: '#ff9a2e', size: 9.5, power: 0.85, pulse: 0.12 });
   // market hall and a few tall merchant houses
   const m = ctx.kit('#c3ab84');
   m.box(2.4, 0.9, 1.1).roof(2.6, 0.9, 1.4, { c: '#7a3b2a', y: 0.9 }).windows(2.1, 0.5, 6, 1, { y: 0.2, z: 0.56, c: LIGHT });
@@ -71,7 +71,7 @@ function novigrad(ctx: WorldCtx) {
   ctx.mesh(m, { x: cx - 4.2, y, z: cz + 1.5, ry: 14 }, { glow: 3 });
   ctx.town({ x: cx, z: cz, r: 6.6, n: 190, style: 'medieval', size: 0.66, lights: LIGHT, area: (x, z) => (Math.hypot(x - cx - 1.6, z - cz + 1.4) > 4 && Math.hypot(x - cx + 4.2, z - cz - 1.5) > 1.8 && Math.hypot((x - cx) / 1.05, z - cz + 0.5) < 6.4 ? 1 : 0) });
   ctx.town({ x: 1, z: -33, r: 2.6, n: 18, style: 'medieval', size: 0.55, lights: LIGHT });
-  ctx.plume({ x: cx + 1.6, y: y + 13, z: cz - 1.4, color: '#ff9a3a', hot: '#ffe09a', n: 14, height: 3.5, spread: 0.5, size: [1.2, 0.3], life: 1.6, alpha: 0.8, add: true, glow: 2, drift: [0.8, 0] });
+  ctx.plume({ x: cx + 1.6, y: y + 14.5, z: cz - 1.4, color: '#ff9a3a', hot: '#ffe09a', n: 14, height: 3.5, spread: 0.5, size: [1.2, 0.3], life: 1.6, alpha: 0.8, add: true, glow: 2, drift: [0.8, 0] });
   if (ctx.near) {
     for (const [x, z] of [[-13, -26], [-7, -33], [-5, -28]] as const) ctx.plume({ x, z, ground: true, y: 1.2, color: '#8d8780', n: 10, height: 3.5, size: [0.3, 1.1], alpha: 0.35, drift: [1.2, 0.2] });
     ctx.mesh(sailship({ s: 3.2, sail: '#d8ccae', stripe: '#8e3426' }), { x: -20.5, z: -23.2, y: 0.08, ry: 100 });
