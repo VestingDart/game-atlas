@@ -102,7 +102,7 @@ vec3 water(vec3 wp, vec3 v, float dist) {
   vec2 g = (t1.gb - 0.5) * 0.3 + (t2.gb - 0.5) * 0.3 + (t3.gb - 0.5) * 0.26 * calm;
   g *= mix(0.55, 1.0, smoothstep(0.0, 2.5, depth));
   vec3 n = normalize(vec3(g.x, 1.0, g.y));
-  float fr = 0.025 + 0.975 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+  float fr = 0.025 + 0.975 * pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 5.0);
   vec3 r = reflect(-v, n);
   r.y = abs(r.y);
   vec3 sky = mix(uDomeBottom, uDomeTop, smoothstep(0.0, 0.7, r.y));

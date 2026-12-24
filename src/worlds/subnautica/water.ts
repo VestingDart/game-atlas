@@ -65,7 +65,7 @@ void main() {
   vec2 s = a * 0.55 + b * 0.4;
   vec3 n = normalize(vec3(s.x, 1.0, s.y));
   vec3 v = normalize(cameraPosition - vW);
-  float fr = pow(1.0 - abs(dot(n, v)), 3.0);
+  float fr = pow(max(1.0 - abs(dot(n, v)), 0.0), 3.0);
   vec3 r = reflect(-v, n);
   float sp = pow(max(dot(r, uSunDir), 0.0), 140.0) * 3.0 + pow(max(dot(r, uSunDir), 0.0), 18.0) * 0.16;
   float c1 = texture2D(uNoise, p * 0.021 + uTime * 0.004).r;
@@ -221,7 +221,7 @@ uniform float uS; varying vec2 vUv; varying vec3 vW;
 void main() {
   float e = smoothstep(0.0, 0.4, vUv.x) * smoothstep(1.0, 0.6, vUv.x);
   float f = 0.6 + 0.4 * sin(uTime * 0.6 + uS + vUv.x * 9.0);
-  float a = e * pow(vUv.y, 1.7) * f * smoothstep(1.0, 0.92, vUv.y);
+  float a = e * pow(max(vUv.y, 0.0), 1.7) * f * smoothstep(1.0, 0.92, vUv.y);
   gl_FragColor = vec4(uSunColor * vec3(0.5, 0.95, 0.92) * a * 0.05 * (1.0 - uInk), 1.0);
 }`,
       }));

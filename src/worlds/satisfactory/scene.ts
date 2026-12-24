@@ -227,6 +227,48 @@ const build: SceneBuilder = (ctx) => {
     }
   }
 
+  // ---- Red Jungle: red giants, a double arch and a scout's lookout
+  {
+    const g = giantTree({ h: 8, r: 4.2, bark: '#5c4038', leaf: '#8e3222', leafTip: '#e8743a', leaves: 0.55, limbs: 7, seed: 31 });
+    for (const [x, z, s, ry] of [[-44, 1.5, 0.95, 0], [-38.5, 0.5, 0.7, 120], [-44.5, 9.5, 0.72, 220]] as const) {
+      ctx.mesh(g.wood, { x, z, s, ry, ground: true, y: -0.2 });
+      ctx.mesh(g.crown, { x, z, s, ry, ground: true, y: -0.2 }, { leaf: 1, thin: 0.8 });
+    }
+    const k = ctx.kit('#6a5a5c');
+    const [ax, az] = [-41, 5.5];
+    k.at({ x: ax, z: az, y: ctx.h(ax, az) - 0.4, ry: -20 }, (q) => {
+      q.tube([[-3, 0, 0], [-2.8, 2, 0.1], [-1.6, 3.6, 0], [0.3, 4.1, -0.1], [2, 3.2, 0], [2.7, 1.5, 0.1], [2.9, 0, 0]], (t) => 0.62 - 0.2 * Math.sin(t * Math.PI), { n: 7 });
+      q.tube([[-0.2, 4, -0.1], [0.6, 3, 1.2], [0.8, 1.4, 2.2], [0.8, 0, 2.6]], (t) => 0.36 + 0.14 * t, { n: 7, c: '#5c4c50' });
+      for (let i = 0; i < 7; i++) q.tube([[-2 + i * 0.6, 3.3 + (i % 3) * 0.25, 0.3], [-2 + i * 0.6, 2.5 - (i % 2) * 0.6, 0.45]], 0.05, { c: '#b8482c', n: 4 });
+    });
+    ctx.mesh(k, {});
+    const t = ctx.kit(PETROL);
+    for (const a of [-1, 1]) for (const b of [-1, 1]) t.beam([a * 0.7, 0, b * 0.7], [a * 0.4, 3.4, b * 0.4], 0.13, { c: PETROL });
+    for (let i = 1; i < 4; i++) t.box(1.35 - i * 0.16, 0.07, 1.35 - i * 0.16, { y: i * 0.85, c: STEEL });
+    t.box(1.5, 0.14, 1.5, { y: 3.4, c: CONCRETE }).box(0.9, 0.7, 0.9, { y: 3.54, c: COPPER, top: 0.86 }).windows(0.6, 0.22, 2, 1, { y: 3.82, z: 0.44, c: LAMP }).cyl(0.03, 0.04, 1.2, { y: 4.2, x: 0.2, n: 5, c: STEEL }).ball(0.1, { y: 5.4, x: 0.2, c: CYAN, glow: 2.4, n: 6 });
+    ctx.mesh(t, { x: -38, z: 6.5, ry: 30, ground: true, y: -0.1 }, { glow: 2.4 });
+  }
+
+  // ---- Nordwald: somebody built without foundations. Everything leans, and it works anyway
+  {
+    const [x, z] = [-8, -22.5];
+    const k = ctx.kit(STEEL);
+    const at = (dx: number, dz: number) => ctx.h(x + dx, z + dz) - 0.1;
+    k.at({ x: x - 2, z: z + 0.6, y: at(-2, 0.6), ry: 24, rz: 7 }, (q) => hall(q, 3.2, 2.2, 1.3));
+    k.at({ x: x + 2.2, z: z - 0.8, y: at(2.2, -0.8), ry: -38, rz: -8 }, (q) => tank(q, 0.75, 2.1));
+    k.at({ x: x + 3.7, z: z + 0.6, y: at(3.7, 0.6), ry: 12, rx: 9 }, (q) => tank(q, 0.6, 1.5, COPPER));
+    for (const [dx, dz, ry, tilt] of [[0.4, 2.2, 15, 8], [-3.6, 3, -30, -7], [3.2, 3.1, 60, 6]] as const)
+      k.at({ x: x + dx, z: z + dz, y: at(dx, dz), ry, rz: tilt }, (q) => {
+        q.box(1.1, 0.2, 1.1, { c: CONCRETE2 });
+        for (let i = 0; i < 4; i++) q.at({ ry: i * 90 + 45 }, (r) => r.beam([0, 0.2, 0.68], [0, 1.8, 0.2], 0.12, { c: PETROL }));
+        q.box(0.62, 0.4, 0.62, { y: 1.75, c: COPPER }).ball(0.09, { y: 2.22, c: LAMP, glow: 2.4, n: 6 }).cyl(0.12, 0.12, 1.5, { y: 0.2, n: 6, c: '#c9c4ba' });
+      });
+    ctx.mesh(k, {}, { glow: 2.4 });
+    const lift = (dx: number, dz: number, h: number): [number, number, number] => [x + dx, at(dx, dz) + h, z + dz];
+    conveyors(ctx, [[lift(-3.6, 3, 0.7), lift(-1.6, 2.6, 1.3), lift(0.4, 2.2, 0.6), lift(1.8, 2.6, 1.4), lift(3.2, 3.1, 0.7)], [lift(0.4, 2.2, 0.7), lift(-0.2, 1.2, 1.2), lift(-1.2, 0.8, 0.8)]], 0.4);
+    if (ctx.near) ctx.plume({ x: x - 2, z: z + 0.2, y: at(-2, 0.6) + 1.9, color: '#a8a29a', n: 12, height: 3.2, size: [0.25, 1.2], alpha: 0.4, drift: [1.4, -0.3], life: 8 });
+  }
+
   // ---- arches of dark stone in the meadows
   {
     const k = ctx.kit('#55525a');
@@ -262,9 +304,9 @@ const build: SceneBuilder = (ctx) => {
   }
 
   // ---- nature
-  ctx.plant('spruce', { mask: 'north', n: 2600, size: [0.7, 1.5], tint: ['#c8ffd8', '#ffffff', '#e8ffb0'] });
+  ctx.plant('spruce', { mask: 'north', area: (x, z) => (Math.hypot((x + 8) * 0.8, z + 21.5) < 4.2 ? 0 : 1), n: 2600, size: [0.7, 1.5], tint: ['#c8ffd8', '#ffffff', '#e8ffb0'] });
   ctx.plant('coral', { mask: 'pit', n: 420, size: [0.35, 0.9], tint: ['#59a6e0', '#8a7ad0', '#4f8ac0'] });
-  ctx.plant('broad', { mask: 'red', n: 900, size: [0.6, 1.5], tint: ['#ff7a50', '#ff5a40', '#e0903a'] });
+  ctx.plant('broad', { mask: 'red', area: (x, z) => (Math.hypot(x + 40, z - 5.5) < 3.4 ? 0 : 1), n: 900, size: [0.6, 1.5], tint: ['#ff7a50', '#ff5a40', '#e0903a'] });
   ctx.plant('jungle', { mask: 'swamp', n: 420, size: [0.8, 1.8], tint: ['#d8e0a0', '#a8c088'] });
   ctx.plant('reed', { mask: 'swamp', n: 1200, size: [0.35, 0.8] });
   ctx.plant('dead', { mask: 'swamp', n: 90, size: [0.8, 1.7] });

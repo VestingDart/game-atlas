@@ -50,7 +50,7 @@ Fraunces, Playfair. Zeichnungen (Kompass, Symbole, Signaturen) selbst als SVG ze
    Tiefenangabe, beim Darüberfahren ein knapper Steckbrief. Einstieg in die anderen Bereiche. Suche („Wohin?“) springt zu Spielen und Orten.
 2. **Spielblatt.** Eine Welt ist offen und füllt das Bild. Titelzug groß, der kurze Heimweh-Text, „Weiterspielen“ (startet Steam), deine Zeit und wann
    zuletzt, drei Vorschläge für heute Abend, Orte als Legende (Klick = Kameraflug, dann steht der Ortstext da), zwei Stimmungen zum
-   Umschalten (z. B. „Kalter Morgen“, „Polarlicht“), Rundflug, Fakten, Errungenschaften, Nachbarwelten. Das Bild muss die Hauptrolle
+   Umschalten (z. B. „Klarer Nachmittag“, „Polarlicht“), Rundflug, Fakten, Errungenschaften, Nachbarwelten. Das Bild muss die Hauptrolle
    behalten: Beim Ankommen sieht man vor allem Welt und Titel, der Rest ist da, drängt sich aber nicht vor.
 3. **Register.** Das echte Atlas-Register: alle Spiele und alle rund 400 Orte alphabetisch, in Spalten gesetzt wie im Schulatlas, mit Suchgitter-Verweis,
    Stunden bei Spielen. Darüberfahren zeigt die Stelle, Klick fliegt hin. Umsortieren nach Stunden, zuletzt gespielt, Jahr, Weltgröße.

@@ -20,7 +20,7 @@ export default {
     'Nach Corvo Bianco reiten und nachsehen, ob der Wein was geworden ist',
   ],
   places: [
-    { name: 'Novigrad', kind: 'stadt', x: -9, z: -30, y: 1, text: 'Die größte Stadt im Spiel. Hafen, enge Gassen, Hexenjäger und Freunde von Rittersporn, die alle gerade ein Problem haben.', view: { dist: 42, yaw: 6, pitch: 22 } },
+    { name: 'Novigrad', kind: 'stadt', x: -9, z: -30, y: 5, text: 'Die größte Stadt im Spiel. Hafen, enge Gassen, Hexenjäger und Freunde von Rittersporn, die alle gerade ein Problem haben.', view: { dist: 48, yaw: 6, pitch: 22 } },
     { name: 'Oxenfurt', kind: 'stadt', x: 7, z: -15, text: 'Universitätsstadt auf einer Insel im Pontar, rote Dächer und zwei Brücken. Von hier startet Hearts of Stone.', view: { dist: 16, yaw: -20, pitch: 26 } },
     { name: 'Krähenfels', orig: "Crow's Perch", kind: 'feste', x: 12, z: 4, text: 'Die Holzfestung des Blutigen Barons. Seine Familiengeschichte vergisst du nicht.', view: { dist: 15, yaw: 24, pitch: 28 } },
     { name: 'Buckelsumpf', orig: 'Crookback Bog', kind: 'natur', x: 4.5, z: 23, text: 'Das Moor der drei Muhmen. Pfefferkuchenspur, Waisenkinder und sehr ungute Abmachungen.', view: { dist: 24, yaw: -18, pitch: 19 } },
@@ -71,7 +71,7 @@ export default {
     },
   ],
   surround: 'sea',
-  view: { dist: 112, yaw: -5, pitch: 30, x: 1, z: 2, y: 1 },
+  view: { dist: 80, yaw: -12, pitch: 20, x: -4, z: -7, y: 3 },
   terrain: { strata: ['#4d4438', '#655945', '#7d6e55', '#3a342c'], rim: '#4c4224' },
   blocks: ['main', 'skellige', 'toussaint', 'kaermorhen', 'whiteorchard'],
   sound: ['wind', 'birds', 'insects'],

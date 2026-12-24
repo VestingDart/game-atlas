@@ -73,7 +73,7 @@ const build: SceneBuilder = (ctx) => {
   {
     const [x, z] = STONEHENGE;
     const y = ctx.h(x, z) - 0.08;
-    ctx.mesh(stones(), { x, y, z, s: 1.08 });
+    ctx.mesh(stones(), { x, y, z, s: 1.55 });
     if (ctx.near) {
       ctx.glow({ x, y: y + 1.2, z, color: '#9fe8d0', size: 7, power: 0.16, pulse: 0.3 });
       ctx.weather({ kind: 'fireflies', amount: 0.25, x, z, reach: 6, height: 3, y: y });
@@ -307,7 +307,7 @@ void main() {
   if (ctx.near) {
     // banks of mist in the valleys and over the fens
     const mist: [number, number, number][] = [[-3, 12, 4], [14, 11, 5], [20, 2, 6], [13, -15, 5], [-13, 8, 4], [24, 22, 5], [-4, 39, 4], [9, -28, 4]];
-    for (const [x, z, s] of mist) ctx.plume({ x, z, y: 0.35, ground: true, color: '#dfe6e2', n: 9, size: [s * 0.55, s * 0.9], height: 0.4, spread: s * 0.6, life: 24, alpha: 0.16, drift: [1.6, 0.6] });
+    for (const [x, z, s] of mist) ctx.plume({ x, z, y: 0.35, ground: true, color: '#dfe6e2', n: 9, size: [s * 0.55, s * 0.9], height: 0.4, spread: s * 0.6, life: 24, alpha: 0.07, drift: [1.6, 0.6] });
     ctx.clouds({ y: 20, n: 6, reach: 72, hole: 0.72, alpha: 0.34 });
     ctx.weather({ kind: 'leaves', amount: 0.14, x: 0, z: 8, reach: 18, height: 6 });
     for (const [x, z] of [[-9, 13.4], [17, 10], [-11, -9], [12, -10.5], [-12, 35], [25, 0]] as const) ctx.fire({ x, z, size: 0.35 });
@@ -325,7 +325,7 @@ void main() { vUv = uv; vec3 p = position; p.z += sin(p.x * 0.09 + uTime * 0.16)
 void main() {
   float ray = texture2D(uNoise, vec2(vUv.x * 5.0 + uTime * 0.006, 0.3)).r;
   float fine = texture2D(uNoise, vec2(vUv.x * 19.0 - uTime * 0.011, 0.7)).r;
-  float fall = smoothstep(0.0, 0.08, vUv.y) * pow(1.0 - vUv.y, 1.6);
+  float fall = smoothstep(0.0, 0.08, vUv.y) * pow(max(1.0 - vUv.y, 0.0), 1.6);
   float ends = smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
   float a = fall * ends * smoothstep(0.3, 0.75, ray) * (0.45 + fine);
   vec3 c = mix(vec3(0.15, 1.0, 0.55), vec3(0.55, 0.3, 0.9), smoothstep(0.1, 0.75, vUv.y));

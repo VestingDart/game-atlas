@@ -1,5 +1,6 @@
 import { bridge, castle, dragon, longship, rockArch, statue } from '../../engine/models';
 import type { SceneBuilder } from '../../engine/world';
+import { dawnstar, falkreath, hrothgar, riften, riverwood, winterhold } from './towns';
 
 const STONE = '#7d7a73';
 const DARK = '#55565a';
@@ -96,7 +97,7 @@ const build: SceneBuilder = (ctx) => {
     const b = ctx.kit('#6f757c');
     for (let i = 0; i < 6; i++) b.box(0.3, 0.1, 0.34, { z: i * 0.36, y: i * 0.13 });
     ctx.mesh(b, { x: 26.3, z: -34.0, y: ctx.h(26.3, -34) + 0.4, ry: 180 });
-    ctx.town({ x: 25.6, z: -31.8, r: 1.6, n: 9, style: 'norse', size: 0.55, tint: ['#d5dde2'], lights: LIGHT });
+    winterhold(ctx, 25.8, -31.6);
   }
 
   // ---- Markarth: houses in the rock, brass domes, waterfalls
@@ -119,39 +120,20 @@ const build: SceneBuilder = (ctx) => {
     const x = 8.4;
     const z = 8.4;
     const k = ctx.kit('#5e6066');
-    k.box(1.6, 0.5, 1.0).box(1.1, 0.8, 0.7, { z: -0.05 }).box(0.5, 1.15, 0.5, { z: -0.1 });
-    for (const s of [1, -1]) k.box(0.34, 0.95, 0.4, { x: s * 0.72, z: 0.25 }).spire(0.24, 0.3, 4, { x: s * 0.72, z: 0.25, y: 0.95, ry: 45 });
-    k.windows(0.9, 0.3, 3, 1, { y: 0.15, z: 0.51, c: LIGHT });
-    ctx.mesh(k, { x, z, ry: -70, ground: true, y: -0.1 }, { glow: 3 });
+    hrothgar(k);
+    ctx.mesh(k, { x, z, ry: -62, s: 0.85, ground: true, y: -0.3 }, { glow: 3 });
     if (ctx.near) {
       ctx.clouds({ y: 8.8, n: 7, reach: 17, size: 0.42, alpha: 0.42, hole: 0.3 });
       ctx.weather({ kind: 'snow', amount: 0.5, x: 12, z: 9, reach: 14, height: 12, y: 6 });
     }
   }
 
-  // ---- Rifton on the lake, small villages
-  {
-    const k = ctx.kit(WOOD);
-    k.wall([[-2.2, -1.9], [2.1, -2.0], [2.6, 1.2], [-2.4, 1.3]], 0.55, 0.16, { closed: true, c: '#7d6b52' });
-    k.box(3.6, 0.1, 1.7, { z: 2.0, y: 0.12, c: '#6b5138' });
-    for (let i = 0; i < 9; i++) k.cyl(0.05, 0.05, 0.6, { x: -1.7 + i * 0.42, z: 2.8, y: -0.3, n: 5 });
-    k.box(1.2, 0.75, 0.8, { x: 0.8, z: -1.0, c: '#7d6b52' }).roof(1.4, 0.6, 1.05, { x: 0.8, z: -1.0, y: 0.75, c: '#5f4a2b' });
-    ctx.mesh(k, { x: 37, z: 25.4, ground: true, y: -0.05 });
-    ctx.town({ x: 37, z: 25.2, r: 2.1, n: 26, style: 'norse', size: 0.52, lights: LIGHT });
-  }
-  ctx.town({ x: -16, z: 21, r: 2.5, n: 11, style: 'norse', size: 0.5, lights: LIGHT });
-  ctx.town({ x: 1.5, z: 11.6, r: 1.3, n: 8, style: 'norse', size: 0.5, lights: LIGHT });
-  ctx.town({ x: 4, z: -31.3, r: 2.5, n: 11, style: 'norse', size: 0.5, tint: ['#dbe3e8'], lights: LIGHT });
+  // ---- the smaller holds
+  riften(ctx, 37, 25.4);
+  falkreath(ctx, -16, 21);
+  riverwood(ctx, 0.6, 14);
+  dawnstar(ctx, 4, -31.3);
   ctx.town({ x: -15, z: -24.5, r: 1.5, n: 8, style: 'norse', size: 0.5, tint: ['#b8c0b4'], lights: LIGHT });
-  // the graveyard of Falkenring
-  if (ctx.near) {
-    const k = ctx.kit('#83857f');
-    for (let i = 0; i < 30; i++) {
-      const [x, z] = [(i % 6) * 0.42 - 1.05 + ctx.rnd() * 0.12, Math.floor(i / 6) * 0.36 + ctx.rnd() * 0.1];
-      k.at({ x, z, ry: (ctx.rnd() - 0.5) * 24, rz: (ctx.rnd() - 0.5) * 12 }, () => k.box(0.13, 0.2 + ctx.rnd() * 0.1, 0.05, { y: -0.04 }));
-    }
-    ctx.mesh(k, { x: -17.2, z: 22.7, ry: -20, ground: true });
-  }
   // Helgen still burns
   ctx.mesh(castle({ r: 1.0, h: 0.45, towers: 5, c: '#5f5a54', roof: '#2d2a29', keep: 0.7, lights: null }), { x: 3, z: 20, ground: true });
   ctx.fire({ x: 3.3, z: 20.5, size: 0.5 });
@@ -164,11 +146,11 @@ const build: SceneBuilder = (ctx) => {
   // standing stones and a dragon wall on the plain
   const stones = ctx.kit('#77756f');
   stones.ring(3, 0.55, (q) => q.box(0.2, 1.0, 0.12, { top: 0.7 }));
-  for (const [x, z] of [[-2.5, 15], [-26, -6], [17, -12]] as const) ctx.mesh(stones, { x, z, ground: true });
+  for (const [x, z] of [[-4.6, 19], [-26, -6], [17, -12]] as const) ctx.mesh(stones, { x, z, ground: true });
   ctx.mesh(statue({ h: 2.6, c: '#6f6d68', sword: true }), { x: -23, z: -4.5, ry: 60, ground: true });
 
   // no tree grows through a roof
-  const VILLAGES = [[-16, 21, 3.1], [1.5, 11.6, 2], [4, -31.3, 3.1], [-15, -24.5, 2.1], [3, 20, 2.2], [37, 25.2, 2.6], [25.6, -31.8, 2.1]] as const;
+  const VILLAGES = [[-16, 21, 4], [-19.4, 20.8, 2.2], [0.6, 14, 3.4], [4, -31.3, 3.5], [-15, -24.5, 2.1], [3, 20, 2.2], [37, 25.2, 4.2], [25.8, -31.6, 3]] as const;
   const open = (x: number, z: number): number => (VILLAGES.some(([a, b, r]) => Math.hypot(x - a, z - b) < r) ? 0 : 1);
   ctx.plant('pine', { area: open, mask: 'pine', n: 7200, size: [0.45, 1.05], tint: ['#ffffff', '#cfd9b8', '#aebf9d'], maxH: 7 });
   ctx.plant('snowpine', { area: open, mask: 'snowpine', n: 3000, size: [0.45, 1.0] });
@@ -180,7 +162,7 @@ const build: SceneBuilder = (ctx) => {
   ctx.birds({ x: -4, y: 9, z: 4, n: 12, color: '#3a3a3c' });
 
   // Alduin on his rounds
-  const d = dragon(ctx.air, { s: 6.2, c: '#1f1d1e', wing: '#322b2b', glow: '#ff4a1a' });
+  const d = dragon(ctx.air, { s: 11, c: '#1f1d1e', wing: '#322b2b', glow: '#ff4a1a' });
   ctx.put(d.object, true);
   ctx.tick(d.tick);
   ctx.travel(d.object, [[-14, 13, 14], [4, 15.5, 22], [22, 17, 12], [17, 18.5, -6], [2, 14, -11], [-16, 11.5, -5]], { speed: 3.4, bank: 0.5 });

@@ -30,7 +30,7 @@ export default {
     { name: 'Sen’s Fortress', kind: 'feste', ...at('sen', 0, 1), y: 2.5, text: 'Pendelklingen über schmalen Stegen und eine Kugel, die immer dann kommt, wenn du hochschaust.', view: { dist: 25, yaw: -30, pitch: 16 } },
     { name: 'Anor Londo', kind: 'feste', ...at('anor', 0, 1), y: 4, text: 'Die Götterstadt im ewigen Abendlicht. In der großen Halle warten Ornstein und Smough.', view: { dist: 45, yaw: 6, pitch: 12 } },
     { name: 'The Duke’s Archives', kind: 'tempel', ...at('anor', 8.5, -4), y: 5, text: 'Seaths Bibliothek mit Treppen, die sich drehen, und Kristallen, wo keine sein sollten.', view: { dist: 25, yaw: -55, pitch: 16 } },
-    { name: 'Blighttown', kind: 'dorf', x: -18, z: 7, y: 5, text: 'Wackelige Gerüste über einem Giftsumpf. Die Bildrate bricht ein, du fällst trotzdem selbst runter.', view: { dist: 27, yaw: 40, pitch: 14 } },
+    { name: 'Blighttown', kind: 'dorf', x: -18, z: 7, y: 5, text: 'Wackelige Gerüste über einem Giftsumpf. Die Bildrate bricht ein, du fällst trotzdem selbst runter.', view: { dist: 22, yaw: 75, pitch: 12 } },
     { name: 'New Londo Ruins', kind: 'ruine', x: 23, z: 7, y: 1.5, text: 'Eine geflutete Stadt voller Geister, die du nur verflucht treffen kannst.', view: { dist: 22, yaw: -35, pitch: 28 } },
     { name: 'Tomb of Giants', kind: 'hoehle', x: 11, z: 22, y: 1.5, text: 'So dunkel, dass du ohne Laterne nur die Augen der Skelette siehst.', view: { dist: 19, yaw: -20, pitch: 24 } },
     { name: 'Lost Izalith', kind: 'ruine', x: -2, z: 22, y: 1, text: 'Ein See aus Lava, darin die Ruine der Hexenstadt und das Bett des Chaos.', view: { dist: 23, yaw: 0, pitch: 28 } },

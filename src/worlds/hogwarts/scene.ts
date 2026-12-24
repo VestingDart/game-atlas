@@ -413,7 +413,26 @@ function countryside(e: Env): void {
 
   // Marunweem: a hamlet on the little lake with a jetty
   for (const [x, z, ry, v] of [[-10.5, 34.5, 60, 1], [-9, 37, 30, 2], [5.8, 31.5, -80, 0], [6, 34.5, -60, 3]] as const) house(x, z, ry, 0.85, v);
-  if (near) for (let i = 0; i < 8; i++) k.box(0.34, 0.09, 0.6, { c: WOOD, x: -7.6 + i * 0.36, y: c.h(-6, 32) + 0.1, z: 33.2 - i * 0.1, ry: 16 });
+  for (const [x, z, ry, v] of [[-11.6, 30.6, 80, 3], [-12.4, 33, 95, 0], [-6.4, 37.4, 10, 1], [-1.6, 38, -10, 2], [7.4, 29.4, -50, 1]] as const) house(x, z, ry, 0.85, v);
+  {
+    const W = c.h(-3, 32);
+    // the isle with what is left of a water castle
+    k.at({ x: -1.6, y: W - 0.5, z: 31.4 }, () => {
+      for (let i = 0; i < 9; i++) k.rock(0.8 + (i % 3) * 0.22, { c: i % 2 ? '#6f6a5e' : '#5c5a50', x: Math.sin(i * 0.7) * 1.35, z: Math.cos(i * 0.7) * 1.0, y: -0.25, seed: i, squash: 0.62 });
+      k.cyl(1.35, 1.7, 0.75, { c: '#6b7040', n: 11, smooth: false });
+      k.at({ y: 0.7 }, () => {
+        k.lathe([[0.72, 0], [0.62, 1.7], [0.66, 2.3]], { c: '#8d8069', x: -0.35, z: -0.2, n: 10, open: true, sweep: 300, ry: 60 });
+        for (let i = 0; i < 5; i++) k.box(0.22, 0.24, 0.2, { c: '#8d8069', x: -0.35 + Math.sin(i * 1.1) * 0.64, y: 2.25, z: -0.2 + Math.cos(i * 1.1) * 0.64, ry: i * 63 });
+        k.box(1.5, 0.9, 0.24, { c: '#80745f', x: 0.75, z: -0.45, ry: 16 }).box(0.5, 0.6, 0.24, { c: '#80745f', x: 1.15, y: 0.9, z: -0.55, ry: 16 }).box(0.24, 0.55, 0.7, { c: '#80745f', x: 1.0, z: 0.35, ry: -10 });
+        k.box(0.2, 0.42, 0.04, { c: WIN2, x: -0.3, y: 0.9, z: 0.44, glow: 1.4, ao: 0 });
+      });
+    });
+    // long jetty with a boat house, from the west bank
+    for (let i = 0; i < 22; i++) k.box(0.17, 0.07, 0.62, { c: i % 3 ? WOOD : '#6b5038', x: -10.6 + i * 0.2, y: W + 0.2, z: 32.6 + i * 0.03, ry: -8 });
+    for (let i = 0; i < 7; i++) for (const s of [-1, 1]) k.cyl(0.05, 0.05, 0.9, { c: DARK, x: -10.6 + i * 0.68, y: W - 0.5, z: 32.6 + i * 0.1 + s * 0.28, n: 5 });
+    k.at({ x: -6.2, y: W + 0.2, z: 33.25, ry: -8 }, () => crookedHouse(k, 1, near));
+    k.box(0.05, 1.1, 0.05, { c: DARK, x: -8.4, y: W + 0.2, z: 32.6 }).box(0.17, 0.2, 0.17, { c: WIN2, x: -8.4, y: W + 1.25, z: 32.6, glow: 2.2, ao: 0 });
+  }
 
   // Manor Cape: a gaunt manor house behind iron railings
   k.at({ x: 10, y: c.h(10, 41) - 0.05, z: 41, ry: -12 }, () => {
@@ -425,6 +444,17 @@ function countryside(e: Env): void {
 
   // Poidsear: fishers' huts and racks on the southwest shore
   for (const [x, z, ry, v] of [[-35.4, 27, 40, 1], [-33.4, 29.2, -20, 2], [-36, 29.6, 80, 0], [-32.6, 26.6, 10, 3]] as const) house(x, z, ry, 0.82, v);
+
+  house(-31.4, 28.6, -40, 0.82, 0);
+  if (near) {
+    // boats pulled ashore, nets on racks
+    for (const [x, z, ry] of [[-36.6, 27.9, 40], [-35, 31, -15], [-33.6, 31, 20]] as const) k.at({ x, y: c.h(x, z) + 0.05, z, ry, rz: 10 }, () => k.extrude([[-0.7, 0.26], [-0.48, 0], [0.48, 0], [0.75, 0.3]], 0.42, { c: '#5a4030' }));
+    for (const [x, z, ry] of [[-34.6, 26, 30], [-32.4, 30.2, -60]] as const) k.at({ x, y: c.h(x, z) - 0.05, z, ry }, () => {
+      for (const s of [-1, 1]) k.beam([s * 0.6, 0, -0.18], [s * 0.6, 0.85, 0], 0.05, { c: DARK }).beam([s * 0.6, 0, 0.18], [s * 0.6, 0.85, 0], 0.05, { c: DARK });
+      k.beam([-0.7, 0.85, 0], [0.7, 0.85, 0], 0.05, { c: DARK });
+      for (let i = 0; i < 6; i++) k.box(0.1, 0.3, 0.02, { c: i % 2 ? '#b8a888' : '#8f9a94', x: -0.5 + i * 0.2, y: 0.5 });
+    });
+  }
 
   // Clagmar: a lonely beacon on the southern cliffs
   tower(k, { x: -14, z: 43, y: c.h(-14, 43) - 0.15, r: 0.55, h: 2.2, cone: 0, near, c: '#8d806c', n: 9 });
@@ -444,6 +474,11 @@ function countryside(e: Env): void {
   k.at({ x: -0.5, y: c.h(-0.5, -37) - 0.1, z: -36.6 }, () => {
     for (const [x, h] of [[-2.2, 2.2], [-0.8, 1.6], [0.6, 2.4], [2, 0.9]] as const) k.box(0.42, h, 0.45, { c: '#76725f', x, top: 0.9 });
     k.hoop(0.7, 0.18, { c: '#76725f', x: -1.5, y: 1.5, arc: 180, n: 8 }).hoop(0.7, 0.18, { c: '#76725f', x: -0.1, y: 1.6, arc: 100, n: 6 });
+  });
+  k.at({ x: 2.6, y: c.h(2.6, -34.6) - 0.15, z: -34.4, ry: 35 }, () => {
+    k.lathe([[1.15, 0], [1.0, 2.4], [1.05, 3.1]], { c: '#7a7560', n: 10, open: true, sweep: 250 });
+    k.box(2.4, 1.3, 0.34, { c: '#716c58', x: 2, z: -0.4 }).box(0.9, 0.9, 0.34, { c: '#716c58', x: 1.3, y: 1.3, z: -0.4 });
+    for (let i = 0; i < 8; i++) k.rock(0.22 + (i % 3) * 0.1, { c: '#6a6656', x: -1 + i * 0.5, z: 1.2 + (i % 2) * 0.5, seed: i });
   });
   for (const [x, z, ry] of [[-9, -37, 20], [-10, -35, -40]] as const) k.at({ x, y: c.h(x, z), z, ry }, () => k.roof(1.2, 0.75, 0.9, { c: '#6a5a40' }));
   add(e, k, {}, {});

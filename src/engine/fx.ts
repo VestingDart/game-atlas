@@ -366,7 +366,7 @@ export function beam(air: AirUniforms, o: { x?: number; y?: number; z?: number; 
     blending: AdditiveBlending,
     uniforms: { ...air, uTint: { value: new Color(o.color ?? '#ffd88a').multiplyScalar(o.power ?? 1) } },
     vertexShader: /* glsl */ `varying float vY; varying vec3 vN; varying vec3 vV; void main() { vY = position.y; vec4 w = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * vec3(position.x, 0.0, position.z)); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: /* glsl */ `uniform vec3 uTint; uniform float uInk; varying float vY; varying vec3 vN; varying vec3 vV; void main() { float f = pow(abs(dot(normalize(vN), normalize(vV))), 1.8); gl_FragColor = vec4(uTint * f * pow(1.0 - vY, 1.6) * (1.0 - uInk), 1.0); }`,
+    fragmentShader: /* glsl */ `uniform vec3 uTint; uniform float uInk; varying float vY; varying vec3 vN; varying vec3 vV; void main() { float f = pow(abs(dot(normalize(vN), normalize(vV))), 1.8); gl_FragColor = vec4(uTint * f * pow(max(1.0 - vY, 0.0), 1.6) * (1.0 - uInk), 1.0); }`,
   });
   const mesh = new Mesh(g, m);
   mesh.position.set(o.x ?? 0, o.y ?? 0, o.z ?? 0);
@@ -539,7 +539,7 @@ void main() {
   col += uSunColor * sea * (1.0 - cl) * pow(max(dot(n, h2), 0.0), 50.0) * 0.6;
   float li = smoothstep(0.62, 0.74, d.r * 0.5 + b.r * 0.5) * (1.0 - sea) * uLiA;
   col += uLi * li * (0.25 + (1.0 - day)) * 2.2;
-  float rim = pow(1.0 - max(dot(n, v), 0.0), 2.6);
+  float rim = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 2.6);
   col += uAirC * rim * (0.15 + day) * uAirOn * 1.4;
   col = mix(col, uInkBase + uInkLine * (pow(rim, 0.6) * 0.5 + (1.0 - smoothstep(0.02, 0.07, abs(fract(h * 14.0) - 0.5))) * 0.35), uInk);
   gl_FragColor = vec4(col, 1.0);

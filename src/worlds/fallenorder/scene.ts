@@ -150,6 +150,15 @@ function bogano(ctx: WorldCtx): void {
   l.cyl(2, 2.1, 0.14, { n: 8, smooth: false });
   for (let i = 0; i < 8; i++) l.box(0.14, 0.28, 0.14, { x: Math.sin(i * 0.785) * 1.8, z: Math.cos(i * 0.785) * 1.8, y: 0.1, c: AMBER, glow: 1 });
   ctx.mesh(l, { x: 6, z: 4.5, ground: true, y: -0.02 }, { glow: 3 });
+  // a second ship of the same yard has set down here: legs out, ramp open, cargo beside it
+  const down = courierKit(ctx);
+  for (const [lx, lz] of [[-0.45, -0.5], [0.45, -0.5], [0, 1.1]] as const) down.beam([lx, -0.1, lz], [lx * 1.5, -0.86, lz * 1.1], 0.09, { c: '#8a8fa8' }).cyl(0.14, 0.17, 0.06, { x: lx * 1.5, y: -0.9, z: lz * 1.1, n: 8, c: '#4a4c60' });
+  down.box(0.42, 0.04, 1.0, { y: -0.52, z: -0.2, rx: 36, c: '#4a4c60' }).box(0.3, 0.02, 0.24, { y: -0.16, z: 0.2, c: '#ffd890', glow: 1, ao: 0 });
+  ctx.mesh(down, { x: 6, z: 4.5, y: 1.5 + ctx.h(6, 4.5), ry: 35, s: 1.45 }, { glow: 2, gloss: 0.4, side: 2 });
+  const cargo = ctx.kit('#c9774a');
+  for (const [cx, cz, cy, cs] of [[1.5, 1.2, 0, 0.42], [1.95, 0.9, 0, 0.36], [1.65, 1.1, 0.42, 0.3], [-1.6, 1.1, 0, 0.4]] as const) cargo.box(cs, cs, cs, { x: cx, y: cy, z: cz, ry: cx * 30, c: cy ? '#4f7f8a' : '#c9774a' }).box(cs * 1.03, 0.05, cs * 1.03, { x: cx, y: cy + cs * 0.45, z: cz, ry: cx * 30, c: '#e6d8bc' });
+  ctx.mesh(cargo, { x: 6, z: 4.5, ground: true, y: 0.1 });
+  if (ctx.near) ctx.glow({ x: 6, y: ctx.h(6, 4.5) + 0.8, z: 4.5, color: '#ffd890', size: 2.6, power: 0.35 });
   ctx.plant('bush', { mask: 'tuft', n: 260, size: [0.2, 0.42], tint: ['#e8f0a0', '#c8e070'] });
   ctx.plant('boulder', { n: 120, size: [0.15, 0.5], maxSlope: 1.3, tint: ['#e0cca8'] });
   if (ctx.near) {
@@ -354,7 +363,7 @@ function nur(ctx: WorldCtx, cx: number, cy: number, cz: number): void {
 }
 
 /** An invented courier ship: flat shell hull, two upswept tail blades and a ring drive. Front is +z. */
-function courier(ctx: WorldCtx): void {
+function courierKit(ctx: WorldCtx): Kit {
   const k = ctx.kit('#e6d8bc');
   k.tube([[0, 0, 2], [0, 0.08, 1], [0, 0.1, -0.2], [0, 0, -1]], taper([0.06, 0.5, 0.62, 0.22]), { n: 6 });
   k.ball(0.27, { z: 0.75, y: 0.22, c: '#35406e', squash: 0.6, n: 10 });
@@ -369,6 +378,11 @@ function courier(ctx: WorldCtx): void {
   }
   k.hoop(0.5, 0.11, { y: -0.5, z: -1.35, c: '#8a8fa8' }).hoop(0.34, 0.06, { y: -0.34, z: -1.4, c: '#7fe8ff', glow: 1 });
   for (const a of [0, 2.1, -2.1]) k.beam([0, 0, -0.85], [Math.sin(a) * 0.5, Math.cos(a) * 0.5, -1.35], 0.07, { c: '#8a8fa8' });
+  return k;
+}
+
+function courier(ctx: WorldCtx): void {
+  const k = courierKit(ctx);
   const g = new Group();
   g.add(ctx.mesh(k, { s: 1.6 }, { glow: 3.5, gloss: 0.4, side: 2 }));
   g.add(ctx.glow({ z: -2.4, color: '#5fd8ff', size: 1.3, power: 0.8, pulse: 0.2 }));

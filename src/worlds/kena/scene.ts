@@ -69,12 +69,12 @@ function lanternTree(ctx: WorldCtx): void {
     const a = i * 2.39996;
     const r = 2.5 + 5.6 * Math.sqrt((i + 0.5) / n);
     const top = 11.6 - (r - 2.5) * 0.35 + (i % 3) * 0.5;
-    const drop = 2.0 + ((i * 7) % 5) * 0.55;
+    const drop = 3.4 + ((i * 7) % 5) * 0.7;
     const px = Math.sin(a) * r;
     const pz = Math.cos(a) * r;
     const c = i % 3 ? BLUE : WARM;
     l.tube([[px, top, pz], [px, top - drop, pz]], 0.022, { n: 3, c: '#3a3228' });
-    l.ball(0.22, { x: px, z: pz, y: top - drop - 0.4, c, glow: 1.6, squash: 1.15, ao: 0, n: 8 });
+    l.ball(0.32, { x: px, z: pz, y: top - drop - 0.55, c, glow: 1.8, squash: 1.15, ao: 0, n: 8 });
     l.cyl(0.1, 0.14, 0.09, { x: px, z: pz, y: top - drop + 0.03, c: '#3a3228', n: 6 });
   }
   ctx.mesh(l, { x, y, z }, { glow: 2.2, paint: 0 });
@@ -250,11 +250,15 @@ const build: SceneBuilder = (ctx) => {
       const y = ctx.h(x, z) - 0.1;
       const lean = Math.sin(x * 3) * 0.5;
       k.tube([[x, y, z], [x + lean * 0.4, y + h * 0.6, z + 0.2], [x + lean, y + h, z + 0.5]], (t) => 0.13 - 0.06 * t, { n: 6, c: '#2f5a44' });
-      k.at({ x: x + lean, y: y + h, z: z + 0.5, rx: 38, rz: -lean * 20 }, (q) => {
-        for (let i = 0; i < 6; i++) q.at({ ry: i * 60 }, () => q.face([[0, 0, 0.1], [-0.42, 0.28, 0.75], [0, 0.1, 1.45], [0.42, 0.28, 0.75]], { c, glow: 0.55, ao: 0 }).face([[0.42, 0.28, 0.75], [0, 0.1, 1.45], [-0.42, 0.28, 0.75], [0, 0, 0.1]], { c, glow: 0.3, ao: 0 }));
-        q.ball(0.2, { y: 0.02, c: '#fff4c0', glow: 1.8, n: 8, ao: 0 });
+      // hanging bells instead of flat stars: a curled stalk, a cupped blossom, a light inside
+      const bx = x + lean;
+      const bz = z + 0.5;
+      k.tube([[bx, y + h, bz], [bx + 0.25, y + h + 0.3, bz + 0.3], [bx + 0.4, y + h + 0.05, bz + 0.55]], 0.06, { n: 5, c: '#2f5a44' });
+      k.at({ x: bx + 0.4, y: y + h - 0.62, z: bz + 0.55 }, (q) => {
+        q.lathe([[0.55, 0], [0.4, 0.12], [0.34, 0.4], [0.18, 0.62], [0.02, 0.7]], { c, n: 9, smooth: true, glow: 0.45, ao: 0 });
+        q.ball(0.17, { y: -0.02, c: '#fff4c0', glow: 1.6, n: 8, ao: 0 });
       });
-      if (ctx.near) ctx.glow({ x: x + lean, y: y + h, z: z + 0.6, color: c, size: 3.4, power: 0.3, pulse: 0.2 });
+      if (ctx.near) ctx.glow({ x: x + lean + 0.4, y: y + h - 0.4, z: z + 1.05, color: c, size: 2.4, power: 0.24, pulse: 0.2 });
     }
     k.at({ x: -17, z: 19.5, y: ctx.h(-17, 19.5) - 0.2, ry: -30 }, (q) => q.box(0.8, 2.6, 0.8, { x: -1.5, c: STONE, top: 0.85 }).box(0.8, 2.3, 0.8, { x: 1.5, c: STONE, top: 0.85 }).hoop(1.5, 0.4, { y: 0.95, arc: 180, c: '#6f8a72', n: 14 }));
     ctx.mesh(k, {}, { glow: 2.2 });

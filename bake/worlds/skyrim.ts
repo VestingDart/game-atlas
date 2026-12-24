@@ -11,7 +11,7 @@ export default defineBake({
 
       // border ranges
       t.range([[-47, -30], [-46, -12], [-47, 8], [-42, 26], [-30, 38]], { h: 8.5, w: 11 });
-      t.range([[-34, 44], [-16, 41], [2, 45], [20, 40], [40, 45]], { h: 10, w: 12 });
+      t.range([[-34, 44], [-16, 41], [2, 45], [20, 40], [40, 45]], { h: 7.2, w: 11 });
       t.range([[47, -26], [45, -8], [48, 10], [46, 30], [44, 44]], { h: 8, w: 9 });
       t.range([[-46, -44], [-36, -42], [-28, -36]], { h: 6.5, w: 7 });
       // inner ranges
@@ -21,7 +21,7 @@ export default defineBake({
       // the Reach: crags and gorges
       t.hills({ h: 5.2, scale: 9, ridged: true, area: (x, z) => smooth(-20, -31, x) * smooth(-22, -12, z) * smooth(24, 12, z) });
       // Throat of the World
-      t.peak(13, 10, { h: 14.5, r: 12.5, sharp: 1.4, rough: 0.6, spurs: 2 });
+      t.peak(13, 10, { h: 17.5, r: 13, sharp: 1.4, rough: 0.6, spurs: 2 });
 
       // coast in the north with fjords and ice floes, torn edges elsewhere
       t.island([[-56, -39], [-44, -45], [-30, -43], [-23, -39], [-19, -32], [-9, -34], [-2, -37], [8, -35], [18, -40], [28, -37], [35, -30], [41, -31], [47, -24], [60, -22], [60, 60], [-60, 60]], { rough: 3.4, shore: 2.6, base: 0.4, scale: 8 });
@@ -31,14 +31,15 @@ export default defineBake({
       t.flatten(0, 0, 3.3, { h: 3.1, edge: 2.2 });
       t.flatten(0.7, -1, 1.5, { h: 4.3, edge: 1 });
       t.flatten(28, -14, 2.6, { h: 1.3, edge: 1.6 });
-      t.flatten(37, 25.4, 2.8, { h: 1.4, edge: 2 });
-      t.flatten(-16, 21, 2, { edge: 1.6 });
-      t.flatten(1.5, 11.6, 1.3, { edge: 1 });
+      t.flatten(37, 25.4, 3.7, { h: 1.2, edge: 1.6 });
+      t.flatten(-16, 21, 3, { edge: 1.6 });
+      t.flatten(0.6, 14, 2.5, { edge: 1.4 });
       t.flatten(3, 20, 1.4, { edge: 1 });
-      t.flatten(4, -31.5, 2, { h: 0.7, edge: 1.5 });
+      t.flatten(4, -31, 2.6, { h: 0.8, edge: 1.5 });
       t.flatten(26, -32, 2, { h: 1.6, edge: 1.4 });
       t.flatten(-39.5, -2, 2.4, { h: 4.4, edge: 1.4 });
 
+      t.flatten(8.4, 8.4, 1.5, { edge: 1 });
       t.erode({ amount: 230, strength: 0.5, area: (x, z) => 1 - 0.9 * smooth(5, 2.5, Math.hypot(x, z)) });
 
       // water
@@ -69,7 +70,7 @@ export default defineBake({
       // paved ground and tracks between the holds
       t.layer('paving', (p) => smooth(3.4, 2.8, Math.hypot(p.x, p.z)) * 0.8, { colors: ['#4a453c', '#6b6353', '#8b826d', '#a79d86'] });
       const road = { w: 0.34, color: '#8b7a5c', alpha: 0.75 };
-      t.road([[3, 20], [1.5, 13], [4, 7], [2.6, 3]], road);
+      t.road([[3, 20], [0.8, 14.4], [1.2, 9], [2.2, 3]], road);
       t.road([[-2, 1], [-12, -3], [-22, -8], [-28, -14], [-23, -30], [-21, -36]], road);
       t.road([[-22, -8], [-31, -4], [-38, -2]], road);
       t.road([[3, -2], [9, -8], [18, -10], [26, -13]], road);
@@ -77,7 +78,7 @@ export default defineBake({
       t.road([[3, 20], [-8, 21], [-15, 21]], road);
       t.road([[-10, -4], [-6, -16], [-2, -26], [3, -31]], road);
       t.road([[28, -16], [30, -25], [27, -31]], road);
-      t.clear((x, z) => clamp(smooth(3.4, 5, Math.hypot(x, z)) * smooth(2.4, 3.6, Math.hypot(x - 28, z + 14)) * smooth(2.8, 4, Math.hypot(x - 37, z - 25.4)) * smooth(2, 3, Math.hypot(x + 16, z - 21)) * smooth(1.2, 2.2, Math.hypot(x - 1.5, z - 11.6))));
+      t.clear((x, z) => clamp(smooth(3.4, 5, Math.hypot(x, z)) * smooth(2.4, 3.6, Math.hypot(x - 28, z + 14)) * smooth(2.8, 4, Math.hypot(x - 37, z - 25.4)) * smooth(2, 3, Math.hypot(x + 16, z - 21)) * smooth(2.4, 3.4, Math.hypot(x - 0.6, z - 14))));
     },
   },
 });

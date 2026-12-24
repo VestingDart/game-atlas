@@ -150,7 +150,9 @@ const build: SceneBuilder = (ctx) => {
     k.at({ x: -4, z: 0.1, y: E }, () => hall(k, 2.8, 1.5, { tall: 2.0 }));
     k.at({ x: -5.9, z: 1.7, y: E, ry: 90 }, () => hall(k, 1.7, 0.9, { tall: 1.1 }));
     k.at({ x: -2.2, z: 1.9, y: E, ry: 90 }, () => hall(k, 1.6, 0.9, { tall: 1.1 }));
-    yagura(k, -4, E + 0.0, -1.95, 1.75, 3);
+    // the keep: a stone base and five storeys, the one thing that towers over Edo
+    k.box(3.2, 1.3, 2.8, { x: -4, z: -1.7, y: E, c: '#7d776c', top: 0.82 });
+    yagura(k, -4, E + 1.3, -1.7, 2.7, 5);
     for (const [z, s] of [[4.35, 0.9], [7.0, 0.8]] as const) {
       k.at({ x: -4, z, y: E + 0.05, s }, () => {
         for (const sx of [-1, 1]) k.box(0.35, 0.55, 0.6, { x: sx * 0.62, c: PL });

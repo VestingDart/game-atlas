@@ -22,7 +22,7 @@ export default {
   places: [
     { name: 'Hernand', kind: 'stadt', x: -24, z: 11, text: 'Wiesen, Flüsse, rote Dächer. Hier fängt Kliffs Geschichte an.', view: { dist: 17, yaw: 20, pitch: 25 } },
     { name: 'Hernand Castle', kind: 'feste', x: -22, z: 5, y: 1, text: 'Die Burg über der Gegend. Einfach reinspazieren darfst du nicht.', view: { dist: 17, yaw: 28, pitch: 22 } },
-    { name: 'Howling Hill', kind: 'berg', x: -30, z: 14, text: 'Das Lager der Graumähnen. Erst drei Zelte, dann immer mehr Zuhause.', view: { dist: 13, yaw: -25, pitch: 24 } },
+    { name: 'Howling Hill', kind: 'berg', x: -30, z: 14, text: 'Das Lager der Graumähnen. Erst drei Zelte, dann immer mehr Zuhause.', view: { dist: 13, yaw: -100, pitch: 28 } },
     { name: 'Calphade', kind: 'stadt', x: -31, z: -3, text: 'Holzfällerlager zwischen dunklen Bäumen, mit eigenem Schnellreisepunkt.', view: { dist: 14, yaw: 30, pitch: 28 } },
     { name: 'Pailune', kind: 'berg', x: -6, z: -33, y: 1, text: 'Schnee bis an die Türschwelle. Von hier kommen die Graumähnen.', view: { dist: 20, yaw: 10, pitch: 22 } },
     { name: 'Demeniss', kind: 'stadt', x: -1, z: -1, y: 1, text: 'Mauern, Soldaten, Politik und darunter die Reste von Leuten, die lange vorher da waren.', view: { dist: 22, yaw: 20, pitch: 28 } },
@@ -70,7 +70,7 @@ export default {
     },
   ],
   surround: 'sea',
-  view: { dist: 128, yaw: 16, pitch: 25, x: 1, z: 1, y: 5 },
+  view: { dist: 100, yaw: 16, pitch: 18, x: 1, z: 1, y: 5 },
   terrain: { strata: ['#4a2a22', '#6e3a2a', '#8a5238', '#3c2822'], rim: '#5a3a28' },
   reach: 62,
   sound: ['wind', 'birds', 'desert'],
