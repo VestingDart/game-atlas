@@ -64,7 +64,7 @@ export default {
     },
   ],
   surround: 'sea',
-  view: { dist: 92, yaw: 14, pitch: 23, x: 1.5, z: 1 },
+  view: { dist: 76, yaw: 20, pitch: 22, x: 4, z: -7 },
   geo: { lat: 44.4, lon: 11.7, km: 400 },
   terrain: { strata: ['#8a5a3c', '#a9774c', '#6d4a36', '#c29a68'], rim: '#4a3420' },
   blocks: ['main', 'rom'],
