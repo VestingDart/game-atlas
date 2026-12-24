@@ -1,0 +1,4 @@
+# Windows liest Batch-Dateien nur mit seinen eigenen Zeilenenden zuverlässig, die Shell nur mit ihren
+*.bat text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf

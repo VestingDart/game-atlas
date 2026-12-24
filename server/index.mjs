@@ -13,18 +13,35 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 }
 
 const address = `http://127.0.0.1:${port}`;
+const open = async () => {
+  if (!args.includes('--no-open')) await openUrl(address).catch(() => console.log('Öffne die Adresse selbst im Browser.'));
+};
 const server = createApp();
 
-server.on('error', (error) => {
+/** Someone double-clicked twice: the atlas on that port is this one, so just show it. */
+async function alreadyHere() {
+  try {
+    const status = await (await fetch(`${address}/api/status`, { signal: AbortSignal.timeout(3000) })).json();
+    return typeof status.version === 'string' && 'steam' in status;
+  } catch {
+    return false;
+  }
+}
+
+server.on('error', async (error) => {
+  if (error.code === 'EADDRINUSE' && await alreadyHere()) {
+    console.log(`Der Atlas läuft schon auf ${address}.`);
+    return open();
+  }
   console.error(error.code === 'EADDRINUSE'
-    ? `Der Port ${port} ist belegt. Vermutlich läuft der Atlas schon: ${address}`
+    ? `Der Port ${port} ist von einem anderen Programm belegt. Mit --port 4748 nimmt der Atlas einen anderen.`
     : `Der Server konnte nicht starten (${error.code}).`);
   process.exit(1);
 });
 
 server.listen(port, '127.0.0.1', () => {
   console.log(`Der Atlas läuft auf ${address}. Zum Beenden Strg+C drücken.`);
-  if (!args.includes('--no-open')) {
-    openUrl(address).catch(() => console.log('Öffne die Adresse selbst im Browser.'));
-  }
+  void open();
 });
+
+process.on('SIGINT', () => process.exit(0));
