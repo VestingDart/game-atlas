@@ -15,7 +15,7 @@ export default {
   intro: 'Du stehst am Bug der Adrestia, die Mannschaft singt, und am Horizont liegt wieder eine Insel voller Fragezeichen. Eigentlich wolltest du nur kurz zum nächsten Kultisten.',
   tonight: ['Mit der Adrestia rausfahren und die Mannschaft singen lassen', 'Ikaros steigen lassen und eine Festung ausspähen', 'Einen Söldner mit dem Spartaner-Tritt von der Klippe befördern'],
   places: [
-    { name: 'Kephallonia', kind: 'berg', x: -38, z: -11.6, y: 5, text: 'Deine Insel. Markos hat Schulden, und über allem steht Zeus.', view: { dist: 34, yaw: 8, pitch: 13 } },
+    { name: 'Kephallonia', kind: 'berg', x: -38, z: -11.6, y: 5, text: 'Deine Insel. Markos hat Schulden, und über allem steht Zeus.', view: { dist: 44, yaw: 8, pitch: 13 } },
     { name: 'Athen', kind: 'stadt', x: 3.7, z: -7.1, y: 5, text: 'Marmor, Gerede und die Akropolis. Hier laufen dir Sokrates und Perikles über den Weg.', view: { dist: 30, yaw: -10, pitch: 17 } },
     { name: 'Sparta', kind: 'stadt', x: -13.6, z: 8, text: 'Karg, streng, im Tal unter dem Taygetos.', view: { dist: 15, yaw: -35, pitch: 34 } },
     { name: 'Delphi', kind: 'tempel', x: -12.4, z: -15.6, text: 'Das Orakel klebt am Hang. Hier beginnt die Jagd auf den Kult.', view: { dist: 14, yaw: -5, pitch: 28 } },
@@ -66,7 +66,7 @@ export default {
     },
   ],
   surround: 'sea',
-  view: { dist: 92, yaw: -8, pitch: 20, x: -10, y: 2, z: 1 },
+  view: { dist: 70, yaw: -6, pitch: 18, x: -15, y: 5, z: -3 },
   terrain: { strata: ['#8d7a5e', '#b7a687', '#6f5c46', '#d3c6a8'], rim: '#77703f', bottom: 7 },
   geo: { lat: 37.55, lon: 23.45, km: 660 },
   sound: ['sea', 'wind', 'birds'],

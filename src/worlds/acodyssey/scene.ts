@@ -51,7 +51,7 @@ const build: SceneBuilder = (ctx) => {
   ctx.plant('cypress', { n: 700, size: [0.45, 0.9], area: (x, z) => (ctx.mask('olive', x, z) > 0.1 ? 0.35 : 0.06), maxH: 2.6 });
   ctx.plant('boulder', { n: 500, size: [0.12, 0.4], maxSlope: 1.4, tint: ['#ffffff', '#e8e2d0'] });
 
-  ctx.clouds({ y: 17, n: 6, reach: 62, alpha: 0.32, hole: 0.55 });
+  ctx.clouds({ y: 24, n: 4, reach: 66, alpha: 0.22, hole: 0.85 });
   ctx.birds({ x: 22, y: 5, z: 10, n: 14, r: 9, size: 0.35, color: '#f1eee6' });
   ctx.birds({ x: -28, y: 7, z: 6, n: 9, r: 7, size: 0.35, color: '#f1eee6' });
   ikaros(ctx);
@@ -61,7 +61,7 @@ export default build;
 function kephallonia(ctx: WorldCtx): void {
   const x = -38;
   const z = -11.6;
-  ctx.mesh(zeus(), { x, z, ry: 14, y: ctx.h(x, z) - 0.15, s: 1.28 }, { gloss: 0.25, glow: 2.2 });
+  ctx.mesh(zeus(), { x, z, ry: 14, y: ctx.h(x, z) - 0.15, s: 2.1 }, { gloss: 0.25, glow: 2.2 });
   ctx.glow({ x: x - 3.3, y: ctx.h(x, z) + 12.6, z: z - 0.6, color: '#ffe08a', size: 2.2, power: 0.5, pulse: 0.5 });
   ctx.town({ x: x + 1.4, z: z + 2.6, r: 1.5, n: 10, style: 'greek', size: 0.45, lights: LIGHT });
   if (ctx.near) {
@@ -91,7 +91,7 @@ function athens(ctx: WorldCtx): void {
   for (let i = 0; i < 8; i++) rock.box(0.9, 0.22, 0.24, { x: -0.9, y: i * 0.22, z: 3.1 - i * 0.22, c: MARBLE });
   ctx.mesh(rock, { x, y, z });
   ctx.mesh(temple({ w: 1.55, d: 2.6, h: 1.05, cols: 6, c: '#e3dac3', roof: TERRA, inner: '#a2503a' }), { x: x + 1.05, y: y + 1.75, z: z - 0.5, ry: -28 });
-  ctx.mesh(athena(), { x: x - 0.95, y: y + 1.7, z: z + 0.25, ry: -6, s: 1.32 }, { gloss: 0.45, glow: 2 });
+  ctx.mesh(athena(), { x: x - 0.95, y: y + 1.7, z: z + 0.25, ry: -6, s: 2.1 }, { gloss: 0.45, glow: 2 });
   if (ctx.near) {
     ctx.fire({ x: x - 0.2, z: z + 1.0, y: 1.9, size: 0.22 });
     // long walls down to the harbour of Piraeus
