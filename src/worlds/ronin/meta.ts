@@ -23,7 +23,7 @@ export default {
     { name: 'Honcho', kind: 'hafen', x: -4, z: 29, text: 'Mitte der Hafenstadt, wo japanische Händler und Ausländer sich gegenseitig beäugen. Draußen dampfen die schwarzen Schiffe.', view: { dist: 21, yaw: -34, pitch: 42 } },
     { name: 'Motomachi', kind: 'stadt', x: 9, z: 33, text: 'Läden am Fuß der Ausländerhügel, gleich hinter dem Kanal.', view: { dist: 17, yaw: -30, pitch: 36 } },
     { name: 'Yamate', kind: 'berg', x: 22, z: 31, text: 'Die Anhöhe über der Bucht. Der beste Absprung für den Gleiter.', view: { dist: 19, yaw: 34, pitch: 24 } },
-    { name: 'Edo Castle', kind: 'feste', x: -4, z: 1, text: 'Sitz des Shoguns hinter zwei Ringen aus Wasser. Alles in Edo dreht sich darum.', view: { dist: 24, yaw: -8, pitch: 33 } },
+    { name: 'Edo Castle', kind: 'feste', x: -4, z: 1, y: 3, text: 'Sitz des Shoguns hinter zwei Ringen aus Wasser. Alles in Edo dreht sich darum.', view: { dist: 31, yaw: -8, pitch: 30 } },
     { name: 'Nihonbashi', kind: 'stadt', x: 11, z: 7.5, text: 'Die berühmte Brücke mitten im Händlerviertel. Hier ist immer jemand, der etwas von dir will.', view: { dist: 13, yaw: -36, pitch: 30 } },
     { name: 'Senso-ji', orig: 'Sensoji Temple', kind: 'tempel', x: 18, z: -5, text: 'Der große Tempel von Asakusa mit der roten Laterne, nahe der Brücke über den Sumida.', view: { dist: 17, yaw: 16, pitch: 23 } },
     { name: 'Yoshiwara', kind: 'stadt', x: 33, z: -5, text: 'Ummauertes Vergnügungsviertel. Hier gibt es Auskünfte und Ärger, meistens zusammen.', view: { dist: 16, yaw: 28, pitch: 33 } },
